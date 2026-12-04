@@ -3756,6 +3756,52 @@
       }
     },
     {
+      "id": "qwen3.6-35b-a3b-codex-light",
+      "model": "Qwen 3.6 35B-A3B",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-04",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "699b0234c2b17958e42d565b823152c57f9c29c9f9b7bb77269fdb93ce3ed655",
+      "details_url": "qwen3.6-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 375,
+        "total": 391,
+        "wilson95": [
+          0.9345683961725177,
+          0.9746572993060048
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "699b0234c2b17958e42d565b823152c57f9c29c9f9b7bb77269fdb93ce3ed655"
+          ],
+          "notes": [
+            "Codex CLI 0.173.0 via TagMe Responses, 16 concurrent tasks. Web search and multi-agent mode disabled. Each task has one completed turn and verifier outcome. Steps and tokens cover all 391 retained attempts."
+          ],
+          "steps": {
+            "value": 4049,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 15514357,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
       "id": "wave21-sonnet55_80",
       "model": "Sonnet 5.5 (high)",
       "harness": "DeepAgents 0.6.12 · 80 graph steps",

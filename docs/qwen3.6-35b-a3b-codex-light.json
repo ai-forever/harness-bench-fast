@@ -1,0 +1,2356 @@
+{
+  "model": "Qwen 3.6 35B-A3B",
+  "harness": "Codex CLI",
+  "reasoning_effort": "default",
+  "task_set_version": "0.21.3",
+  "measurement_date": "2026-12-04",
+  "accounting": "Codex CLI 0.173.0 via TagMe Responses, 16 concurrent tasks. Web search and multi-agent mode disabled. Each task has one completed turn and verifier outcome. Steps and tokens cover all 391 retained attempts.",
+  "tasks": [
+    {
+      "number": 1,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19656
+    },
+    {
+      "number": 2,
+      "passed": true,
+      "steps": 6,
+      "tokens": 22096
+    },
+    {
+      "number": 3,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34828
+    },
+    {
+      "number": 4,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19712
+    },
+    {
+      "number": 5,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19832
+    },
+    {
+      "number": 6,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26359
+    },
+    {
+      "number": 7,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26617
+    },
+    {
+      "number": 8,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26510
+    },
+    {
+      "number": 9,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26531
+    },
+    {
+      "number": 10,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26775
+    },
+    {
+      "number": 11,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19779
+    },
+    {
+      "number": 12,
+      "passed": true,
+      "steps": 7,
+      "tokens": 20325
+    },
+    {
+      "number": 13,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19819
+    },
+    {
+      "number": 14,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26358
+    },
+    {
+      "number": 15,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26618
+    },
+    {
+      "number": 16,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19859
+    },
+    {
+      "number": 17,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26807
+    },
+    {
+      "number": 18,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26832
+    },
+    {
+      "number": 19,
+      "passed": true,
+      "steps": 12,
+      "tokens": 41381
+    },
+    {
+      "number": 20,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34363
+    },
+    {
+      "number": 21,
+      "passed": true,
+      "steps": 4,
+      "tokens": 13058
+    },
+    {
+      "number": 22,
+      "passed": true,
+      "steps": 4,
+      "tokens": 12839
+    },
+    {
+      "number": 23,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19725
+    },
+    {
+      "number": 24,
+      "passed": true,
+      "steps": 11,
+      "tokens": 41887
+    },
+    {
+      "number": 25,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26613
+    },
+    {
+      "number": 26,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26724
+    },
+    {
+      "number": 27,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34251
+    },
+    {
+      "number": 28,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26791
+    },
+    {
+      "number": 29,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19688
+    },
+    {
+      "number": 30,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26536
+    },
+    {
+      "number": 31,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27216
+    },
+    {
+      "number": 32,
+      "passed": true,
+      "steps": 4,
+      "tokens": 12969
+    },
+    {
+      "number": 33,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19668
+    },
+    {
+      "number": 34,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26642
+    },
+    {
+      "number": 35,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20036
+    },
+    {
+      "number": 36,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33342
+    },
+    {
+      "number": 37,
+      "passed": true,
+      "steps": 16,
+      "tokens": 63168
+    },
+    {
+      "number": 38,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20541
+    },
+    {
+      "number": 39,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26711
+    },
+    {
+      "number": 40,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19713
+    },
+    {
+      "number": 41,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33633
+    },
+    {
+      "number": 42,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33975
+    },
+    {
+      "number": 43,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26581
+    },
+    {
+      "number": 44,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19746
+    },
+    {
+      "number": 45,
+      "passed": true,
+      "steps": 12,
+      "tokens": 41561
+    },
+    {
+      "number": 46,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19763
+    },
+    {
+      "number": 47,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27015
+    },
+    {
+      "number": 48,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26814
+    },
+    {
+      "number": 49,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26858
+    },
+    {
+      "number": 50,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26757
+    },
+    {
+      "number": 51,
+      "passed": true,
+      "steps": 4,
+      "tokens": 13079
+    },
+    {
+      "number": 52,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26845
+    },
+    {
+      "number": 53,
+      "passed": true,
+      "steps": 14,
+      "tokens": 48482
+    },
+    {
+      "number": 54,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27023
+    },
+    {
+      "number": 55,
+      "passed": true,
+      "steps": 11,
+      "tokens": 41170
+    },
+    {
+      "number": 56,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26507
+    },
+    {
+      "number": 57,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26662
+    },
+    {
+      "number": 58,
+      "passed": true,
+      "steps": 9,
+      "tokens": 34425
+    },
+    {
+      "number": 59,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19956
+    },
+    {
+      "number": 60,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26836
+    },
+    {
+      "number": 61,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27012
+    },
+    {
+      "number": 62,
+      "passed": true,
+      "steps": 9,
+      "tokens": 33773
+    },
+    {
+      "number": 63,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34449
+    },
+    {
+      "number": 64,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26754
+    },
+    {
+      "number": 65,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20230
+    },
+    {
+      "number": 66,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19724
+    },
+    {
+      "number": 67,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33462
+    },
+    {
+      "number": 68,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26850
+    },
+    {
+      "number": 69,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27200
+    },
+    {
+      "number": 70,
+      "passed": true,
+      "steps": 24,
+      "tokens": 96675
+    },
+    {
+      "number": 71,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26739
+    },
+    {
+      "number": 72,
+      "passed": true,
+      "steps": 12,
+      "tokens": 41382
+    },
+    {
+      "number": 73,
+      "passed": true,
+      "steps": 7,
+      "tokens": 27027
+    },
+    {
+      "number": 74,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33588
+    },
+    {
+      "number": 75,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26865
+    },
+    {
+      "number": 76,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19841
+    },
+    {
+      "number": 77,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27022
+    },
+    {
+      "number": 78,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26669
+    },
+    {
+      "number": 79,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26704
+    },
+    {
+      "number": 80,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26523
+    },
+    {
+      "number": 81,
+      "passed": true,
+      "steps": 12,
+      "tokens": 40976
+    },
+    {
+      "number": 82,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26825
+    },
+    {
+      "number": 83,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26730
+    },
+    {
+      "number": 84,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26855
+    },
+    {
+      "number": 85,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26643
+    },
+    {
+      "number": 86,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19828
+    },
+    {
+      "number": 87,
+      "passed": true,
+      "steps": 28,
+      "tokens": 112987
+    },
+    {
+      "number": 88,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27105
+    },
+    {
+      "number": 89,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19999
+    },
+    {
+      "number": 90,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26860
+    },
+    {
+      "number": 91,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26854
+    },
+    {
+      "number": 92,
+      "passed": true,
+      "steps": 4,
+      "tokens": 12971
+    },
+    {
+      "number": 93,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27188
+    },
+    {
+      "number": 94,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33975
+    },
+    {
+      "number": 95,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26551
+    },
+    {
+      "number": 96,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26994
+    },
+    {
+      "number": 97,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26785
+    },
+    {
+      "number": 98,
+      "passed": false,
+      "steps": 8,
+      "tokens": 26723
+    },
+    {
+      "number": 99,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19609
+    },
+    {
+      "number": 100,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26969
+    },
+    {
+      "number": 101,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20266
+    },
+    {
+      "number": 102,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34565
+    },
+    {
+      "number": 103,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27061
+    },
+    {
+      "number": 104,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27930
+    },
+    {
+      "number": 105,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26615
+    },
+    {
+      "number": 106,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27608
+    },
+    {
+      "number": 107,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27378
+    },
+    {
+      "number": 108,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27021
+    },
+    {
+      "number": 109,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27150
+    },
+    {
+      "number": 110,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27456
+    },
+    {
+      "number": 111,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19921
+    },
+    {
+      "number": 112,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42517
+    },
+    {
+      "number": 113,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26880
+    },
+    {
+      "number": 114,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27678
+    },
+    {
+      "number": 115,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26805
+    },
+    {
+      "number": 116,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27231
+    },
+    {
+      "number": 117,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34017
+    },
+    {
+      "number": 118,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27489
+    },
+    {
+      "number": 119,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26757
+    },
+    {
+      "number": 120,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26931
+    },
+    {
+      "number": 121,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26981
+    },
+    {
+      "number": 122,
+      "passed": true,
+      "steps": 9,
+      "tokens": 34301
+    },
+    {
+      "number": 123,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19773
+    },
+    {
+      "number": 124,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19871
+    },
+    {
+      "number": 125,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20249
+    },
+    {
+      "number": 126,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20150
+    },
+    {
+      "number": 127,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19968
+    },
+    {
+      "number": 128,
+      "passed": true,
+      "steps": 11,
+      "tokens": 34694
+    },
+    {
+      "number": 129,
+      "passed": true,
+      "steps": 11,
+      "tokens": 43171
+    },
+    {
+      "number": 130,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35093
+    },
+    {
+      "number": 131,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34269
+    },
+    {
+      "number": 132,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27195
+    },
+    {
+      "number": 133,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19968
+    },
+    {
+      "number": 134,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19847
+    },
+    {
+      "number": 135,
+      "passed": true,
+      "steps": 14,
+      "tokens": 49970
+    },
+    {
+      "number": 136,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19845
+    },
+    {
+      "number": 137,
+      "passed": true,
+      "steps": 4,
+      "tokens": 13119
+    },
+    {
+      "number": 138,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19969
+    },
+    {
+      "number": 139,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19891
+    },
+    {
+      "number": 140,
+      "passed": false,
+      "steps": 8,
+      "tokens": 26794
+    },
+    {
+      "number": 141,
+      "passed": true,
+      "steps": 8,
+      "tokens": 29044
+    },
+    {
+      "number": 142,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33988
+    },
+    {
+      "number": 143,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19973
+    },
+    {
+      "number": 144,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27019
+    },
+    {
+      "number": 145,
+      "passed": true,
+      "steps": 4,
+      "tokens": 13048
+    },
+    {
+      "number": 146,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34944
+    },
+    {
+      "number": 147,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27902
+    },
+    {
+      "number": 148,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27391
+    },
+    {
+      "number": 149,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27262
+    },
+    {
+      "number": 150,
+      "passed": false,
+      "steps": 11,
+      "tokens": 42117
+    },
+    {
+      "number": 151,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21393
+    },
+    {
+      "number": 152,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27566
+    },
+    {
+      "number": 153,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20861
+    },
+    {
+      "number": 154,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28147
+    },
+    {
+      "number": 155,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35775
+    },
+    {
+      "number": 156,
+      "passed": true,
+      "steps": 12,
+      "tokens": 43074
+    },
+    {
+      "number": 157,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20541
+    },
+    {
+      "number": 158,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27132
+    },
+    {
+      "number": 159,
+      "passed": true,
+      "steps": 9,
+      "tokens": 35109
+    },
+    {
+      "number": 160,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20236
+    },
+    {
+      "number": 161,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19834
+    },
+    {
+      "number": 162,
+      "passed": true,
+      "steps": 23,
+      "tokens": 94004
+    },
+    {
+      "number": 163,
+      "passed": true,
+      "steps": 15,
+      "tokens": 56386
+    },
+    {
+      "number": 164,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27065
+    },
+    {
+      "number": 165,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35332
+    },
+    {
+      "number": 166,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27198
+    },
+    {
+      "number": 167,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42487
+    },
+    {
+      "number": 168,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35439
+    },
+    {
+      "number": 169,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35471
+    },
+    {
+      "number": 170,
+      "passed": true,
+      "steps": 10,
+      "tokens": 37308
+    },
+    {
+      "number": 171,
+      "passed": true,
+      "steps": 12,
+      "tokens": 43363
+    },
+    {
+      "number": 172,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42282
+    },
+    {
+      "number": 173,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35164
+    },
+    {
+      "number": 174,
+      "passed": true,
+      "steps": 15,
+      "tokens": 57922
+    },
+    {
+      "number": 175,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27850
+    },
+    {
+      "number": 176,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27912
+    },
+    {
+      "number": 177,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21520
+    },
+    {
+      "number": 178,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27897
+    },
+    {
+      "number": 179,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28595
+    },
+    {
+      "number": 180,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28814
+    },
+    {
+      "number": 181,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26808
+    },
+    {
+      "number": 182,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27391
+    },
+    {
+      "number": 183,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27439
+    },
+    {
+      "number": 184,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27520
+    },
+    {
+      "number": 185,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26946
+    },
+    {
+      "number": 186,
+      "passed": true,
+      "steps": 4,
+      "tokens": 13189
+    },
+    {
+      "number": 187,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20266
+    },
+    {
+      "number": 188,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35643
+    },
+    {
+      "number": 189,
+      "passed": true,
+      "steps": 16,
+      "tokens": 59225
+    },
+    {
+      "number": 190,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35423
+    },
+    {
+      "number": 191,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27660
+    },
+    {
+      "number": 192,
+      "passed": true,
+      "steps": 10,
+      "tokens": 27775
+    },
+    {
+      "number": 193,
+      "passed": true,
+      "steps": 13,
+      "tokens": 50154
+    },
+    {
+      "number": 194,
+      "passed": true,
+      "steps": 11,
+      "tokens": 41659
+    },
+    {
+      "number": 195,
+      "passed": true,
+      "steps": 13,
+      "tokens": 50227
+    },
+    {
+      "number": 196,
+      "passed": true,
+      "steps": 11,
+      "tokens": 42476
+    },
+    {
+      "number": 197,
+      "passed": false,
+      "steps": 6,
+      "tokens": 20068
+    },
+    {
+      "number": 198,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27039
+    },
+    {
+      "number": 199,
+      "passed": true,
+      "steps": 6,
+      "tokens": 19915
+    },
+    {
+      "number": 200,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42613
+    },
+    {
+      "number": 201,
+      "passed": true,
+      "steps": 6,
+      "tokens": 22641
+    },
+    {
+      "number": 202,
+      "passed": false,
+      "steps": 10,
+      "tokens": 35298
+    },
+    {
+      "number": 203,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42663
+    },
+    {
+      "number": 204,
+      "passed": true,
+      "steps": 18,
+      "tokens": 58381
+    },
+    {
+      "number": 205,
+      "passed": true,
+      "steps": 18,
+      "tokens": 82873
+    },
+    {
+      "number": 206,
+      "passed": true,
+      "steps": 8,
+      "tokens": 30848
+    },
+    {
+      "number": 207,
+      "passed": true,
+      "steps": 7,
+      "tokens": 21449
+    },
+    {
+      "number": 208,
+      "passed": true,
+      "steps": 28,
+      "tokens": 127084
+    },
+    {
+      "number": 209,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28625
+    },
+    {
+      "number": 210,
+      "passed": true,
+      "steps": 16,
+      "tokens": 57999
+    },
+    {
+      "number": 211,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20835
+    },
+    {
+      "number": 212,
+      "passed": true,
+      "steps": 10,
+      "tokens": 36189
+    },
+    {
+      "number": 213,
+      "passed": true,
+      "steps": 13,
+      "tokens": 36758
+    },
+    {
+      "number": 214,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28582
+    },
+    {
+      "number": 215,
+      "passed": true,
+      "steps": 13,
+      "tokens": 50849
+    },
+    {
+      "number": 216,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28377
+    },
+    {
+      "number": 217,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27255
+    },
+    {
+      "number": 218,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27808
+    },
+    {
+      "number": 219,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34051
+    },
+    {
+      "number": 220,
+      "passed": true,
+      "steps": 30,
+      "tokens": 121406
+    },
+    {
+      "number": 221,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34528
+    },
+    {
+      "number": 222,
+      "passed": true,
+      "steps": 11,
+      "tokens": 39113
+    },
+    {
+      "number": 223,
+      "passed": true,
+      "steps": 14,
+      "tokens": 51397
+    },
+    {
+      "number": 224,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21497
+    },
+    {
+      "number": 225,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21335
+    },
+    {
+      "number": 226,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21141
+    },
+    {
+      "number": 227,
+      "passed": true,
+      "steps": 8,
+      "tokens": 29175
+    },
+    {
+      "number": 228,
+      "passed": true,
+      "steps": 16,
+      "tokens": 64140
+    },
+    {
+      "number": 229,
+      "passed": true,
+      "steps": 11,
+      "tokens": 36368
+    },
+    {
+      "number": 230,
+      "passed": true,
+      "steps": 12,
+      "tokens": 37198
+    },
+    {
+      "number": 231,
+      "passed": true,
+      "steps": 10,
+      "tokens": 30540
+    },
+    {
+      "number": 232,
+      "passed": true,
+      "steps": 11,
+      "tokens": 37602
+    },
+    {
+      "number": 233,
+      "passed": true,
+      "steps": 8,
+      "tokens": 30427
+    },
+    {
+      "number": 234,
+      "passed": true,
+      "steps": 10,
+      "tokens": 29417
+    },
+    {
+      "number": 235,
+      "passed": true,
+      "steps": 10,
+      "tokens": 39094
+    },
+    {
+      "number": 236,
+      "passed": true,
+      "steps": 12,
+      "tokens": 46103
+    },
+    {
+      "number": 237,
+      "passed": true,
+      "steps": 9,
+      "tokens": 37246
+    },
+    {
+      "number": 238,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28697
+    },
+    {
+      "number": 239,
+      "passed": true,
+      "steps": 11,
+      "tokens": 45397
+    },
+    {
+      "number": 240,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28868
+    },
+    {
+      "number": 241,
+      "passed": true,
+      "steps": 12,
+      "tokens": 45384
+    },
+    {
+      "number": 242,
+      "passed": true,
+      "steps": 15,
+      "tokens": 46817
+    },
+    {
+      "number": 243,
+      "passed": true,
+      "steps": 8,
+      "tokens": 31200
+    },
+    {
+      "number": 244,
+      "passed": true,
+      "steps": 10,
+      "tokens": 36890
+    },
+    {
+      "number": 245,
+      "passed": true,
+      "steps": 8,
+      "tokens": 29922
+    },
+    {
+      "number": 246,
+      "passed": true,
+      "steps": 8,
+      "tokens": 29369
+    },
+    {
+      "number": 247,
+      "passed": true,
+      "steps": 14,
+      "tokens": 56734
+    },
+    {
+      "number": 248,
+      "passed": true,
+      "steps": 12,
+      "tokens": 45357
+    },
+    {
+      "number": 249,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28915
+    },
+    {
+      "number": 250,
+      "passed": true,
+      "steps": 11,
+      "tokens": 44631
+    },
+    {
+      "number": 251,
+      "passed": true,
+      "steps": 9,
+      "tokens": 28881
+    },
+    {
+      "number": 252,
+      "passed": true,
+      "steps": 10,
+      "tokens": 38182
+    },
+    {
+      "number": 253,
+      "passed": true,
+      "steps": 9,
+      "tokens": 29506
+    },
+    {
+      "number": 254,
+      "passed": true,
+      "steps": 11,
+      "tokens": 37247
+    },
+    {
+      "number": 255,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27745
+    },
+    {
+      "number": 256,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28588
+    },
+    {
+      "number": 257,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28794
+    },
+    {
+      "number": 258,
+      "passed": true,
+      "steps": 11,
+      "tokens": 36339
+    },
+    {
+      "number": 259,
+      "passed": true,
+      "steps": 6,
+      "tokens": 21341
+    },
+    {
+      "number": 260,
+      "passed": true,
+      "steps": 15,
+      "tokens": 53481
+    },
+    {
+      "number": 261,
+      "passed": true,
+      "steps": 15,
+      "tokens": 54727
+    },
+    {
+      "number": 262,
+      "passed": true,
+      "steps": 19,
+      "tokens": 70345
+    },
+    {
+      "number": 263,
+      "passed": false,
+      "steps": 18,
+      "tokens": 63867
+    },
+    {
+      "number": 264,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35932
+    },
+    {
+      "number": 265,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27852
+    },
+    {
+      "number": 266,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27220
+    },
+    {
+      "number": 267,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27534
+    },
+    {
+      "number": 268,
+      "passed": true,
+      "steps": 34,
+      "tokens": 161870
+    },
+    {
+      "number": 269,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27244
+    },
+    {
+      "number": 270,
+      "passed": true,
+      "steps": 11,
+      "tokens": 35647
+    },
+    {
+      "number": 271,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28318
+    },
+    {
+      "number": 272,
+      "passed": true,
+      "steps": 11,
+      "tokens": 35567
+    },
+    {
+      "number": 273,
+      "passed": true,
+      "steps": 11,
+      "tokens": 42530
+    },
+    {
+      "number": 274,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27970
+    },
+    {
+      "number": 275,
+      "passed": true,
+      "steps": 11,
+      "tokens": 35078
+    },
+    {
+      "number": 276,
+      "passed": true,
+      "steps": 9,
+      "tokens": 27461
+    },
+    {
+      "number": 277,
+      "passed": true,
+      "steps": 13,
+      "tokens": 43153
+    },
+    {
+      "number": 278,
+      "passed": true,
+      "steps": 20,
+      "tokens": 78941
+    },
+    {
+      "number": 279,
+      "passed": true,
+      "steps": 19,
+      "tokens": 69370
+    },
+    {
+      "number": 280,
+      "passed": true,
+      "steps": 22,
+      "tokens": 79787
+    },
+    {
+      "number": 281,
+      "passed": true,
+      "steps": 15,
+      "tokens": 53755
+    },
+    {
+      "number": 282,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42805
+    },
+    {
+      "number": 283,
+      "passed": true,
+      "steps": 21,
+      "tokens": 76362
+    },
+    {
+      "number": 284,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34816
+    },
+    {
+      "number": 285,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35236
+    },
+    {
+      "number": 286,
+      "passed": true,
+      "steps": 14,
+      "tokens": 51614
+    },
+    {
+      "number": 287,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27247
+    },
+    {
+      "number": 288,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28034
+    },
+    {
+      "number": 289,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28029
+    },
+    {
+      "number": 290,
+      "passed": true,
+      "steps": 11,
+      "tokens": 42173
+    },
+    {
+      "number": 291,
+      "passed": true,
+      "steps": 14,
+      "tokens": 36827
+    },
+    {
+      "number": 292,
+      "passed": true,
+      "steps": 9,
+      "tokens": 28468
+    },
+    {
+      "number": 293,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28209
+    },
+    {
+      "number": 294,
+      "passed": true,
+      "steps": 12,
+      "tokens": 42498
+    },
+    {
+      "number": 295,
+      "passed": true,
+      "steps": 13,
+      "tokens": 42132
+    },
+    {
+      "number": 296,
+      "passed": true,
+      "steps": 13,
+      "tokens": 44156
+    },
+    {
+      "number": 297,
+      "passed": true,
+      "steps": 18,
+      "tokens": 65249
+    },
+    {
+      "number": 298,
+      "passed": true,
+      "steps": 14,
+      "tokens": 50207
+    },
+    {
+      "number": 299,
+      "passed": true,
+      "steps": 9,
+      "tokens": 34353
+    },
+    {
+      "number": 300,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26728
+    },
+    {
+      "number": 301,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27175
+    },
+    {
+      "number": 302,
+      "passed": true,
+      "steps": 12,
+      "tokens": 41536
+    },
+    {
+      "number": 303,
+      "passed": true,
+      "steps": 17,
+      "tokens": 38602
+    },
+    {
+      "number": 304,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34286
+    },
+    {
+      "number": 305,
+      "passed": true,
+      "steps": 19,
+      "tokens": 55122
+    },
+    {
+      "number": 306,
+      "passed": false,
+      "steps": 9,
+      "tokens": 36067
+    },
+    {
+      "number": 307,
+      "passed": true,
+      "steps": 18,
+      "tokens": 68887
+    },
+    {
+      "number": 308,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35307
+    },
+    {
+      "number": 309,
+      "passed": true,
+      "steps": 20,
+      "tokens": 75121
+    },
+    {
+      "number": 310,
+      "passed": true,
+      "steps": 27,
+      "tokens": 91144
+    },
+    {
+      "number": 311,
+      "passed": true,
+      "steps": 17,
+      "tokens": 88589
+    },
+    {
+      "number": 312,
+      "passed": true,
+      "steps": 17,
+      "tokens": 59655
+    },
+    {
+      "number": 313,
+      "passed": true,
+      "steps": 8,
+      "tokens": 29576
+    },
+    {
+      "number": 314,
+      "passed": true,
+      "steps": 8,
+      "tokens": 31412
+    },
+    {
+      "number": 315,
+      "passed": true,
+      "steps": 9,
+      "tokens": 30712
+    },
+    {
+      "number": 316,
+      "passed": true,
+      "steps": 11,
+      "tokens": 45436
+    },
+    {
+      "number": 317,
+      "passed": true,
+      "steps": 11,
+      "tokens": 37339
+    },
+    {
+      "number": 318,
+      "passed": true,
+      "steps": 9,
+      "tokens": 28593
+    },
+    {
+      "number": 319,
+      "passed": true,
+      "steps": 7,
+      "tokens": 23310
+    },
+    {
+      "number": 320,
+      "passed": true,
+      "steps": 13,
+      "tokens": 47491
+    },
+    {
+      "number": 321,
+      "passed": true,
+      "steps": 6,
+      "tokens": 20325
+    },
+    {
+      "number": 322,
+      "passed": true,
+      "steps": 9,
+      "tokens": 30655
+    },
+    {
+      "number": 323,
+      "passed": true,
+      "steps": 22,
+      "tokens": 81480
+    },
+    {
+      "number": 324,
+      "passed": true,
+      "steps": 9,
+      "tokens": 28832
+    },
+    {
+      "number": 325,
+      "passed": true,
+      "steps": 10,
+      "tokens": 40133
+    },
+    {
+      "number": 326,
+      "passed": true,
+      "steps": 11,
+      "tokens": 37364
+    },
+    {
+      "number": 327,
+      "passed": true,
+      "steps": 9,
+      "tokens": 29314
+    },
+    {
+      "number": 328,
+      "passed": true,
+      "steps": 11,
+      "tokens": 40265
+    },
+    {
+      "number": 329,
+      "passed": true,
+      "steps": 11,
+      "tokens": 38525
+    },
+    {
+      "number": 330,
+      "passed": true,
+      "steps": 11,
+      "tokens": 43314
+    },
+    {
+      "number": 331,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34854
+    },
+    {
+      "number": 332,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34494
+    },
+    {
+      "number": 333,
+      "passed": true,
+      "steps": 9,
+      "tokens": 27911
+    },
+    {
+      "number": 334,
+      "passed": true,
+      "steps": 14,
+      "tokens": 49861
+    },
+    {
+      "number": 335,
+      "passed": true,
+      "steps": 11,
+      "tokens": 43385
+    },
+    {
+      "number": 336,
+      "passed": true,
+      "steps": 10,
+      "tokens": 35096
+    },
+    {
+      "number": 337,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34871
+    },
+    {
+      "number": 338,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26995
+    },
+    {
+      "number": 339,
+      "passed": true,
+      "steps": 16,
+      "tokens": 55007
+    },
+    {
+      "number": 340,
+      "passed": true,
+      "steps": 8,
+      "tokens": 27666
+    },
+    {
+      "number": 341,
+      "passed": true,
+      "steps": 13,
+      "tokens": 50665
+    },
+    {
+      "number": 342,
+      "passed": true,
+      "steps": 13,
+      "tokens": 42566
+    },
+    {
+      "number": 343,
+      "passed": true,
+      "steps": 8,
+      "tokens": 26905
+    },
+    {
+      "number": 344,
+      "passed": true,
+      "steps": 10,
+      "tokens": 36198
+    },
+    {
+      "number": 345,
+      "passed": true,
+      "steps": 10,
+      "tokens": 34667
+    },
+    {
+      "number": 346,
+      "passed": true,
+      "steps": 15,
+      "tokens": 42937
+    },
+    {
+      "number": 347,
+      "passed": true,
+      "steps": 13,
+      "tokens": 41955
+    },
+    {
+      "number": 348,
+      "passed": true,
+      "steps": 14,
+      "tokens": 43461
+    },
+    {
+      "number": 349,
+      "passed": true,
+      "steps": 24,
+      "tokens": 96909
+    },
+    {
+      "number": 350,
+      "passed": true,
+      "steps": 8,
+      "tokens": 28306
+    },
+    {
+      "number": 351,
+      "passed": true,
+      "steps": 7,
+      "tokens": 20659
+    },
+    {
+      "number": 352,
+      "passed": false,
+      "steps": 8,
+      "tokens": 30331
+    },
+    {
+      "number": 353,
+      "passed": false,
+      "steps": 10,
+      "tokens": 40618
+    },
+    {
+      "number": 354,
+      "passed": true,
+      "steps": 10,
+      "tokens": 48442
+    },
+    {
+      "number": 355,
+      "passed": false,
+      "steps": 8,
+      "tokens": 29056
+    },
+    {
+      "number": 356,
+      "passed": true,
+      "steps": 6,
+      "tokens": 24365
+    },
+    {
+      "number": 357,
+      "passed": false,
+      "steps": 12,
+      "tokens": 50027
+    },
+    {
+      "number": 358,
+      "passed": true,
+      "steps": 73,
+      "tokens": 1189741
+    },
+    {
+      "number": 359,
+      "passed": true,
+      "steps": 12,
+      "tokens": 51799
+    },
+    {
+      "number": 360,
+      "passed": true,
+      "steps": 23,
+      "tokens": 100372
+    },
+    {
+      "number": 361,
+      "passed": true,
+      "steps": 18,
+      "tokens": 82033
+    },
+    {
+      "number": 362,
+      "passed": true,
+      "steps": 13,
+      "tokens": 53769
+    },
+    {
+      "number": 363,
+      "passed": true,
+      "steps": 12,
+      "tokens": 57300
+    },
+    {
+      "number": 364,
+      "passed": true,
+      "steps": 16,
+      "tokens": 47083
+    },
+    {
+      "number": 365,
+      "passed": true,
+      "steps": 34,
+      "tokens": 106168
+    },
+    {
+      "number": 366,
+      "passed": true,
+      "steps": 12,
+      "tokens": 51433
+    },
+    {
+      "number": 367,
+      "passed": true,
+      "steps": 9,
+      "tokens": 29296
+    },
+    {
+      "number": 368,
+      "passed": true,
+      "steps": 16,
+      "tokens": 66658
+    },
+    {
+      "number": 369,
+      "passed": true,
+      "steps": 10,
+      "tokens": 33966
+    },
+    {
+      "number": 370,
+      "passed": false,
+      "steps": 10,
+      "tokens": 40592
+    },
+    {
+      "number": 371,
+      "passed": false,
+      "steps": 13,
+      "tokens": 48841
+    },
+    {
+      "number": 372,
+      "passed": true,
+      "steps": 7,
+      "tokens": 24638
+    },
+    {
+      "number": 373,
+      "passed": true,
+      "steps": 10,
+      "tokens": 38744
+    },
+    {
+      "number": 374,
+      "passed": true,
+      "steps": 26,
+      "tokens": 146332
+    },
+    {
+      "number": 375,
+      "passed": true,
+      "steps": 7,
+      "tokens": 22820
+    },
+    {
+      "number": 376,
+      "passed": true,
+      "steps": 11,
+      "tokens": 41140
+    },
+    {
+      "number": 377,
+      "passed": true,
+      "steps": 11,
+      "tokens": 40658
+    },
+    {
+      "number": 378,
+      "passed": false,
+      "steps": 8,
+      "tokens": 22810
+    },
+    {
+      "number": 379,
+      "passed": true,
+      "steps": 13,
+      "tokens": 38956
+    },
+    {
+      "number": 380,
+      "passed": true,
+      "steps": 11,
+      "tokens": 38131
+    },
+    {
+      "number": 381,
+      "passed": true,
+      "steps": 11,
+      "tokens": 41891
+    },
+    {
+      "number": 382,
+      "passed": true,
+      "steps": 22,
+      "tokens": 96100
+    },
+    {
+      "number": 383,
+      "passed": true,
+      "steps": 16,
+      "tokens": 73026
+    },
+    {
+      "number": 384,
+      "passed": false,
+      "steps": 28,
+      "tokens": 125903
+    },
+    {
+      "number": 385,
+      "passed": true,
+      "steps": 9,
+      "tokens": 37841
+    },
+    {
+      "number": 386,
+      "passed": true,
+      "steps": 11,
+      "tokens": 48239
+    },
+    {
+      "number": 387,
+      "passed": true,
+      "steps": 10,
+      "tokens": 37602
+    },
+    {
+      "number": 388,
+      "passed": true,
+      "steps": 16,
+      "tokens": 67689
+    },
+    {
+      "number": 389,
+      "passed": false,
+      "steps": 17,
+      "tokens": 75585
+    },
+    {
+      "number": 390,
+      "passed": true,
+      "steps": 13,
+      "tokens": 53829
+    },
+    {
+      "number": 391,
+      "passed": true,
+      "steps": 12,
+      "tokens": 46736
+    }
+  ]
+}

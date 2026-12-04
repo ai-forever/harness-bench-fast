@@ -357,29 +357,29 @@ def build():
     telemetry["rows"]["brain-haiku-experiment"] = usage
     telemetry["rows"].update(haiku_usage)
     telemetry["rows"]["universal-agent-deepseek"] = ua_deepseek["subset_telemetry"]
-    agentic_path = ROOT / "docs/gigaagentic-v3-codex-light.json"
-    source = agentic_path.read_text(encoding="utf-8")
-    agentic = json.loads(source)
-    tasks = agentic["tasks"]
-    assert [task["number"] for task in tasks] == list(range(1, 392))
-    assert all(type(task["passed"]) is bool for task in tasks)
-    digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
-    row_id = "gigaagentic-v3-codex-light"
-    rows.append({
-        "id": row_id, "model": agentic["model"], "harness": agentic["harness"], "runs": 1,
-        "reasoning_effort": agentic["reasoning_effort"], "source_version": agentic["task_set_version"],
-        "measurement_date": agentic["measurement_date"], "measurement_type": "fresh_light",
-        "measurement_valid": True, "source_sha256": digest, "details_url": agentic_path.name,
-        "light": metric(sum(task["passed"] for task in tasks), len(tasks)),
-        "medium": None, "medium_historical": None, "wave19": None,
-    })
-    usage = {"tasks": len(tasks), "observed_tasks": len(tasks),
-             "sources_sha256": [digest], "notes": [agentic["accounting"]]}
-    for key in ("steps", "tokens"):
-        assert all(type(task[key]) is int and task[key] >= 0 for task in tasks)
-        usage[key] = {"value": sum(task[key] for task in tasks),
-                      "covered_tasks": len(tasks), "status": "complete"}
-    telemetry["rows"][row_id] = {"light": usage}
+    for row_id in ("gigaagentic-v3-codex-light", "qwen3.6-35b-a3b-codex-light"):
+        report_path = ROOT / "docs" / f"{row_id}.json"
+        source = report_path.read_text(encoding="utf-8")
+        report = json.loads(source)
+        tasks = report["tasks"]
+        assert [task["number"] for task in tasks] == list(range(1, 392))
+        assert all(type(task["passed"]) is bool for task in tasks)
+        digest = hashlib.sha256(source.encode("utf-8")).hexdigest()
+        rows.append({
+            "id": row_id, "model": report["model"], "harness": report["harness"], "runs": 1,
+            "reasoning_effort": report["reasoning_effort"], "source_version": report["task_set_version"],
+            "measurement_date": report["measurement_date"], "measurement_type": "fresh_light",
+            "measurement_valid": True, "source_sha256": digest, "details_url": report_path.name,
+            "light": metric(sum(task["passed"] for task in tasks), len(tasks)),
+            "medium": None, "medium_historical": None, "wave19": None,
+        })
+        usage = {"tasks": len(tasks), "observed_tasks": len(tasks),
+                 "sources_sha256": [digest], "notes": [report["accounting"]]}
+        for key in ("steps", "tokens"):
+            assert all(type(task[key]) is int and task[key] >= 0 for task in tasks)
+            usage[key] = {"value": sum(task[key] for task in tasks),
+                          "covered_tasks": len(tasks), "status": "complete"}
+        telemetry["rows"][row_id] = {"light": usage}
     attach_telemetry(rows, telemetry)
     APPEND_WAVE21(rows, ROOT)
     APPEND_FRESH_ROWS(rows, ROOT)
