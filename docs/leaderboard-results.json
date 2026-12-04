@@ -3710,6 +3710,52 @@
       }
     },
     {
+      "id": "gigaagentic-v3-codex-light",
+      "model": "GigaAgentic v3",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-03",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "0dc63f996357df51d63ad531b771f3bb66c5866eba340de79f317705c691384d",
+      "details_url": "gigaagentic-v3-codex-light.json",
+      "light": {
+        "passed": 341,
+        "total": 391,
+        "wilson95": [
+          0.8353640822910333,
+          0.9016405900884934
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "0dc63f996357df51d63ad531b771f3bb66c5866eba340de79f317705c691384d"
+          ],
+          "notes": [
+            "First completed Codex turn with a verifier outcome for each task, including failures. Gateway access and bad-request errors were retried. Usage covers the retained attempts."
+          ],
+          "steps": {
+            "value": 2283,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 174279883,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
       "id": "wave21-sonnet55_80",
       "model": "Sonnet 5.5 (high)",
       "harness": "DeepAgents 0.6.12 · 80 graph steps",

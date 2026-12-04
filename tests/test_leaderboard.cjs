@@ -4,13 +4,13 @@ const { selectResults, formatPassed, formatUsage } = require("../docs/leaderboar
 const data = JSON.parse(fs.readFileSync(require("node:path").join(__dirname, "../docs/leaderboard-results.json")));
 const light = selectResults(data, "light", "historical", "");
 const medium = selectResults(data, "medium", "historical", "");
-assert.equal(light.length, 92);
+assert.equal(light.length, 93);
 assert.equal(medium.length, 78);
 assert.equal(selectResults(data, "medium", "current", "").length, 19);
 for (const rows of [light, medium]) {
   for (let i = 1; i < rows.length; i++) assert.ok(rows[i - 1].result.passed >= rows[i].result.passed);
 }
-assert.equal(selectResults(data, "light", "historical", "  CODEX ").length, 2);
+assert.equal(selectResults(data, "light", "historical", "  CODEX ").length, 3);
 assert.equal(selectResults(data, "light", "historical", "no-such-model").length, 0);
 assert.equal(formatPassed(390), "390");
 assert.equal(formatPassed(389 + 1 / 3), "389.3");
