@@ -3811,7 +3811,7 @@
       "measurement_date": "2026-12-04",
       "measurement_type": "fresh_light",
       "measurement_valid": true,
-      "source_sha256": "d2b3bbf2e42a838e16e339dd93a09ea527637244124be331c83087cd83f9194e",
+      "source_sha256": "c26d9e97d309805634203d0e172fbde995f80ceee79d509102f5b7b581a9a307",
       "details_url": "qwen4-35b-a3b-codex-light.json",
       "light": {
         "passed": 386,
@@ -3819,7 +3819,8 @@
         "wilson95": [
           0.970418447697022,
           0.9945258140782346
-        ]
+        ],
+        "note": "host execution (isolation: none)"
       },
       "medium": null,
       "medium_historical": null,
@@ -3829,10 +3830,10 @@
           "tasks": 391,
           "observed_tasks": 391,
           "sources_sha256": [
-            "d2b3bbf2e42a838e16e339dd93a09ea527637244124be331c83087cd83f9194e"
+            "c26d9e97d309805634203d0e172fbde995f80ceee79d509102f5b7b581a9a307"
           ],
           "notes": [
-            "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task."
+            "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task. The runner executed Light tasks on the host with isolation set to none."
           ],
           "steps": {
             "value": 2631,

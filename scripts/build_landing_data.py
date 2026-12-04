@@ -373,6 +373,8 @@ def build():
             "light": metric(sum(task["passed"] for task in tasks), len(tasks)),
             "medium": None, "medium_historical": None, "wave19": None,
         })
+        if report.get("isolation") == "none":
+            rows[-1]["light"]["note"] = "host execution (isolation: none)"
         usage = {"tasks": len(tasks), "observed_tasks": len(tasks),
                  "sources_sha256": [digest], "notes": [report["accounting"]]}
         for key in ("steps", "tokens"):

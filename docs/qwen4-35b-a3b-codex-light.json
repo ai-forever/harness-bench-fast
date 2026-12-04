@@ -4,7 +4,7 @@
   "reasoning_effort": "default",
   "task_set_version": "0.21.3",
   "measurement_date": "2026-12-04",
-  "accounting": "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task.",
+  "accounting": "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task. The runner executed Light tasks on the host with isolation set to none.",
   "tasks": [
     {
       "number": 1,
@@ -2352,5 +2352,6 @@
       "steps": 6,
       "tokens": 21679
     }
-  ]
+  ],
+  "isolation": "none"
 }
