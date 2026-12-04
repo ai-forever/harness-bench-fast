@@ -105,6 +105,7 @@
     "new_model_calls": 0
   },
   "provenance": {
+    "qwen4_codex_sha256": "bceaebf64df88827b49908c43c430217fa453097b0bc474477af4af13193fd65",
     "gigachat_4_cloudru_pi_sha256": "5a5c633e670f7d45b58f146e87856034dade48ad320eb7ec409340d99640a488",
     "gigachat_4_37b_miniswe_sha256": "df1aab95ede4747feda707f20d8ac1a4a2cce15dfb6fafc6f772a72e25a12144",
     "legacy_results_sha256": "475eb5fafc525fc9b28fd29341528e05a090f265d972aa25c7161eb2c2cb3272",
@@ -117,15 +118,15 @@
     "claudecode_haiku_openrouter_sha256": "d84e281976e2cf2536c062088d602214a852510dfad0f5b68f46a16e129a62fc"
   },
   "summary": {
-    "rows": 125,
-    "ranked_rows": 11,
+    "rows": 126,
+    "ranked_rows": 12,
     "coverage": {
       "1": 1,
       "10": 8,
       "40": 88,
       "80": 16,
       "84": 1,
-      "90": 11
+      "90": 12
     }
   },
   "rows": [
@@ -17106,7 +17107,7 @@
       "observed_passed": 38,
       "overall_passed": 38,
       "score": 0.4222222222222222,
-      "rank": 8,
+      "rank": 9,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -17271,7 +17272,7 @@
       "observed_passed": 29,
       "overall_passed": 29,
       "score": 0.32222222222222224,
-      "rank": 9,
+      "rank": 10,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -17436,7 +17437,7 @@
       "observed_passed": 0,
       "overall_passed": 0,
       "score": 0.0,
-      "rank": 11,
+      "rank": 12,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -18777,7 +18778,7 @@
       "observed_passed": 16,
       "overall_passed": 16,
       "score": 0.17777777777777778,
-      "rank": 10,
+      "rank": 11,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -18945,7 +18946,7 @@
       "observed_passed": 53,
       "overall_passed": 53,
       "score": 0.5888888888888889,
-      "rank": 7,
+      "rank": 8,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -19134,6 +19135,165 @@
         "tokens": {
           "value": 111698173,
           "covered_tasks": 83,
+          "status": "partial",
+          "lower_bound": true
+        }
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-codex-medium90",
+      "profile_id": "qwen4-35b-a3b-codex-medium90",
+      "model": "Qwen4-35B-A3B",
+      "harness": "Codex CLI 0.173.0",
+      "runs": 1,
+      "source_version": "0.21.3",
+      "reasoning_effort": "default",
+      "measurement_type": "fresh_medium90",
+      "measurement_valid": true,
+      "details_url": "qwen4-35b-a3b-codex-medium90.json",
+      "previous": {
+        "passed": 51,
+        "measured": 80,
+        "total": 80,
+        "scope_note": "Retained valid verdicts after infrastructure retries"
+      },
+      "wave21": {
+        "passed": 9,
+        "measured": 10,
+        "total": 10,
+        "scope_note": "Retained valid verdicts after infrastructure retries"
+      },
+      "components": [
+        {
+          "task_numbers": [
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432,
+            433,
+            434,
+            435,
+            436,
+            437,
+            438,
+            439,
+            440,
+            441,
+            442,
+            443,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471
+          ],
+          "passed": 51,
+          "source_version": "0.21.3",
+          "note": "Retained valid verdicts after infrastructure retries"
+        },
+        {
+          "task_numbers": [
+            512,
+            518,
+            520,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            530
+          ],
+          "passed": 9,
+          "source_version": "0.21.3",
+          "note": "Retained valid verdicts after infrastructure retries"
+        }
+      ],
+      "measured_tasks": 90,
+      "target_tasks": 90,
+      "missing_task_numbers": [],
+      "observed_passed": 60,
+      "overall_passed": 60,
+      "score": 0.6666666666666666,
+      "rank": 6,
+      "status": "complete",
+      "usage": {
+        "tasks": 90,
+        "observed_tasks": 90,
+        "notes": [
+          "Retained public measurement counters only. Missing tasks are unmeasured, not failures.",
+          "Task counts show counter availability, not full request-level accounting."
+        ],
+        "sources_sha256": [],
+        "steps": {
+          "value": 5596,
+          "covered_tasks": 89,
+          "status": "partial",
+          "lower_bound": true
+        },
+        "tokens": {
+          "value": 50278249,
+          "covered_tasks": 89,
           "status": "partial",
           "lower_bound": true
         }

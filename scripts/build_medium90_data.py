@@ -94,6 +94,22 @@ def assemble_row(identity, components):
             "usage": usage}
 
 
+def retained_components(tasks, version):
+    components = []
+    for numbers in (range(392, 472), SELECTED):
+        subset = [t for t in tasks if t["number"] in numbers]
+        usage = {}
+        for metric in ("steps", "tokens"):
+            values = [t[metric] for t in subset if t[metric] is not None]
+            usage[metric] = {"value": sum(values), "covered_tasks": len(values),
+                             "status": "complete" if len(values) == len(subset) else "partial",
+                             "lower_bound": len(values) != len(subset)}
+        components.append(component([t["number"] for t in subset],
+                                    {"total": len(subset), "passed": sum(t["passed"] for t in subset)},
+                                    usage, version, "Retained valid verdicts after infrastructure retries"))
+    return components
+
+
 def build(root=ROOT):
     legacy_path = root / "docs/leaderboard-results.json"
     wave_path = root / "docs/wave21-results.json"
@@ -352,19 +368,15 @@ def build(root=ROOT):
                 "runs": 1, "source_version": openrouter["task_set_version"],
                 "reasoning_effort": openrouter["reasoning_effort"], "measurement_type": "interrupted_medium90",
                 "measurement_valid": True, "details_url": "claudecode-haiku-openrouter-medium90.html"}
-    components = []
-    for numbers in (range(392, 472), SELECTED):
-        subset = [t for t in openrouter["tasks"] if t["number"] in numbers]
-        usage = {}
-        for metric in ("steps", "tokens"):
-            values = [t[metric] for t in subset if t[metric] is not None]
-            usage[metric] = {"value": sum(values), "covered_tasks": len(values),
-                             "status": "complete" if len(values) == len(subset) else "partial",
-                             "lower_bound": len(values) != len(subset)}
-        components.append(component([t["number"] for t in subset],
-                                    {"total": len(subset), "passed": sum(t["passed"] for t in subset)},
-                                    usage, openrouter["task_set_version"], "Retained valid verdicts after infrastructure retries"))
-    rows.append(assemble_row(identity, components))
+    rows.append(assemble_row(identity, retained_components(openrouter["tasks"], openrouter["task_set_version"])))
+    qwen_path = root / "docs/qwen4-35b-a3b-codex-medium90.json"
+    qwen = json.loads(qwen_path.read_text(encoding="utf-8"))
+    assert [task["number"] for task in qwen["tasks"]] == NUMBERS
+    identity = {"id": qwen_path.stem, "profile_id": qwen_path.stem, "model": qwen["model"],
+                "harness": qwen["harness"], "runs": 1, "source_version": qwen["task_set_version"],
+                "reasoning_effort": qwen["reasoning_effort"], "measurement_type": "fresh_medium90",
+                "measurement_valid": True, "details_url": qwen_path.name}
+    rows.append(assemble_row(identity, retained_components(qwen["tasks"], qwen["task_set_version"])))
     assert len({r["id"] for r in rows}) == len(rows)
     complete = sorted((r for r in rows if r["score"] is not None), key=lambda r: -r["score"])
     for r in complete:
@@ -379,7 +391,7 @@ def build(root=ROOT):
                        "incompatible_pairs": "Historical DeepAgents GLM/DeepSeek enabled native subagents; new wave21 disabled them. Keep separate profiles. 80/160 graph steps and model API request caps are distinct.",
                        "controls": "Forty wave20 controls and ten unselected calibration tasks excluded from Medium90.",
                        "new_model_calls": 0},
-            "provenance": {"gigachat_4_cloudru_pi_sha256": fingerprint(cloudru_pi_path), "gigachat_4_37b_miniswe_sha256": fingerprint(giga_path), "legacy_results_sha256": fingerprint(legacy_path), "wave21_results_sha256": fingerprint(wave_path), "haiku_medium90_sha256": fingerprint(fresh_path), "codex_medium90_sha256": fingerprint(codex90_path), "miniswe_medium90_sha256": fingerprint(miniswe90_path), "claudecode_sonnet_medium90_sha256": fingerprint(claudecode_sonnet90_path), "pi_deepseek0731_medium90_sha256": fingerprint(pi0731_path), "claudecode_haiku_openrouter_sha256": fingerprint(openrouter_path)},
+            "provenance": {"qwen4_codex_sha256": fingerprint(qwen_path), "gigachat_4_cloudru_pi_sha256": fingerprint(cloudru_pi_path), "gigachat_4_37b_miniswe_sha256": fingerprint(giga_path), "legacy_results_sha256": fingerprint(legacy_path), "wave21_results_sha256": fingerprint(wave_path), "haiku_medium90_sha256": fingerprint(fresh_path), "codex_medium90_sha256": fingerprint(codex90_path), "miniswe_medium90_sha256": fingerprint(miniswe90_path), "claudecode_sonnet_medium90_sha256": fingerprint(claudecode_sonnet90_path), "pi_deepseek0731_medium90_sha256": fingerprint(pi0731_path), "claudecode_haiku_openrouter_sha256": fingerprint(openrouter_path)},
             "summary": {"rows": len(rows), "ranked_rows": len(complete),
                         "coverage": {str(n): sum(r["measured_tasks"] == n for r in rows) for n in sorted({r["measured_tasks"] for r in rows})}},
             "rows": rows}
