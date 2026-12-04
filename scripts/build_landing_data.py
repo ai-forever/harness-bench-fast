@@ -357,7 +357,7 @@ def build():
     telemetry["rows"]["brain-haiku-experiment"] = usage
     telemetry["rows"].update(haiku_usage)
     telemetry["rows"]["universal-agent-deepseek"] = ua_deepseek["subset_telemetry"]
-    for row_id in ("gigaagentic-v3-codex-light", "qwen3.6-35b-a3b-codex-light"):
+    for row_id in ("gigaagentic-v3-codex-light", "qwen3.6-35b-a3b-codex-light", "qwen4-35b-a3b-codex-light"):
         report_path = ROOT / "docs" / f"{row_id}.json"
         source = report_path.read_text(encoding="utf-8")
         report = json.loads(source)

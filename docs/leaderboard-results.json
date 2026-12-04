@@ -3802,6 +3802,52 @@
       }
     },
     {
+      "id": "qwen4-35b-a3b-codex-light",
+      "model": "Qwen4-35B-A3B",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-04",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "d2b3bbf2e42a838e16e339dd93a09ea527637244124be331c83087cd83f9194e",
+      "details_url": "qwen4-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 386,
+        "total": 391,
+        "wilson95": [
+          0.970418447697022,
+          0.9945258140782346
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "d2b3bbf2e42a838e16e339dd93a09ea527637244124be331c83087cd83f9194e"
+          ],
+          "notes": [
+            "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task."
+          ],
+          "steps": {
+            "value": 2631,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 10668862,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
       "id": "wave21-sonnet55_80",
       "model": "Sonnet 5.5 (high)",
       "harness": "DeepAgents 0.6.12 · 80 graph steps",
