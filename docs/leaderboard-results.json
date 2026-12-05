@@ -3849,6 +3849,52 @@
       }
     },
     {
+      "id": "qwen3.5-35b-a3b-codex-light",
+      "model": "Qwen3.5-35B-A3B",
+      "harness": "Codex CLI 0.173.0",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-05",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "c1c8a04ecf06c72d8e2312dfcef39080ef1c49fce3898fcb933bb24d4039c84d",
+      "details_url": "qwen3.5-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 365,
+        "total": 391,
+        "wilson95": [
+          0.9043519616177298,
+          0.9542204917728527
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "c1c8a04ecf06c72d8e2312dfcef39080ef1c49fce3898fcb933bb24d4039c84d"
+          ],
+          "notes": [
+            "Native Codex usage from retained attempts. The model used the Responses API with default reasoning effort. Web search and multi-agent mode were disabled. Verifier outcomes, task timeouts and output-budget exhaustion were retained."
+          ],
+          "steps": {
+            "value": 4074,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 16080943,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
       "id": "wave21-sonnet55_80",
       "model": "Sonnet 5.5 (high)",
       "harness": "DeepAgents 0.6.12 · 80 graph steps",
