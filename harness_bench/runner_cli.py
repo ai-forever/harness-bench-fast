@@ -1101,6 +1101,10 @@ def _task_run_with_cli_stats(
 ) -> TaskRun:
     native = _deepagents_worker_result(result.stdout or "") if result is not None else None
     stats = cli_stats if cli_stats is not None else ({key: value for key, value in native.get("stats", {}).items() if key.startswith("agent_") and key in TaskRun.__dataclass_fields__} if native else None)
+    if stats is None and result is not None:
+        freehand = _freehand_result(result.stdout or "")
+        if freehand is not None:
+            stats = freehand["stats"]
     if stats is None:
         stats = _codex_json_event_stats(result.stdout or "") if result is not None else None
     if stats is None and result is not None:
@@ -1478,6 +1482,42 @@ def _deepagents_worker_result(stdout: str) -> dict | None:
     return None
 
 
+def _freehand_result(stdout: str) -> dict | None:
+    """Accept one bounded terminal event from the HBF FreeHand launcher."""
+    events = []
+    for line in output_lines(stdout):
+        if len(line) > 16384 or '"hbf_freehand_result"' not in line:
+            continue
+        try:
+            event = json.loads(line)
+        except (ValueError, TypeError):
+            continue
+        if isinstance(event, dict) and event.get("type") == "hbf_freehand_result":
+            events.append(event)
+            if len(events) > 1:
+                return None
+    if len(events) != 1:
+        return None
+    event = events[0]
+    stats = event.get("stats")
+    models = event.get("response_models")
+    if (event.get("status") not in {"done", "stopped_max_turns", "error", "context_full",
+                                     "stopped_refusal", "stopped_max_cost", "stopped_usage_limit"}
+            or (event.get("native_exit_code") is not None
+                and type(event.get("native_exit_code")) is not int)
+            or not isinstance(stats, dict)
+            or not isinstance(models, list)
+            or any(not isinstance(model, str) or len(model) > 256 for model in models)
+            or not isinstance(event.get("requested_model", ""), str)
+            or len(event.get("requested_model", "")) > 256
+            or any(key not in _AGENT_METRIC_KEYS or type(value) is not int or value < 0
+                   for key, value in stats.items())
+            or event.get("failure_kind") not in {None, "infrastructure", "model"}
+            or type(event.get("retryable")) is not bool):
+        return None
+    return event
+
+
 def _infrastructure_error(result: subprocess.CompletedProcess[str]) -> str | None:
     """Only explicit launcher/provider errors; tool/pytest failures remain scored.
 
@@ -1566,6 +1606,7 @@ def run_task_cli(
     if isolation not in {"none", "bwrap"}:
         raise ValueError(f"unknown isolation mode: {isolation}")
     is_strands = _is_strands_print_command(base_argv)
+    is_freehand = Path(base_argv[0]).name == "hb-freehand"
     artifacts_root = artifacts_root or Path("jobs/cli_artifacts").resolve()
     identity = {"isolation": isolation, "cli_command_sha256": hashlib.sha256(cli_command.encode()).hexdigest(),
                 "runtime_paths": list(runtime_paths), "timeout": timeout, **runtime_identity}
@@ -1616,6 +1657,7 @@ def run_task_cli(
         trusted_session = None
         completion_receipt = None
         agent_timed_out = False
+        freehand_terminal = None
         try:
             task.setup(workspace)
             if getattr(task, "requires_trusted_service", False):
@@ -1662,6 +1704,17 @@ def run_task_cli(
             if agent_elapsed > timeout:
                 raise subprocess.TimeoutExpired(argv, timeout, result.stdout, result.stderr)
             native = None if is_strands else _deepagents_worker_result(result.stdout or "")
+            if is_freehand:
+                freehand_terminal = _freehand_result(result.stdout or "")
+                if freehand_terminal is None:
+                    native = {"failure_kind": "infrastructure", "message": "FreeHand terminal event is missing or invalid", "retryable": False}
+                elif freehand_terminal.get("failure_kind"):
+                    native = freehand_terminal
+                elif (freehand_terminal["status"] not in {"done", "stopped_max_turns"}
+                      or freehand_terminal["native_exit_code"] != 0
+                      or freehand_terminal["stats"].get("agent_llm_calls", 0) < 1
+                      or result.returncode != 0):
+                    native = {"failure_kind": "infrastructure", "message": "FreeHand did not finish a valid native run", "retryable": False}
             # Strands stdout is human-readable assistant/tool text, not the
             # structured error events supported by some other CLI runners.
             error_source = subprocess.CompletedProcess(result.args, result.returncode, "", result.stderr) if is_strands else result
@@ -1751,6 +1804,14 @@ def run_task_cli(
                 entry["strands_cli"] = {**_strands_cli_metadata(base_argv),
                                         "usage_scope": "cli_footer",
                                         "footer_usage_complete": _strands_print_usage(result.stdout)[1]}
+            if is_freehand and freehand_terminal is not None:
+                entry["freehand"] = {
+                    "native_status": freehand_terminal["status"],
+                    "native_exit_code": freehand_terminal["native_exit_code"],
+                    "requested_model": freehand_terminal.get("requested_model"),
+                    "response_models": freehand_terminal["response_models"],
+                    "reasoning_level": freehand_terminal.get("reasoning_effort", "default"),
+                }
             history.append(entry)
             if trusted_session is not None:
                 try:

@@ -1,0 +1,53 @@
+# FreeHand on HBF
+
+The `scripts/hb-freehand` adapter runs one headless session of the pinned FreeHand
+v4 pack per HBF task. Stage the Linux x86_64 pack and a copy of the adapter
+outside the HBF checkout. Medium includes trusted-service tasks, and bubblewrap
+rejects runtime mounts that expose the benchmark source or answer data.
+
+Extract the pinned v4 archive into a fresh staging directory, run its
+`bin/conda-unpack`, and copy `scripts/hb-freehand` to `bin/hb-freehand` there.
+Point `HBF_FREEHAND_PACK_DIR` to that directory. The sandbox manifest must
+allowlist only the staged runtime, for example:
+
+```json
+{"runtime_paths": ["/absolute/path/to/staged-freehand-v4"]}
+```
+
+Keep the provider credential in a host-side proxy. Set `HBF_FREEHAND_API_BASE`
+to that proxy's per-run API base, `OPENAI_API_KEY` to a temporary proxy token,
+and `HBF_FREEHAND_MODEL` to the privately recorded model ID. FreeHand's
+configured shell environment policy filters the token from model-run commands.
+Do not pass the provider credential into bubblewrap or save it in the checkout.
+
+With `HBF_FREEHAND_MANIFEST` pointing to the manifest above, run one attempt
+per task and request pass@1 explicitly:
+
+```bash
+uv run python -m harness_bench run-cli \
+  --suite light --isolation bwrap --attempts 1 --pass@ 1 \
+  --cli-command "$HBF_FREEHAND_PACK_DIR/bin/hb-freehand" \
+  --sandbox-manifest "$HBF_FREEHAND_MANIFEST" \
+  --json-output jobs/freehand-light.json \
+  --artifacts-dir jobs/freehand-light-artifacts --allow-task-failures
+
+uv run python -m harness_bench run-cli \
+  --suite medium --isolation bwrap --attempts 1 --pass@ 1 \
+  --cli-command "$HBF_FREEHAND_PACK_DIR/bin/hb-freehand" \
+  --sandbox-manifest "$HBF_FREEHAND_MANIFEST" \
+  --json-output jobs/freehand-medium.json \
+  --artifacts-dir jobs/freehand-medium-artifacts --allow-task-failures
+```
+
+For task-set membership v0.21.3, Light has **391** tasks (IDs 1–391) and
+Medium has **90** tasks (IDs 392–471 plus ten selected wave 21 tasks). Each
+completed suite is a separate pass@1 measurement; do not combine it with the
+older 80-task Medium scope.
+
+The adapter sends Chat Completions with `max_tokens=2500`, `temperature=0.5`,
+`top_p=0.95`, `presence_penalty=0`, and `provider.sort=price`. Reasoning level
+is `default` because none is set. Its private run artifacts retain the exact
+requested model and response model versions, native trace, status and usage.
+Transient provider failures require a replacement attempt before reporting a
+suite score. Refusals, context exhaustion and cost stops count as task failures;
+a normal max-turn stop is scored by the verifier.

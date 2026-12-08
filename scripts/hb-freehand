@@ -1,0 +1,241 @@
+#!/usr/bin/env python3
+"""Run one pinned FreeHand v4 session for a harness-bench CLI task.
+
+HBF appends the task prompt as the only argument. The extracted pack, model,
+and API route are supplied by the host; no credential is written to the session.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+PACK_NAME = "freehand_c6dbc2f_20261207_v4"
+UPSTREAM_COMMIT = "c6dbc2f34c87cfe62bab71ac62a9408dffc6135e"
+TRANSIENT_STATUS = {408, 429}
+MODEL_STOP = {"stopped_refusal", "context_full", "stopped_max_cost"}
+TRANSPORT_ERROR = re.compile(
+    r"connection|network|timed? out|timeout|socket|tls|reset|refused|"
+    r"remotedisconnected|temporary failure|eof|unreachable",
+    re.IGNORECASE,
+)
+
+
+def _read_json(path: Path, limit: int = 65_536) -> dict | None:
+    try:
+        with path.open("rb") as stream:
+            data = stream.read(limit + 1)
+        if len(data) > limit:
+            return None
+        value = json.loads(data)
+    except (OSError, ValueError, UnicodeError):
+        return None
+    return value if isinstance(value, dict) else None
+
+
+def _records(path: Path):
+    try:
+        with path.open("rb") as stream:
+            while line := stream.readline(1_000_001):
+                if len(line) > 1_000_000 or not line.endswith(b"\n"):
+                    return
+                try:
+                    value = json.loads(line)
+                except (ValueError, UnicodeError):
+                    continue
+                if isinstance(value, dict):
+                    yield value
+    except OSError:
+        return
+
+
+def _count(meta: dict, key: str) -> int | None:
+    value = meta.get(key)
+    return value if type(value) is int and 0 <= value <= 10**12 else None
+
+
+def _stats(meta: dict) -> dict:
+    mapping = {
+        "agent_steps": "tool_calls",
+        "agent_tool_calls": "tool_calls",
+        "agent_shell_commands": "bash_calls",
+        "agent_llm_calls": "model_calls",
+        "agent_input_tokens": "input_tokens",
+        "agent_output_tokens": "output_tokens",
+    }
+    stats = {target: value for target, source in mapping.items()
+             if (value := _count(meta, source)) is not None}
+    if "agent_input_tokens" in stats and "agent_output_tokens" in stats:
+        stats["agent_total_tokens"] = stats["agent_input_tokens"] + stats["agent_output_tokens"]
+    return stats
+
+
+def _response_models(path: Path) -> list[str]:
+    models: list[str] = []
+    for record in _records(path):
+        if record.get("kind") != "model_call":
+            continue
+        model = record.get("model")
+        if isinstance(model, str) and 0 < len(model) <= 160 and model not in models:
+            models.append(model)
+            if len(models) == 32:
+                break
+    return models
+
+
+def _last_provider_failure(path: Path) -> tuple[int | None, bool]:
+    last = None
+    for record in _records(path):
+        if record.get("kind") == "response":
+            last = record
+    if not last or last.get("ok") is not False:
+        return None, False
+    status = last.get("status")
+    status = status if type(status) is int and 0 <= status <= 599 else None
+    detail = last.get("error")
+    transport = status in (None, 0) and isinstance(detail, str) and bool(TRANSPORT_ERROR.search(detail))
+    return status, transport
+
+
+def _event(**fields) -> dict:
+    return {
+        "type": "hbf_freehand_result",
+        "schema_version": 1,
+        "status": "error",
+        "native_exit_code": None,
+        "stats": {},
+        "response_models": [],
+        "reasoning_effort": "default",
+        "failure_kind": "infrastructure",
+        "retryable": False,
+        "message": "FreeHand setup failed",
+        **fields,
+    }
+
+
+def _pack_paths() -> tuple[Path, Path, Path]:
+    raw = os.environ.get("HBF_FREEHAND_PACK_DIR", "")
+    pack = Path(raw)
+    if not raw or not pack.is_absolute():
+        raise ValueError("pack path missing")
+    share = pack / "share" / "polar-freehand"
+    manifest = _read_json(share / "pack-manifest.json")
+    if not manifest or manifest.get("pack_name") != PACK_NAME or manifest.get("upstream_commit") != UPSTREAM_COMMIT:
+        raise ValueError("wrong FreeHand pack")
+    python = pack / "bin" / "python"
+    runtime = share / "runtime"
+    prompt = share / "prompt.md"
+    if not (python.is_file() and os.access(python, os.X_OK)
+            and (runtime / "agent.py").is_file() and prompt.is_file()):
+        raise ValueError("incomplete FreeHand pack")
+    return python, runtime, prompt
+
+
+def run(prompt: str) -> tuple[dict, int]:
+    try:
+        python, runtime, system_prompt = _pack_paths()
+        state_raw = os.environ.get("HBF_TASK_STATE_DIR")
+        state = Path(state_raw) if state_raw else Path.home() / ".freehand-hbf"
+        model = os.environ.get("HBF_FREEHAND_MODEL", "")
+        api_base = os.environ.get("HBF_FREEHAND_API_BASE", "")
+        if not state.is_absolute() or not model or not api_base:
+            raise ValueError("missing task configuration")
+        if not os.environ.get("OPENAI_API_KEY"):
+            raise ValueError("missing worker credential")
+        state.mkdir(mode=0o700, exist_ok=True)
+        session = state / "freehand-session"
+        session.mkdir(mode=0o700)
+        shutil.copytree(runtime, session / "src")
+        shutil.copy2(system_prompt, session / "prompt.md")
+        config = {
+            "provider": "openai-chat",
+            "model": model,
+            "api_base": api_base.rstrip("/"),
+            "api_key_env": "OPENAI_API_KEY",
+            "auth": "api_key",
+            "workdir": str(Path.cwd()),
+            "reasoning_effort": None,
+            "stream": False,
+            "prompt_cache_key": False,
+            "parallel_tool_calls": False,
+            "max_turns": None,
+            "max_output_tokens": 2500,
+            "request_extra": {
+                "temperature": 0.5,
+                "top_p": 0.95,
+                "presence_penalty": 0,
+                "provider": {"sort": "price"},
+            },
+            "bash_timeout_s": 120,
+            "request_max_retries": 0,
+            "stream_max_retries": 0,
+            "unbounded_connection_retries": False,
+            "retry_budget_s": 0,
+            "shell_environment_policy": {
+                "inherit": "all",
+                "ignore_default_excludes": False,
+                "exclude": ["HBF_FREEHAND_PACK_DIR"],
+            },
+        }
+        (session / "config.json").write_text(json.dumps(config, sort_keys=True) + "\n", encoding="utf-8")
+        (session / "task.md").write_text(
+            f"<environment>\ncwd: {Path.cwd()}\n</environment>\n\n{prompt.rstrip()}\n", encoding="utf-8"
+        )
+    except (OSError, ValueError):
+        return _event(message="Pinned FreeHand runtime or task configuration is unavailable"), 1
+
+    env = dict(os.environ, FREEHAND_SESSION=str(session), FREEHAND_HOME=str(session), PYTHONDONTWRITEBYTECODE="1")
+    try:
+        with (session / "native-stdout.log").open("wb") as stdout, (session / "native-stderr.log").open("wb") as stderr:
+            native = subprocess.run(
+                [str(python), "-I", str(session / "src" / "agent.py")],
+                cwd=Path.cwd(), env=env, stdin=subprocess.DEVNULL,
+                stdout=stdout, stderr=stderr, check=False,
+            )
+    except OSError:
+        return _event(message="FreeHand native process could not start"), 1
+
+    meta = _read_json(session / ".state" / "meta.json") or {}
+    raw_status = meta.get("status")
+    status = raw_status if isinstance(raw_status, str) and raw_status in {
+        "done", "stopped_max_turns", "error", "stopped_usage_limit", *MODEL_STOP
+    } else "error"
+    stats = _stats(meta)
+    models = _response_models(session / "log" / "journal.jsonl")
+    complete = native.returncode == 0 and status in {"done", "stopped_max_turns"} and (_count(meta, "model_calls") or 0) >= 1 and bool(models)
+    base = _event(status=status, native_exit_code=native.returncode, stats=stats,
+                  response_models=models, requested_model=model)
+    if complete:
+        return {**base, "failure_kind": None, "message": "FreeHand completed"}, 0
+    counters_valid = all(_count(meta, key) is not None for key in (
+        "model_calls", "tool_calls", "bash_calls", "input_tokens", "output_tokens"
+    ))
+    if (native.returncode == 0 and status in MODEL_STOP and counters_valid
+            and ((_count(meta, "model_calls") or 0) == 0 or bool(models))):
+        return {**base, "failure_kind": "model", "message": f"FreeHand stopped: {status}"}, 0
+
+    provider_status, transport = _last_provider_failure(session.parent / ".freehand-session.trace" / "requests.jsonl")
+    if provider_status is not None:
+        retryable = provider_status in TRANSIENT_STATUS or provider_status >= 500
+        return {**base, "retryable": retryable, "message": f"Provider HTTP {provider_status}"}, 1
+    if transport:
+        return {**base, "retryable": True, "message": "Provider transport error"}, 1
+    return {**base, "message": "FreeHand terminal receipt is incomplete"}, 1
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not sys.argv[1]:
+        event, code = _event(message="FreeHand task prompt is missing"), 2
+    else:
+        event, code = run(sys.argv[1])
+    print(json.dumps(event, sort_keys=True, ensure_ascii=False), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
