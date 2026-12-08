@@ -1,13 +1,22 @@
 "use strict";
 
 // Every view has one explicit denominator. Missing scores never fall back to a
-// full-run score, and unmeasured wave 19 is never treated as forty failures.
+// full-run score, and unmeasured waves are never treated as failures.
 function selectResults(data, suite, coverage, search) {
-  const key = suite === "light" ? "light" : coverage === "current" ? "medium" : "medium_historical";
+  if (suite === "medium" && coverage === "current" && data.medium90) {
+    const query = search.trim().toLocaleLowerCase();
+    return data.medium90.rows.filter(row => row.status === "complete" && row.measurement_valid === true && row.measured_tasks === 90 && row.target_tasks === 90 && Number.isFinite(row.score))
+      .filter(row => (row.model + " " + row.harness).toLocaleLowerCase().includes(query))
+      .map(row => ({ ...row, result: { passed: row.overall_passed, total: 90, note: row.result_note }, usage: row.usage }))
+      .sort((a, b) => b.result.passed - a.result.passed || a.model.localeCompare(b.model) || a.harness.localeCompare(b.harness));
+  }
+  const key = suite === "medium" && coverage === "wave21" ? "wave21" : suite === "light" ? "light" : (coverage === "current" || coverage === "medium80") ? "medium" : coverage === "wave19" ? "wave19" : "medium_historical";
   const query = search.trim().toLocaleLowerCase();
   return data.rows.filter(row => row[key] !== null && row[key] !== undefined)
+    .filter(row => key !== "wave21" || row[key].total === 10)
+    .filter(row => coverage !== "medium80" || row[key].total === 80)
     .filter(row => (row.model + " " + row.harness).toLocaleLowerCase().includes(query))
-    .map(row => ({ ...row, result: row[key] }))
+    .map(row => ({ ...row, result: row[key], usage: row.telemetry?.[key] || null }))
     .sort((a, b) => b.result.passed / b.result.total - a.result.passed / a.result.total ||
       a.model.localeCompare(b.model) || a.harness.localeCompare(b.harness));
 }
@@ -16,52 +25,70 @@ function formatPassed(value) {
   return Number.isInteger(value) ? String(value) : value.toFixed(1);
 }
 
-if (typeof module !== "undefined") module.exports = { selectResults, formatPassed };
+function formatUsage(usage, metric) {
+  const item = usage?.[metric];
+  const label = metric === "steps" ? "Steps" : "Tokens";
+  if (!item || item.status === "unavailable" || !Number.isFinite(item.value)) {
+    return { text: "—", note: "Unavailable", detail: label + ": unavailable for this task subset." };
+  }
+  const text = item.value >= 1000000
+    ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 2 }).format(item.value)
+    : new Intl.NumberFormat("en-US").format(item.value);
+  const coverage = item.covered_tasks + "/" + usage.tasks + " tasks";
+  const status = { complete: "Recorded", partial: "Partial", raw: "Raw" }[item.status];
+  const note = item.status === "complete" ? "" : status + " · " + coverage;
+  const detail = label + ": " + new Intl.NumberFormat("en-US").format(item.value) +
+    (item.unit ? " " + item.unit.replaceAll("_", " ") : "") + ". " + status + "; " + coverage + ". " +
+    (usage.notes || []).join(" ");
+  return { text: (item.lower_bound ? "≥ " : "") + text, note, detail };
+}
+
+if (typeof module !== "undefined") module.exports = { selectResults, formatPassed, formatUsage };
 
 if (typeof document !== "undefined") {
   (async function () {
     const body = document.getElementById("results");
     const search = document.getElementById("search");
-    const coverage = document.getElementById("medium-coverage");
     const more = document.getElementById("show-more");
     const empty = document.getElementById("empty");
     const buttons = [...document.querySelectorAll("[data-suite]")];
-    let suite = location.hash === "#medium" ? "medium" : "light";
+    function selectedSuite() {
+      // Keep the previously published wave link working under Medium.
+      if (["#hard", "#medium-wave21"].includes(location.hash)) history.replaceState(null, "", "#medium");
+      return ["#medium", "#medium-wave21"].includes(location.hash) ? "medium" : "light";
+    }
+    let suite = selectedSuite();
+    const rowAnchors = { "#universal-agent-haiku": "universal-agent-haiku", "#universal-agent-deepseek": "universal-agent-deepseek", "#giga35-ultra-reasoning": "giga35-ultra-reasoning-v019" };
     // Preserve incoming links to models and protocol notes from the old landing.
-    if (location.hash && !["#light", "#medium"].includes(location.hash)) {
+    if (location.hash && !["#light", "#medium", "#medium-wave21", ...Object.keys(rowAnchors)].includes(location.hash)) {
       location.replace("archive.html" + location.hash);
       return;
     }
-    let expanded = false;
+    let expanded = Object.hasOwn(rowAnchors, location.hash);
     let data;
-    function render() {
-      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.suite === suite)));
-      document.getElementById("medium-coverage-label").hidden = suite !== "medium";
-      document.getElementById("suite-title").textContent = "harness_bench_fast " + suite;
-      document.getElementById("coverage-note").textContent = suite === "light"
-        ? "Tasks 1–391 · complete Light coverage · v0.19.0 measurements and historical v0.18.0 rescores."
-        : coverage.value === "current"
-          ? "Tasks 392–471 · current Medium, 80 tasks · complete wave 19 measurements."
-          : "Tasks 392–431 · historical subset: 40 of 80 Medium tasks measured. Wave 19 (432–471) unmeasured; scores below use only these 40 tasks.";
-      const rows = selectResults(data, suite, coverage.value, search.value);
-      const ranking = selectResults(data, suite, coverage.value, "");
-      body.replaceChildren();
-      const visible = expanded ? rows : rows.slice(0, 12);
-      visible.forEach(row => {
+    function renderTable(target, rows, ranking, scope) {
+      target.replaceChildren();
+      rows.forEach(row => {
         const tr = document.createElement("tr");
+        const anchor = Object.keys(rowAnchors).find(key => rowAnchors[key] === row.id);
+        if (anchor && scope === "current") tr.id = anchor.slice(1);
         const rank = document.createElement("td");
         const firstEqual = ranking.findIndex(other => Math.abs(other.result.passed - row.result.passed) < 1e-9);
         rank.textContent = firstEqual + 1;
         const who = document.createElement("td");
         const link = document.createElement("a");
-        link.href = row.source_version === "0.19.0" ? "wave19-measurements.html#" + row.id : "archive.html#measurement-" + row.id;
+        link.href = row.details_url || (row.source_version === "0.19.0" ? "wave19-measurements.html#" + row.id : "archive.html#measurement-" + row.id);
         link.textContent = row.model;
         const harness = document.createElement("span");
         harness.className = "harness";
-        harness.textContent = row.harness + " · " + row.runs + (row.runs === 1 ? " run" : " runs");
+        const compositeView = row.measurement_type === "historical_plus_wave19" && suite === "medium" && ["current", "medium80"].includes(scope);
+        harness.textContent = row.harness + " · " + (compositeView ? "historical + wave 19" : row.runs + (row.runs === 1 ? " run" : " runs")) +
+          (suite === "medium" && scope === "wave19" ? " · wave 19 only" : "") +
+          (row.result.note ? " · " + row.result.note : "");
         who.append(link, harness);
         const passed = document.createElement("td");
         passed.className = "numeric";
+        passed.dataset.label = "Passed";
         passed.textContent = formatPassed(row.result.passed) + "/" + row.result.total;
         if (row.runs > 1) {
           const average = document.createElement("span");
@@ -72,6 +99,7 @@ if (typeof document !== "undefined") {
         }
         const score = document.createElement("td");
         score.className = "numeric score-cell";
+        score.dataset.label = "Score";
         const percent = 100 * row.result.passed / row.result.total;
         const scoreLabel = document.createElement("span");
         scoreLabel.textContent = percent.toFixed(1) + "%";
@@ -84,21 +112,62 @@ if (typeof document !== "undefined") {
         bar.append(fill);
         score.append(scoreLabel, bar);
         tr.append(rank, who, passed, score);
-        body.append(tr);
+        for (const metric of ["steps", "tokens"]) {
+          const cell = document.createElement("td");
+          cell.className = "numeric usage-cell";
+          cell.dataset.label = metric === "steps" ? "Steps" : "Tokens";
+          const formatted = formatUsage(row.usage, metric);
+          const value = document.createElement("span");
+          value.className = "usage-value";
+          value.textContent = formatted.text;
+          value.title = formatted.detail;
+          value.setAttribute("aria-label", formatted.detail);
+          value.tabIndex = 0;
+          cell.append(value);
+          if (formatted.note) {
+            const note = document.createElement("span");
+            note.className = "usage-note";
+            note.textContent = formatted.note;
+            cell.append(note);
+          }
+          tr.append(cell);
+        }
+        target.append(tr);
       });
-      document.getElementById("run-count").textContent = rows.length + " configurations";
+    }
+    function render() {
+      buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.suite === suite)));
+      document.getElementById("suite-title").textContent = "harness_bench_fast " + suite;
+      document.getElementById("coverage-note").textContent = suite === "light"
+        ? "Light · 391 tasks · frozen suite."
+        : "Medium · 90 tasks · complete measurements, including coupled workflows.";
+      const rows = selectResults(data, suite, "current", search.value);
+      const ranking = selectResults(data, suite, "current", "");
+      renderTable(body, expanded ? rows : rows.slice(0, 12), ranking, "current");
+      document.getElementById("run-count").textContent = rows.length + (rows.length === 1 ? " configuration" : " configurations");
       more.hidden = expanded || rows.length <= 12;
       more.textContent = "Show all " + rows.length + " results";
       empty.hidden = rows.length > 0;
-      empty.textContent = suite === "medium" && coverage.value === "current"
-        ? "No complete 80-task Medium results published. Select the historical 40-task coverage to see existing measurements."
-        : "No results match your search.";
+      empty.textContent = "No results match your search.";
+      const historicalSection = document.getElementById("medium80-section");
+      historicalSection.hidden = suite !== "medium";
+      const historicalRows = suite === "medium" ? selectResults(data, "medium", "medium80", search.value) : [];
+      renderTable(document.getElementById("medium80-results"), historicalRows,
+        selectResults(data, "medium", "medium80", ""), "medium80");
+      document.getElementById("medium80-count").textContent = historicalRows.length + (historicalRows.length === 1 ? " configuration" : " configurations");
+      document.getElementById("medium80-empty").hidden = historicalRows.length > 0;
     }
     try {
-      const response = await fetch("leaderboard-results.json");
+      const response = await fetch("leaderboard-results.json", { cache: "no-cache" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       data = await response.json();
+      const mediumResponse = await fetch("medium90-results.json", { cache: "no-cache" });
+      if (!mediumResponse.ok) throw new Error("Medium data HTTP " + mediumResponse.status);
+      data.medium90 = await mediumResponse.json();
       render();
+      if (Object.hasOwn(rowAnchors, location.hash)) {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
+      }
       buttons.forEach(button => button.addEventListener("click", () => {
         suite = button.dataset.suite;
         history.replaceState(null, "", "#" + suite);
@@ -106,11 +175,13 @@ if (typeof document !== "undefined") {
         render();
       }));
       window.addEventListener("hashchange", () => {
-        suite = location.hash === "#medium" ? "medium" : "light";
-        expanded = false;
+        suite = selectedSuite();
+        expanded = Object.hasOwn(rowAnchors, location.hash);
+        if (expanded) search.value = "";
         render();
+        if (expanded) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "center" });
       });
-      [search, coverage].forEach(input => input.addEventListener("input", () => { expanded = false; render(); }));
+      search.addEventListener("input", () => { expanded = false; render(); });
       more.addEventListener("click", () => { expanded = true; render(); });
     } catch (error) {
       empty.hidden = false;

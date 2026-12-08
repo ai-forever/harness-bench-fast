@@ -1,0 +1,552 @@
+{
+  "model": "Qwen3.5-35B-A3B",
+  "harness": "Codex CLI 0.173.0",
+  "measurement_date": "2026-12-05",
+  "task_set_version": "0.21.3",
+  "reasoning_effort": "default",
+  "isolation": "bwrap",
+  "max_concurrency": 32,
+  "accounting": "Native Codex usage from retained attempts. The model used the Responses API with default reasoning effort. Web search and multi-agent mode were disabled. Verifier outcomes, task timeouts and output-budget exhaustion were retained.",
+  "tasks": [
+    {
+      "number": 392,
+      "passed": false,
+      "steps": 159,
+      "tokens": 7989254
+    },
+    {
+      "number": 393,
+      "passed": false,
+      "steps": 164,
+      "tokens": 5811939
+    },
+    {
+      "number": 394,
+      "passed": false,
+      "steps": 139,
+      "tokens": 3582876
+    },
+    {
+      "number": 395,
+      "passed": false,
+      "steps": 137,
+      "tokens": 4365542
+    },
+    {
+      "number": 396,
+      "passed": false,
+      "steps": 237,
+      "tokens": 9555169
+    },
+    {
+      "number": 397,
+      "passed": false,
+      "steps": 155,
+      "tokens": 7451553
+    },
+    {
+      "number": 398,
+      "passed": false,
+      "steps": 573,
+      "tokens": 33428013
+    },
+    {
+      "number": 399,
+      "passed": false,
+      "steps": 216,
+      "tokens": 10718482
+    },
+    {
+      "number": 400,
+      "passed": false,
+      "steps": 113,
+      "tokens": 2829407
+    },
+    {
+      "number": 401,
+      "passed": false,
+      "steps": 96,
+      "tokens": 1505046
+    },
+    {
+      "number": 402,
+      "passed": false,
+      "steps": 165,
+      "tokens": 3350770
+    },
+    {
+      "number": 403,
+      "passed": false,
+      "steps": 504,
+      "tokens": 31346277
+    },
+    {
+      "number": 404,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 405,
+      "passed": false,
+      "steps": 86,
+      "tokens": 2506990
+    },
+    {
+      "number": 406,
+      "passed": false,
+      "steps": 151,
+      "tokens": 4817618
+    },
+    {
+      "number": 407,
+      "passed": false,
+      "steps": 60,
+      "tokens": 1805335
+    },
+    {
+      "number": 408,
+      "passed": false,
+      "steps": 418,
+      "tokens": 23345150
+    },
+    {
+      "number": 409,
+      "passed": false,
+      "steps": 133,
+      "tokens": 5039871
+    },
+    {
+      "number": 410,
+      "passed": false,
+      "steps": 92,
+      "tokens": 4542762
+    },
+    {
+      "number": 411,
+      "passed": false,
+      "steps": 91,
+      "tokens": 2651508
+    },
+    {
+      "number": 412,
+      "passed": false,
+      "steps": 1671,
+      "tokens": 108281115
+    },
+    {
+      "number": 413,
+      "passed": true,
+      "steps": 74,
+      "tokens": 804410
+    },
+    {
+      "number": 414,
+      "passed": false,
+      "steps": 141,
+      "tokens": 2196326
+    },
+    {
+      "number": 415,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 416,
+      "passed": true,
+      "steps": 88,
+      "tokens": 573711
+    },
+    {
+      "number": 417,
+      "passed": false,
+      "steps": 91,
+      "tokens": 670979
+    },
+    {
+      "number": 418,
+      "passed": true,
+      "steps": 54,
+      "tokens": 484889
+    },
+    {
+      "number": 419,
+      "passed": false,
+      "steps": 157,
+      "tokens": 1725486
+    },
+    {
+      "number": 420,
+      "passed": false,
+      "steps": 54,
+      "tokens": 298081
+    },
+    {
+      "number": 421,
+      "passed": false,
+      "steps": 28,
+      "tokens": 185109
+    },
+    {
+      "number": 422,
+      "passed": false,
+      "steps": 406,
+      "tokens": 13156670
+    },
+    {
+      "number": 423,
+      "passed": true,
+      "steps": 110,
+      "tokens": 963840
+    },
+    {
+      "number": 424,
+      "passed": false,
+      "steps": 324,
+      "tokens": 0
+    },
+    {
+      "number": 425,
+      "passed": true,
+      "steps": 86,
+      "tokens": 454908
+    },
+    {
+      "number": 426,
+      "passed": false,
+      "steps": 33,
+      "tokens": 224693
+    },
+    {
+      "number": 427,
+      "passed": false,
+      "steps": 27,
+      "tokens": 128024
+    },
+    {
+      "number": 428,
+      "passed": false,
+      "steps": 97,
+      "tokens": 1346998
+    },
+    {
+      "number": 429,
+      "passed": false,
+      "steps": 53,
+      "tokens": 233712
+    },
+    {
+      "number": 430,
+      "passed": false,
+      "steps": 251,
+      "tokens": 2904511
+    },
+    {
+      "number": 431,
+      "passed": false,
+      "steps": 184,
+      "tokens": 1873103
+    },
+    {
+      "number": 432,
+      "passed": true,
+      "steps": 36,
+      "tokens": 452629
+    },
+    {
+      "number": 433,
+      "passed": false,
+      "steps": 88,
+      "tokens": 1583355
+    },
+    {
+      "number": 434,
+      "passed": true,
+      "steps": 34,
+      "tokens": 422536
+    },
+    {
+      "number": 435,
+      "passed": false,
+      "steps": 97,
+      "tokens": 2113760
+    },
+    {
+      "number": 436,
+      "passed": true,
+      "steps": 59,
+      "tokens": 728624
+    },
+    {
+      "number": 437,
+      "passed": true,
+      "steps": 18,
+      "tokens": 161556
+    },
+    {
+      "number": 438,
+      "passed": true,
+      "steps": 41,
+      "tokens": 504468
+    },
+    {
+      "number": 439,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 440,
+      "passed": false,
+      "steps": 17,
+      "tokens": 130851
+    },
+    {
+      "number": 441,
+      "passed": false,
+      "steps": 39,
+      "tokens": 426920
+    },
+    {
+      "number": 442,
+      "passed": false,
+      "steps": 114,
+      "tokens": 3536118
+    },
+    {
+      "number": 443,
+      "passed": false,
+      "steps": 87,
+      "tokens": 1671332
+    },
+    {
+      "number": 444,
+      "passed": false,
+      "steps": 36,
+      "tokens": 508756
+    },
+    {
+      "number": 445,
+      "passed": true,
+      "steps": 49,
+      "tokens": 548845
+    },
+    {
+      "number": 446,
+      "passed": false,
+      "steps": 70,
+      "tokens": 787493
+    },
+    {
+      "number": 447,
+      "passed": false,
+      "steps": 134,
+      "tokens": 5513856
+    },
+    {
+      "number": 448,
+      "passed": false,
+      "steps": 37,
+      "tokens": 333193
+    },
+    {
+      "number": 449,
+      "passed": false,
+      "steps": 34,
+      "tokens": 380093
+    },
+    {
+      "number": 450,
+      "passed": false,
+      "steps": 49,
+      "tokens": 476110
+    },
+    {
+      "number": 451,
+      "passed": false,
+      "steps": 26,
+      "tokens": 287798
+    },
+    {
+      "number": 452,
+      "passed": false,
+      "steps": 46,
+      "tokens": 617510
+    },
+    {
+      "number": 453,
+      "passed": false,
+      "steps": 133,
+      "tokens": 3997492
+    },
+    {
+      "number": 454,
+      "passed": true,
+      "steps": 52,
+      "tokens": 723015
+    },
+    {
+      "number": 455,
+      "passed": true,
+      "steps": 41,
+      "tokens": 414853
+    },
+    {
+      "number": 456,
+      "passed": false,
+      "steps": 131,
+      "tokens": 4873236
+    },
+    {
+      "number": 457,
+      "passed": false,
+      "steps": 44,
+      "tokens": 455815
+    },
+    {
+      "number": 458,
+      "passed": false,
+      "steps": 33,
+      "tokens": 332070
+    },
+    {
+      "number": 459,
+      "passed": false,
+      "steps": 114,
+      "tokens": 3380924
+    },
+    {
+      "number": 460,
+      "passed": false,
+      "steps": 52,
+      "tokens": 552217
+    },
+    {
+      "number": 461,
+      "passed": false,
+      "steps": 103,
+      "tokens": 3547882
+    },
+    {
+      "number": 462,
+      "passed": false,
+      "steps": 234,
+      "tokens": 8211374
+    },
+    {
+      "number": 463,
+      "passed": false,
+      "steps": 62,
+      "tokens": 686690
+    },
+    {
+      "number": 464,
+      "passed": true,
+      "steps": 55,
+      "tokens": 957319
+    },
+    {
+      "number": 465,
+      "passed": true,
+      "steps": 42,
+      "tokens": 809991
+    },
+    {
+      "number": 466,
+      "passed": false,
+      "steps": 143,
+      "tokens": 2886108
+    },
+    {
+      "number": 467,
+      "passed": true,
+      "steps": 104,
+      "tokens": 2090209
+    },
+    {
+      "number": 468,
+      "passed": false,
+      "steps": 61,
+      "tokens": 605989
+    },
+    {
+      "number": 469,
+      "passed": false,
+      "steps": 106,
+      "tokens": 1882384
+    },
+    {
+      "number": 470,
+      "passed": false,
+      "steps": 45,
+      "tokens": 695603
+    },
+    {
+      "number": 471,
+      "passed": false,
+      "steps": 26,
+      "tokens": 191884
+    },
+    {
+      "number": 512,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 518,
+      "passed": false,
+      "steps": 527,
+      "tokens": 10150797
+    },
+    {
+      "number": 520,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 522,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 523,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 524,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 525,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 526,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 527,
+      "passed": false,
+      "steps": 220,
+      "tokens": 4030237
+    },
+    {
+      "number": 530,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    }
+  ]
+}

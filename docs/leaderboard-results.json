@@ -1,13 +1,24 @@
 {
-  "task_set_version": "0.19.0",
+  "task_set_version": "0.19",
   "light_tasks": 391,
   "medium_tasks": 80,
+  "wave21_task_set_version": "0.21.2",
+  "wave21_tasks": 10,
   "provenance": {
-    "method": "Historical v0.18.0 rescores plus four complete v0.19.0 measurements dated 2026-10-19",
+    "method": "Historical rescores, eight complete v0.19.0 runs, sixteen new wave19 harness configurations and fresh Sonnet/Astra Medium runs plus three complete Claude Haiku harness runs; v0.19 protocol revisions grouped for display, exact source_version retained per row; composites explicitly labeled",
     "source_commit": "3796b9084093e5f9383077d7bde8f1ce1f0d57b5",
-    "wave_results_sha256": "6dd03c599564c086bb8c0bf3f9c4a90c3edf27d9b4b7bb746bc5004e59f25683",
-    "archive_sha256": "448eb41a006bca486a21328f7e1799d1c1b7a05e52ee91a11f40fe9de0a8711f",
-    "limitation": "Historical Medium covers only 40/80; current measurements cover all 80. Single-run intervals do not estimate repeat variability."
+    "wave21_results_sha256": "1d35d5b2b0d9b28829b5d27d28f852d6f1f33d768e95df7581ffa0073d299803",
+    "wave_results_sha256": "2fc0624f4693be3d3d738818a7cd99bea406e8d4adffb656919118cf900d6f4e",
+    "sonnet55_medium_sha256": "05184a8a69a1e3f75a7bfd0ecd185022203b6219abe5c7dd900a524e67ab540e",
+    "astra_medium_sha256": "e46b98a77b9270db0957173f07cffbdf25f3cd5a2bcc16905a04234bf0768701",
+    "universal_agent_haiku_sha256": "5680801cb7a3efd9eb8e0fac92484f2ac8eeb96d2805fbc3aa465adbd94bcb57",
+    "universal_agent_deepseek_sha256": "e2e923f7324f5908d8bff8cddde6b7999f55828df13c761855bca24554770683",
+    "giga35_ultra_reasoning_sha256": "611fd53c116e51cbe2b772b909034cf7db6ccb4547adede3e145a186e1df5fc9",
+    "archive_sha256": "776d4f7cebe82474b250d1d23bdad4a4b35105c2b8a093b43c7a96cc715d5807",
+    "brain_haiku_experiment_sha256": "d2eeb500c752c07a71f15f58474334298e590370edd42f0e39f2511130db8cca",
+    "haiku_three_harnesses_sha256": "2a9ab223dbe6038d58715c8193a94b414d981b6d3f1388f253a4dcc34dbf26c2",
+    "telemetry_sha256": "e27ca81eee647c0e2324aa52748d2a5d81025ae1dd0343aae567d77cf562c133",
+    "limitation": "Missing old coverage stays null; historical+wave19 composites are not fresh full runs. Wilson intervals do not estimate repeat variability."
   },
   "rows": [
     {
@@ -426,21 +437,86 @@
     },
     {
       "id": "glm53-openrouter-pi",
-      "harness": "pi-mono",
+      "harness": "pi-mono 0.73.1",
       "model": "GLM-5.3 (OpenRouter) (high)",
       "runs": 1,
       "light": {
         "passed": 376,
-        "total": 391
+        "total": 391,
+        "wilson95": [
+          0.9376751972598407,
+          0.9766158224274761
+        ]
       },
       "medium_historical": {
         "passed": 20,
-        "total": 40
+        "total": 40,
+        "wilson95": [
+          0.3519952693346575,
+          0.6480047306653425
+        ]
       },
-      "medium": null,
+      "medium": {
+        "passed": 44,
+        "total": 80,
+        "wilson95": [
+          0.4411950788935626,
+          0.6542231081528851
+        ]
+      },
       "source_version": "0.18.0",
-      "source_passed": 396.0,
-      "telemetry_note": "@mean1 · Long wave 6/20 · Reflection 14/20 · Steps 0 · Tokens 0 (metrics absent)"
+      "source_passed": 396,
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures · historical431 + new40, not a fresh full run",
+      "measurement_type": "historical_plus_wave19",
+      "wave19": {
+        "passed": 24,
+        "total": 40,
+        "wilson95": [
+          0.44595893660346597,
+          0.7365167431570776
+        ]
+      },
+      "source_sha256": "fa550a21dc95c1873b93be198f1f3471075a123bfa0bdd1d3337c30c2a2ea061",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-pi-glm53",
+      "historical_provenance": {
+        "source_version": "0.18.0",
+        "source_sha256": null,
+        "validation": "published_aggregate",
+        "light_passed": 376,
+        "medium40_passed": 20
+      },
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 340,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4766673,
+            "input_tokens": 4566913,
+            "output_tokens": 199760,
+            "covered_tasks": 40,
+            "status": "partial",
+            "completed_responses": 323,
+            "unmetered_requests": null
+          },
+          "timeouts": 15,
+          "tasks": 40,
+          "notes": [
+            "Historical result is a published score aggregate; raw per-task telemetry is unavailable.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "fa550a21dc95c1873b93be198f1f3471075a123bfa0bdd1d3337c30c2a2ea061",
+            "ee0886a2149798c234b3bcbb687051c625913c5abb24726fe37cd36f3d176ffb"
+          ]
+        }
+      }
     },
     {
       "id": "glm-openhands",
@@ -477,24 +553,6 @@
       "source_version": "0.18.0",
       "source_passed": 388.0,
       "telemetry_note": "@mean1 · Long wave 3/20 · Reflection 9/20 · Steps 8,716 · Tokens 762,784,868 (coverage 428/431)"
-    },
-    {
-      "id": "secret-700-sft",
-      "harness": "deepagents",
-      "model": "Secret-700-SFT (reasoning default)",
-      "runs": 1,
-      "light": {
-        "passed": 368,
-        "total": 391
-      },
-      "medium_historical": {
-        "passed": 9,
-        "total": 40
-      },
-      "medium": null,
-      "source_version": "0.18.0",
-      "source_passed": 377.0,
-      "telemetry_note": "@mean1 · Long wave 0/20 · Reflection 9/20 · Steps 6,321 · Tokens (raw, unaudited)* 149,806,005 · Measurement notes"
     },
     {
       "id": "multitool-haiku",
@@ -768,21 +826,144 @@
     },
     {
       "id": "run-19",
-      "harness": "pi-mono",
-      "model": "GigaChat 3.5 (PROM)",
+      "harness": "pi-mono 0.73.1",
+      "model": "GigaChat 3.5 (PROM), build 32.9.16.9 (default)",
       "runs": 1,
       "light": {
         "passed": 294,
-        "total": 391
+        "total": 391,
+        "wilson95": [
+          0.7067958007003114,
+          0.7921386338658973
+        ]
       },
       "medium_historical": {
         "passed": 0,
-        "total": 40
+        "total": 40,
+        "wilson95": [
+          6.938893903907228e-18,
+          0.08762160119728224
+        ]
       },
-      "medium": null,
+      "medium": {
+        "passed": 0,
+        "total": 80,
+        "wilson95": [
+          3.469446951953614e-18,
+          0.04581812953552469
+        ]
+      },
       "source_version": "0.18.0",
-      "source_passed": 294.0,
-      "telemetry_note": "Long wave 0/20 · Reflection 0/20 · Steps 0 · Tokens (raw) 0"
+      "source_passed": 294,
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures · historical431 + new40, not a fresh full run",
+      "measurement_type": "historical_plus_wave19",
+      "wave19": {
+        "passed": 0,
+        "total": 40,
+        "wilson95": [
+          6.938893903907228e-18,
+          0.08762160119728224
+        ]
+      },
+      "source_sha256": "c180d6747bc518c70fba134a5f46daba5d986ec98636aa492d0db510dcd4f0c0",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-pi-giga35",
+      "historical_provenance": {
+        "source_version": "0.18.0",
+        "source_sha256": "67e5336c70fe40e65f31b05710e4fb08d24f71a33910908ad229e7fae2bd3c36",
+        "validation": "raw_431_verified",
+        "light_passed": 294,
+        "medium40_passed": 0
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": null,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "c180d6747bc518c70fba134a5f46daba5d986ec98636aa492d0db510dcd4f0c0",
+            "67e5336c70fe40e65f31b05710e4fb08d24f71a33910908ad229e7fae2bd3c36",
+            "4755fa60b25dc273b157160f9c3970b6daab1796006fc99615b98876bde73dbf"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": null,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": null,
+            "input_tokens": null,
+            "output_tokens": null,
+            "covered_tasks": 0,
+            "status": "unavailable"
+          },
+          "timeouts": 4,
+          "tasks": 80,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output.",
+            "Historical 40-task Medium telemetry is unavailable; the new 40-task component is reported only under wave 19."
+          ],
+          "sources_sha256": [
+            "c180d6747bc518c70fba134a5f46daba5d986ec98636aa492d0db510dcd4f0c0",
+            "67e5336c70fe40e65f31b05710e4fb08d24f71a33910908ad229e7fae2bd3c36",
+            "4755fa60b25dc273b157160f9c3970b6daab1796006fc99615b98876bde73dbf"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 199,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4565789,
+            "input_tokens": 4524406,
+            "output_tokens": 41383,
+            "covered_tasks": 40,
+            "status": "partial",
+            "completed_responses": 238,
+            "unmetered_requests": null
+          },
+          "timeouts": 1,
+          "tasks": 40,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "c180d6747bc518c70fba134a5f46daba5d986ec98636aa492d0db510dcd4f0c0",
+            "67e5336c70fe40e65f31b05710e4fb08d24f71a33910908ad229e7fae2bd3c36",
+            "4755fa60b25dc273b157160f9c3970b6daab1796006fc99615b98876bde73dbf"
+          ]
+        }
+      }
     },
     {
       "id": "run-20",
@@ -1442,7 +1623,96 @@
           0.04581812953552469
         ]
       },
-      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning default · 471/471 tasks · infrastructure failures: 0"
+      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning default · 471/471 tasks · infrastructure failures: 0",
+      "measurement_type": "full_run",
+      "wave19": {
+        "passed": 0,
+        "total": 40,
+        "wilson95": [
+          6.938893903907228e-18,
+          0.08762160119728224
+        ]
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": 1867,
+            "covered_tasks": 370,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 22695451,
+            "input_tokens": 22399314,
+            "output_tokens": 296137,
+            "covered_tasks": 391,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "f463374d9ad89be0c19320b1a485b09bf6d4eaedcd93069e8c12ef7e7db330d2"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 2973,
+            "covered_tasks": 47,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 293100390,
+            "input_tokens": 291388528,
+            "output_tokens": 1711862,
+            "covered_tasks": 74,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 6,
+          "tasks": 80,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "f463374d9ad89be0c19320b1a485b09bf6d4eaedcd93069e8c12ef7e7db330d2"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 104,
+            "covered_tasks": 12,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 19092411,
+            "input_tokens": 19040155,
+            "output_tokens": 52256,
+            "covered_tasks": 36,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 4,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "f463374d9ad89be0c19320b1a485b09bf6d4eaedcd93069e8c12ef7e7db330d2"
+          ]
+        }
+      }
     },
     {
       "id": "wave19-haiku",
@@ -1472,7 +1742,96 @@
           0.7230582129846858
         ]
       },
-      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning default · 471/471 tasks · infrastructure failures: 0"
+      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning default · 471/471 tasks · infrastructure failures: 0",
+      "measurement_type": "full_run",
+      "wave19": {
+        "passed": 31,
+        "total": 40,
+        "wilson95": [
+          0.6249690325769044,
+          0.8768390867645905
+        ]
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": 1693,
+            "covered_tasks": 391,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 18772122,
+            "input_tokens": 18312827,
+            "output_tokens": 459295,
+            "covered_tasks": 391,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "7e7b26736b67122f73a1a13e5786d51774d803731742cdb404832c4d220e1ae9"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 1736,
+            "covered_tasks": 73,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 222945339,
+            "input_tokens": 211787182,
+            "output_tokens": 11158157,
+            "covered_tasks": 73,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 7,
+          "tasks": 80,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "7e7b26736b67122f73a1a13e5786d51774d803731742cdb404832c4d220e1ae9"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 394,
+            "covered_tasks": 33,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 7413396,
+            "input_tokens": 7130003,
+            "output_tokens": 283393,
+            "covered_tasks": 33,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 7,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "7e7b26736b67122f73a1a13e5786d51774d803731742cdb404832c4d220e1ae9"
+          ]
+        }
+      }
     },
     {
       "id": "wave19-glm53",
@@ -1502,7 +1861,96 @@
           0.5588049211064375
         ]
       },
-      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning high · 471/471 tasks · infrastructure failures: 0"
+      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning high · 471/471 tasks · infrastructure failures: 0",
+      "measurement_type": "full_run",
+      "wave19": {
+        "passed": 9,
+        "total": 40,
+        "wilson95": [
+          0.12316091323540954,
+          0.3750309674230957
+        ]
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": 2069,
+            "covered_tasks": 390,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 15495905,
+            "input_tokens": 15281519,
+            "output_tokens": 214386,
+            "covered_tasks": 391,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "69d10ca1ec4be03f1a21c55b51c2092616857411d8a11ebae571d6cd2021adc3"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 2366,
+            "covered_tasks": 52,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 221297120,
+            "input_tokens": 217717714,
+            "output_tokens": 3579406,
+            "covered_tasks": 52,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 28,
+          "tasks": 80,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "69d10ca1ec4be03f1a21c55b51c2092616857411d8a11ebae571d6cd2021adc3"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 169,
+            "covered_tasks": 13,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 2258463,
+            "input_tokens": 2205469,
+            "output_tokens": 52994,
+            "covered_tasks": 13,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 27,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "69d10ca1ec4be03f1a21c55b51c2092616857411d8a11ebae571d6cd2021adc3"
+          ]
+        }
+      }
     },
     {
       "id": "wave19-deepseek41flash",
@@ -1532,7 +1980,2580 @@
           0.8214259851149045
         ]
       },
-      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning high · 471/471 tasks · infrastructure failures: 0"
+      "telemetry_note": "Wave 19 measurement · k=1 · c=4 · max_tokens=16384 · reasoning high · 471/471 tasks · infrastructure failures: 0",
+      "measurement_type": "full_run",
+      "wave19": {
+        "passed": 27,
+        "total": 40,
+        "wilson95": [
+          0.5201774618987811,
+          0.7991549776821703
+        ]
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": 2625,
+            "covered_tasks": 391,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 21139195,
+            "input_tokens": 20694903,
+            "output_tokens": 444292,
+            "covered_tasks": 391,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "e9ab6233d7549ef3fceadde6ce76ad281241c8abc833414ea5a70c361476e6a4"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 3612,
+            "covered_tasks": 71,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 371546456,
+            "input_tokens": 364862050,
+            "output_tokens": 6684406,
+            "covered_tasks": 71,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 9,
+          "tasks": 80,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "e9ab6233d7549ef3fceadde6ce76ad281241c8abc833414ea5a70c361476e6a4"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 455,
+            "covered_tasks": 31,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 6516624,
+            "input_tokens": 6336712,
+            "output_tokens": 179912,
+            "covered_tasks": 31,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 9,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "e9ab6233d7549ef3fceadde6ce76ad281241c8abc833414ea5a70c361476e6a4"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-codex-giga35",
+      "harness": "Codex CLI 0.160.1",
+      "model": "GigaChat 3.5 (PROM), build 32.9.16.9 (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 0,
+        "total": 40,
+        "wilson95": [
+          6.938893903907228e-18,
+          0.08762160119728224
+        ]
+      },
+      "source_sha256": "0fc6528cfb7f3dc59218854d74e49c364598bdb89ee889d0baa4b6d3146da64e",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-codex-giga35",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 32,
+            "covered_tasks": 32,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 2565951,
+            "input_tokens": 2519482,
+            "output_tokens": 46469,
+            "covered_tasks": 32,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 8,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "0fc6528cfb7f3dc59218854d74e49c364598bdb89ee889d0baa4b6d3146da64e"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-codex-haiku",
+      "harness": "Codex CLI 0.160.1",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 31,
+        "total": 40,
+        "wilson95": [
+          0.6249690325769044,
+          0.8768390867645905
+        ]
+      },
+      "source_sha256": "71e30121e573f90983ddbc9bcef3bf887b3dfb5b65d7e47252957a4bf407c0d3",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-codex-haiku",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 35,
+            "covered_tasks": 35,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 6001082,
+            "input_tokens": 5749776,
+            "output_tokens": 251306,
+            "covered_tasks": 35,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 5,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "71e30121e573f90983ddbc9bcef3bf887b3dfb5b65d7e47252957a4bf407c0d3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-codex-glm53",
+      "harness": "Codex CLI 0.160.1",
+      "model": "GLM-5.3 (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 14,
+        "total": 40,
+        "wilson95": [
+          0.22134528873176587,
+          0.5049411916274189
+        ]
+      },
+      "source_sha256": "bb02337d2b7ed2980d74893e78300217d165d51b80e840e2e1ff316e3e954e14",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-codex-glm53",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 193,
+            "covered_tasks": 25,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 2993038,
+            "input_tokens": 2920204,
+            "output_tokens": 72834,
+            "covered_tasks": 25,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 15,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "bb02337d2b7ed2980d74893e78300217d165d51b80e840e2e1ff316e3e954e14"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-codex-deepseek41flash",
+      "harness": "Codex CLI 0.160.1",
+      "model": "DeepSeek V4.1 Flash (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 31,
+        "total": 40,
+        "wilson95": [
+          0.6249690325769044,
+          0.8768390867645905
+        ]
+      },
+      "source_sha256": "c08925f32471f8b8b50a0c3b11f530b49df62795d78a47c33e31da13ed60d297",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-codex-deepseek41flash",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 332,
+            "covered_tasks": 33,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 5805387,
+            "input_tokens": 5596169,
+            "output_tokens": 209218,
+            "covered_tasks": 33,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 7,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "c08925f32471f8b8b50a0c3b11f530b49df62795d78a47c33e31da13ed60d297"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-claude-giga35",
+      "harness": "Claude Code 2.1.300",
+      "model": "GigaChat 3.5 (PROM), build 32.9.16.9 (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 2,
+        "total": 40,
+        "wilson95": [
+          0.013820667386148802,
+          0.16503877369140524
+        ]
+      },
+      "source_sha256": "1ad88b0a038f3527fa3775375e07e8f1ef410367b8e73592a95fa79c0203089f",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-claude-giga35",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 134,
+            "covered_tasks": 17,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4043593,
+            "input_tokens": null,
+            "output_tokens": null,
+            "covered_tasks": 17,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 23,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero.",
+            "Raw token total and component counters disagree; component breakdown is unavailable."
+          ],
+          "sources_sha256": [
+            "1ad88b0a038f3527fa3775375e07e8f1ef410367b8e73592a95fa79c0203089f"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-claude-haiku",
+      "harness": "Claude Code 2.1.300",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 26,
+        "total": 40,
+        "wilson95": [
+          0.4950588083725812,
+          0.7786547112682342
+        ]
+      },
+      "source_sha256": "562ededc1c66362b0cc5672bc3e0aab90898acb8ceb6d4acf0627e163af3f8c2",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-20",
+      "details_url": "harness-wave19.html#w19-claude-haiku",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 287,
+            "covered_tasks": 36,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 13532650,
+            "input_tokens": null,
+            "output_tokens": null,
+            "covered_tasks": 36,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 4,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero.",
+            "Raw token total and component counters disagree; component breakdown is unavailable."
+          ],
+          "sources_sha256": [
+            "562ededc1c66362b0cc5672bc3e0aab90898acb8ceb6d4acf0627e163af3f8c2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-claude-glm53",
+      "harness": "Claude Code 2.1.300",
+      "model": "GLM-5.3 (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 17,
+        "total": 40,
+        "wilson95": [
+          0.2850939255995071,
+          0.5780493145800853
+        ]
+      },
+      "source_sha256": "b3bed91d409f76fc215d19c2b417ee5166d46d4ae1a3578fb164df78a5f3e9b7",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-claude-glm53",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 144,
+            "covered_tasks": 18,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 6266724,
+            "input_tokens": 6266724,
+            "output_tokens": 0,
+            "covered_tasks": 18,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 22,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "b3bed91d409f76fc215d19c2b417ee5166d46d4ae1a3578fb164df78a5f3e9b7"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-claude-deepseek41flash",
+      "harness": "Claude Code 2.1.300",
+      "model": "DeepSeek V4.1 Flash (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 30,
+        "total": 40,
+        "wilson95": [
+          0.5980603857923241,
+          0.8581288136090348
+        ]
+      },
+      "source_sha256": "0795af44ce39fe693fd679dd25146336e967ef89be8a1f6ec3cdefd2f898690c",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-claude-deepseek41flash",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 314,
+            "covered_tasks": 31,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 12797229,
+            "input_tokens": 12797229,
+            "output_tokens": 0,
+            "covered_tasks": 31,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 9,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "0795af44ce39fe693fd679dd25146336e967ef89be8a1f6ec3cdefd2f898690c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-pi-haiku",
+      "harness": "pi-mono 0.73.1",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 29,
+        "total": 40,
+        "wilson95": [
+          0.5716504419378987,
+          0.8389198375233242
+        ]
+      },
+      "source_sha256": "f85833c14926faeed84c35f9aa748ab0418270f521a9cfa880ea6ea279b0a71d",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-pi-haiku",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 323,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 7436402,
+            "input_tokens": 7108231,
+            "output_tokens": 328171,
+            "covered_tasks": 40,
+            "status": "partial",
+            "completed_responses": 353,
+            "unmetered_requests": null
+          },
+          "timeouts": 7,
+          "tasks": 40,
+          "notes": [
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "f85833c14926faeed84c35f9aa748ab0418270f521a9cfa880ea6ea279b0a71d",
+            "9e05d228eb9e6f8db928198b8a9e152f1de5249b574b3bce6875206979fd206c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-pi-deepseek41flash",
+      "harness": "pi-mono 0.73.1",
+      "model": "DeepSeek V4.1 Flash (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 26,
+        "total": 40,
+        "wilson95": [
+          0.4950588083725812,
+          0.7786547112682342
+        ]
+      },
+      "source_sha256": "3db937aeb3d715e2d9a0348bab5d08a8a5c522bee730353fe4a00380920b83da",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-pi-deepseek41flash",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 375,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 6747840,
+            "input_tokens": 6516940,
+            "output_tokens": 230900,
+            "covered_tasks": 40,
+            "status": "partial",
+            "completed_responses": 359,
+            "unmetered_requests": null
+          },
+          "timeouts": 13,
+          "tasks": 40,
+          "notes": [
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "3db937aeb3d715e2d9a0348bab5d08a8a5c522bee730353fe4a00380920b83da",
+            "0e2536e724e475696d017fdef91fddc4d5f102efa399d17c1fd40e4dbddfd121"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-openclaw-giga35",
+      "harness": "OpenClaw 2026.9.6",
+      "model": "GigaChat 3.5 (PROM), build 32.9.16.9 (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 0,
+        "total": 40,
+        "wilson95": [
+          6.938893903907228e-18,
+          0.08762160119728224
+        ]
+      },
+      "source_sha256": "ab9c64f4130b90ad8b3dba4130efca199bf2390fa72decd9a21551dad20bc51c",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-openclaw-giga35",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 242,
+            "covered_tasks": 37,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 7435870,
+            "input_tokens": 7399910,
+            "output_tokens": 35960,
+            "covered_tasks": 37,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 3,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "ab9c64f4130b90ad8b3dba4130efca199bf2390fa72decd9a21551dad20bc51c"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-openclaw-haiku",
+      "harness": "OpenClaw 2026.9.6",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 23,
+        "total": 40,
+        "wilson95": [
+          0.42195068541991465,
+          0.7149060744004929
+        ]
+      },
+      "source_sha256": "639e0aaad318d7e1c3cab7b4d5b66795a61e42c4414bc1be61d715a82bca8a3d",
+      "reasoning_effort": "default",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-openclaw-haiku",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 208,
+            "covered_tasks": 35,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 5959305,
+            "input_tokens": 5675515,
+            "output_tokens": 283790,
+            "covered_tasks": 35,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 5,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "639e0aaad318d7e1c3cab7b4d5b66795a61e42c4414bc1be61d715a82bca8a3d"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-openclaw-glm53",
+      "harness": "OpenClaw 2026.9.6",
+      "model": "GLM-5.3 (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.18.0",
+      "measurement_type": "historical_plus_wave19",
+      "source_passed": 408,
+      "light": {
+        "passed": 385,
+        "total": 391,
+        "wilson95": [
+          0.9669302938675344,
+          0.9929486436989285
+        ]
+      },
+      "medium": {
+        "passed": 41,
+        "total": 80,
+        "wilson95": [
+          0.40493334216542537,
+          0.6189212045961865
+        ]
+      },
+      "medium_historical": {
+        "passed": 23,
+        "total": 40,
+        "wilson95": [
+          0.42195068541991465,
+          0.7149060744004929
+        ]
+      },
+      "wave19": {
+        "passed": 18,
+        "total": 40,
+        "wilson95": [
+          0.30705307810905275,
+          0.6017090820106756
+        ]
+      },
+      "source_sha256": "4c35e9cf435d6f53a0d768870b34007c234c102d5436563277c9d9afeaca8a49",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-openclaw-glm53",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures · historical431 + new40, not a fresh full run",
+      "historical_provenance": {
+        "source_version": "0.18.0",
+        "source_sha256": "0f8edf1e9af3e9423e982a7a4c74a1aa0d0f92c9ed1bbcac89592127ad731936",
+        "validation": "raw_431_verified",
+        "light_passed": 385,
+        "medium40_passed": 23
+      },
+      "telemetry": {
+        "light": {
+          "observed_tasks": 391,
+          "steps": {
+            "value": 1578,
+            "covered_tasks": 391,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 1491137,
+            "input_tokens": 1205593,
+            "output_tokens": 285544,
+            "covered_tasks": 391,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 0,
+          "tasks": 391,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "4c35e9cf435d6f53a0d768870b34007c234c102d5436563277c9d9afeaca8a49",
+            "0f8edf1e9af3e9423e982a7a4c74a1aa0d0f92c9ed1bbcac89592127ad731936"
+          ]
+        },
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 1285,
+            "covered_tasks": 58,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4681398,
+            "input_tokens": 3423201,
+            "output_tokens": 1258197,
+            "covered_tasks": 58,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 22,
+          "tasks": 80,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "4c35e9cf435d6f53a0d768870b34007c234c102d5436563277c9d9afeaca8a49",
+            "0f8edf1e9af3e9423e982a7a4c74a1aa0d0f92c9ed1bbcac89592127ad731936"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 132,
+            "covered_tasks": 18,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 368210,
+            "input_tokens": 278499,
+            "output_tokens": 89711,
+            "covered_tasks": 18,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 22,
+          "tasks": 40,
+          "notes": [
+            "Historical and wave 19 attempts are a composite, not one fresh full run.",
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "4c35e9cf435d6f53a0d768870b34007c234c102d5436563277c9d9afeaca8a49",
+            "0f8edf1e9af3e9423e982a7a4c74a1aa0d0f92c9ed1bbcac89592127ad731936"
+          ]
+        }
+      }
+    },
+    {
+      "id": "w19-openclaw-deepseek41flash",
+      "harness": "OpenClaw 2026.9.6",
+      "model": "DeepSeek V4.1 Flash (OpenRouter) (high)",
+      "runs": 1,
+      "source_version": "0.19.0",
+      "measurement_type": "wave19_only",
+      "source_passed": null,
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": {
+        "passed": 28,
+        "total": 40,
+        "wilson95": [
+          0.545699811818555,
+          0.8192515477025322
+        ]
+      },
+      "source_sha256": "ff342b61d477f048db68e78756c5bd076b8ea75657db5e845e5d574ea4b88494",
+      "reasoning_effort": "high",
+      "measurement_date": "2026-10-19",
+      "details_url": "harness-wave19.html#w19-openclaw-deepseek41flash",
+      "telemetry_note": "Wave 19 only · tasks432–471 · k=1 · 120 seconds · zero final infrastructure failures",
+      "telemetry": {
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 223,
+            "covered_tasks": 30,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 920067,
+            "input_tokens": 757805,
+            "output_tokens": 162262,
+            "covered_tasks": 30,
+            "status": "raw",
+            "completed_responses": null,
+            "unmetered_requests": null
+          },
+          "timeouts": 10,
+          "tasks": 40,
+          "notes": [
+            "Saved runner counters only; not independently audited against native usage. Steps use agent_tool_calls, not graph supersteps. Missing counters are omitted, never imputed as zero."
+          ],
+          "sources_sha256": [
+            "ff342b61d477f048db68e78756c5bd076b8ea75657db5e845e5d574ea4b88494"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sonnet55-pi-medium",
+      "harness": "pi-mono 0.73.1",
+      "model": "Claude Sonnet 5.5 (OpenRouter) (medium)",
+      "runs": 1,
+      "measurement_type": "medium_run",
+      "measurement_valid": true,
+      "source_version": "0.19.0",
+      "source_passed": 53,
+      "source_sha256": "1ad33ab48a4875143b7cfca90f794e9c0271440384a3b2dbe3890881e7a48b71",
+      "reasoning_effort": "medium",
+      "measurement_date": "2026-10-20",
+      "light": null,
+      "medium_historical": null,
+      "medium": {
+        "passed": 53,
+        "total": 80,
+        "wilson95": [
+          0.5535652339817697,
+          0.756543873919184
+        ],
+        "note": "includes 2 provider content-filter failures"
+      },
+      "wave19": {
+        "passed": 32,
+        "total": 40,
+        "wilson95": [
+          0.652426936536005,
+          0.895000102745623
+        ]
+      },
+      "details_url": "sonnet55-medium.html",
+      "telemetry": {
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 1281,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 118517782,
+            "input_tokens": 116231987,
+            "output_tokens": 2285795,
+            "covered_tasks": 80,
+            "status": "partial",
+            "completed_responses": 1311,
+            "unmetered_requests": 4
+          },
+          "timeouts": 4,
+          "tasks": 80,
+          "notes": [
+            "Tokens sum unique completed API responses including responses received after a task cancellation. Failed requests without usage and unreturned generations cannot be measured; this is recorded token usage, not a billing statement.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output.",
+            "4 failed API requests have no token usage; recorded tokens are a lower bound."
+          ],
+          "sources_sha256": [
+            "1ad33ab48a4875143b7cfca90f794e9c0271440384a3b2dbe3890881e7a48b71",
+            "56e3f5361af1f162b9ef5e21845151e1df867b0f0a8f053cc253aa6f9d5a4ab8",
+            "a241d399c3520ebb75109575a71eb0b729f1ef6c39b098898eec95aa0d6bd185"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 238,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4484004,
+            "input_tokens": 4354136,
+            "output_tokens": 129868,
+            "covered_tasks": 40,
+            "status": "complete",
+            "completed_responses": 268,
+            "unmetered_requests": 0
+          },
+          "timeouts": 4,
+          "tasks": 40,
+          "notes": [
+            "Tokens sum unique completed API responses including responses received after a task cancellation. Failed requests without usage and unreturned generations cannot be measured; this is recorded token usage, not a billing statement.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output."
+          ],
+          "sources_sha256": [
+            "1ad33ab48a4875143b7cfca90f794e9c0271440384a3b2dbe3890881e7a48b71",
+            "56e3f5361af1f162b9ef5e21845151e1df867b0f0a8f053cc253aa6f9d5a4ab8",
+            "a241d399c3520ebb75109575a71eb0b729f1ef6c39b098898eec95aa0d6bd185"
+          ]
+        }
+      }
+    },
+    {
+      "id": "astra-pi-medium",
+      "harness": "pi-mono 0.73.1",
+      "model": "GPT-6-Astra (OpenRouter) (medium)",
+      "runs": 1,
+      "measurement_type": "medium_run",
+      "measurement_valid": true,
+      "source_version": "0.19.0",
+      "source_passed": 58,
+      "source_sha256": "edd65d3fc76449b3a1392f562b2908e38ef2621315d90b6100e72aa0ac18211a",
+      "reasoning_effort": "medium",
+      "measurement_date": "2026-10-20",
+      "light": null,
+      "medium_historical": null,
+      "medium": {
+        "passed": 58,
+        "total": 80,
+        "wilson95": [
+          0.6185594135898548,
+          0.810822428119158
+        ]
+      },
+      "wave19": {
+        "passed": 23,
+        "total": 40,
+        "wilson95": [
+          0.42195068541991065,
+          0.7149060744004962
+        ]
+      },
+      "details_url": "astra-medium.html",
+      "telemetry": {
+        "medium": {
+          "observed_tasks": 80,
+          "steps": {
+            "value": 1328,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 49216848,
+            "input_tokens": 48956637,
+            "output_tokens": 260211,
+            "covered_tasks": 80,
+            "status": "partial",
+            "completed_responses": 1330,
+            "unmetered_requests": 7
+          },
+          "timeouts": 15,
+          "tasks": 80,
+          "notes": [
+            "Tokens sum unique completed API responses including responses received after a task cancellation. Failed requests without usage and unreturned generations cannot be measured; this is recorded token usage, not a billing statement.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output.",
+            "7 failed API requests have no token usage; recorded tokens are a lower bound."
+          ],
+          "sources_sha256": [
+            "edd65d3fc76449b3a1392f562b2908e38ef2621315d90b6100e72aa0ac18211a",
+            "f729efa839a2bb2c6c4f9f687745605289bc187d98df7aae68045efaf6000ddb",
+            "87d5030f9a8042ac5772a24394c06491abd9aeeb61db5fccb1888527a839a51e"
+          ]
+        },
+        "wave19": {
+          "observed_tasks": 40,
+          "steps": {
+            "value": 283,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 4270108,
+            "input_tokens": 4223492,
+            "output_tokens": 46616,
+            "covered_tasks": 40,
+            "status": "partial",
+            "completed_responses": 317,
+            "unmetered_requests": 1
+          },
+          "timeouts": 15,
+          "tasks": 40,
+          "notes": [
+            "Tokens sum unique completed API responses including responses received after a task cancellation. Failed requests without usage and unreturned generations cannot be measured; this is recorded token usage, not a billing statement.",
+            "Steps count unique native tool_execution_start events in the final retained execution. Native message_end usage is counted once; cache input is folded in once, reasoning is already in output.",
+            "1 failed API requests have no token usage; recorded tokens are a lower bound."
+          ],
+          "sources_sha256": [
+            "edd65d3fc76449b3a1392f562b2908e38ef2621315d90b6100e72aa0ac18211a",
+            "f729efa839a2bb2c6c4f9f687745605289bc187d98df7aae68045efaf6000ddb",
+            "87d5030f9a8042ac5772a24394c06491abd9aeeb61db5fccb1888527a839a51e"
+          ]
+        }
+      }
+    },
+    {
+      "id": "universal-agent-haiku",
+      "harness": "Universal Agent (gc-cli 0.4.0)",
+      "model": "Claude Haiku 5.5 (OpenRouter)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "validation_basis": "frozen source and runtime hashes, complete coverage, native grading, transport and independent trace review",
+      "reasoning_effort": "default",
+      "source_version": "0.19.0",
+      "source_passed": 437,
+      "source_sha256": "df83c1ab6c0063dc79a53f15717daa2f00acb3d3a89d8b49e94eba537cec34c5",
+      "measurement_date": [
+        "2026-10-20",
+        "2026-10-21"
+      ],
+      "medium_historical": null,
+      "details_url": "universal-agent-haiku.html",
+      "light": {
+        "passed": 384,
+        "total": 391,
+        "wilson95": [
+          0.9635122053239145,
+          0.9913014080337541
+        ]
+      },
+      "medium": {
+        "passed": 53,
+        "total": 80,
+        "wilson95": [
+          0.5535652339817697,
+          0.756543873919184
+        ]
+      },
+      "wave19": {
+        "passed": 32,
+        "total": 40,
+        "wilson95": [
+          0.652426936536005,
+          0.895000102745623
+        ]
+      }
+    },
+    {
+      "id": "universal-agent-deepseek",
+      "harness": "Universal Agent (gc-cli 0.4.0)",
+      "model": "DeepSeek V4.1 Flash (OpenRouter) (default)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "validation_basis": "Independent reconstruction matched all 471 exact executions; first nontransport outcome independent of grade; frozen source/config/workspace hashes verified; original400 grades and native timeouts retained. Accepted as-run harness profile with disclosed compaction and adapter-classification defects.",
+      "reasoning_effort": "default",
+      "source_version": "0.19.0",
+      "source_passed": 444,
+      "source_sha256": "09a965fc79b6c0163a3a43612cf17f05554c23dda0bf8bf94d3eaa349ff66ea8",
+      "measurement_date": [
+        "2026-10-21",
+        "2026-10-22"
+      ],
+      "medium_historical": null,
+      "details_url": "universal-agent-deepseek.html",
+      "light": {
+        "passed": 389,
+        "total": 391,
+        "wilson95": [
+          0.9815440990411085,
+          0.99859613536053
+        ]
+      },
+      "medium": {
+        "passed": 55,
+        "total": 80,
+        "wilson95": [
+          0.5793222425531256,
+          0.7784959588710517
+        ]
+      },
+      "wave19": {
+        "passed": 25,
+        "total": 40,
+        "wilson95": [
+          0.47032439137301096,
+          0.7577702083276673
+        ]
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "09a965fc79b6c0163a3a43612cf17f05554c23dda0bf8bf94d3eaa349ff66ea8"
+          ],
+          "steps": {
+            "value": 1922,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "main_llm_responses",
+            "lower_bound": false
+          },
+          "tokens": {
+            "value": 24723469,
+            "covered_tasks": 391,
+            "status": "complete",
+            "lower_bound": false
+          },
+          "notes": [
+            "Only retained attempts; both passed and failed tasks.",
+            "Steps count recorded main LLM responses; API tokens include main and auxiliary calls.",
+            "Interrupted or unreturned responses may be missing; partial scopes are lower bounds."
+          ]
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "09a965fc79b6c0163a3a43612cf17f05554c23dda0bf8bf94d3eaa349ff66ea8"
+          ],
+          "steps": {
+            "value": 3993,
+            "covered_tasks": 80,
+            "status": "partial",
+            "unit": "main_llm_responses",
+            "lower_bound": true
+          },
+          "tokens": {
+            "value": 387055304,
+            "covered_tasks": 80,
+            "status": "partial",
+            "lower_bound": true
+          },
+          "notes": [
+            "Only retained attempts; both passed and failed tasks.",
+            "Steps count recorded main LLM responses; API tokens include main and auxiliary calls.",
+            "Interrupted or unreturned responses may be missing; partial scopes are lower bounds."
+          ]
+        },
+        "wave19": {
+          "tasks": 40,
+          "observed_tasks": 40,
+          "sources_sha256": [
+            "09a965fc79b6c0163a3a43612cf17f05554c23dda0bf8bf94d3eaa349ff66ea8"
+          ],
+          "steps": {
+            "value": 425,
+            "covered_tasks": 40,
+            "status": "partial",
+            "unit": "main_llm_responses",
+            "lower_bound": true
+          },
+          "tokens": {
+            "value": 12265071,
+            "covered_tasks": 40,
+            "status": "partial",
+            "lower_bound": true
+          },
+          "notes": [
+            "Only retained attempts; both passed and failed tasks.",
+            "Steps count recorded main LLM responses; API tokens include main and auxiliary calls.",
+            "Interrupted or unreturned responses may be missing; partial scopes are lower bounds."
+          ]
+        }
+      }
+    },
+    {
+      "id": "giga35-ultra-reasoning-v019",
+      "harness": "deepagents (no profile)",
+      "model": "GigaChat 3.5 Ultra Reasoning (PROM), build 3.5.16.9 (medium)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "validation_basis": "automated_validation",
+      "reasoning_effort": "medium",
+      "source_version": "0.19.0",
+      "source_passed": 277,
+      "source_sha256": "a927bd3f81a2cacf30d807be6289f43fa40e672cfd8809e2520117c1585851ea",
+      "measurement_date": [
+        "2026-10-21"
+      ],
+      "medium_historical": null,
+      "details_url": "giga35-ultra-reasoning.html",
+      "light": {
+        "passed": 273,
+        "total": 391,
+        "wilson95": [
+          0.6509627813855698,
+          0.7415998447959651
+        ]
+      },
+      "medium": {
+        "passed": 4,
+        "total": 80,
+        "wilson95": [
+          0.01961355453554428,
+          0.1216227620464301
+        ]
+      },
+      "wave19": {
+        "passed": 1,
+        "total": 40,
+        "wilson95": [
+          0.0044268315026814095,
+          0.1288136896347409
+        ]
+      }
+    },
+    {
+      "id": "brain-haiku-experiment",
+      "harness": "Brain (experimental)",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "measurement_type": "selected_retries_changed_protocol",
+      "measurement_valid": false,
+      "validation_basis": "operator_requested_experimental_table_inclusion",
+      "reasoning_effort": "default",
+      "source_version": "0.19.0",
+      "source_passed": 444,
+      "measurement_date": "2026-10-21",
+      "medium_historical": null,
+      "details_url": "brain-haiku-experiment.html",
+      "light": {
+        "passed": 385,
+        "total": 391,
+        "note": "experimental · selected retries · changed deadline · transport errors unresolved"
+      },
+      "medium": {
+        "passed": 59,
+        "total": 80,
+        "note": "experimental · selected retries · changed deadline · transport errors unresolved"
+      },
+      "wave19": {
+        "passed": 36,
+        "total": 40,
+        "note": "experimental · selected retries · changed deadline · transport errors unresolved"
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "66e84a46846e1a462d9ce0f654c3c8b41b483511e9df52fe1a5aee765702bfce",
+            "c31885135fd27c49e2620ac61c7dc46f41aef72168c17a4f43033b1891f6101a",
+            "5e983dfac344d784353db9a2d9650a38024a7a022b8699b562bc7cb8a26c08f1"
+          ],
+          "steps": {
+            "value": 1079,
+            "covered_tasks": 391,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 17082677,
+            "input_tokens": 16668158,
+            "output_tokens": 414519,
+            "covered_tasks": 391,
+            "status": "raw"
+          },
+          "notes": [
+            "Only final retained attempt per task, passed or failed. Superseded attempts excluded. Token counter presence is not an audit of failed-request usage completeness."
+          ]
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "66e84a46846e1a462d9ce0f654c3c8b41b483511e9df52fe1a5aee765702bfce",
+            "c31885135fd27c49e2620ac61c7dc46f41aef72168c17a4f43033b1891f6101a",
+            "5e983dfac344d784353db9a2d9650a38024a7a022b8699b562bc7cb8a26c08f1"
+          ],
+          "steps": {
+            "value": 1724,
+            "covered_tasks": 80,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 174698925,
+            "input_tokens": 168239390,
+            "output_tokens": 6459535,
+            "covered_tasks": 80,
+            "status": "raw"
+          },
+          "notes": [
+            "Only final retained attempt per task, passed or failed. Superseded attempts excluded. Token counter presence is not an audit of failed-request usage completeness."
+          ]
+        },
+        "wave19": {
+          "tasks": 40,
+          "observed_tasks": 40,
+          "sources_sha256": [
+            "66e84a46846e1a462d9ce0f654c3c8b41b483511e9df52fe1a5aee765702bfce",
+            "c31885135fd27c49e2620ac61c7dc46f41aef72168c17a4f43033b1891f6101a",
+            "5e983dfac344d784353db9a2d9650a38024a7a022b8699b562bc7cb8a26c08f1"
+          ],
+          "steps": {
+            "value": 295,
+            "covered_tasks": 40,
+            "status": "raw",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 15338490,
+            "input_tokens": 14971054,
+            "output_tokens": 367436,
+            "covered_tasks": 40,
+            "status": "raw"
+          },
+          "notes": [
+            "Only final retained attempt per task, passed or failed. Superseded attempts excluded. Token counter presence is not an audit of failed-request usage completeness."
+          ]
+        }
+      }
+    },
+    {
+      "id": "haiku-mini-v019",
+      "harness": "mini-SWE-agent 2.4.6",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "reasoning_effort": "default",
+      "source_version": "0.19.1",
+      "display_version": "0.19",
+      "source_passed": 435,
+      "source_sha256": "eacc0a8c2947a46d942d644a73bc0ff3d3bbc03ccd3d509102615e59bad5f2a1",
+      "measurement_date": "2026-10-21",
+      "medium_historical": null,
+      "details_url": "haiku-three-harnesses-v0191.html",
+      "light": {
+        "passed": 383,
+        "total": 391
+      },
+      "medium": {
+        "passed": 52,
+        "total": 80
+      },
+      "wave19": {
+        "passed": 34,
+        "total": 40
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "eacc0a8c2947a46d942d644a73bc0ff3d3bbc03ccd3d509102615e59bad5f2a1"
+          ],
+          "steps": {
+            "value": 1867,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 6553166,
+            "input_tokens": 5949339,
+            "output_tokens": 603827,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "eacc0a8c2947a46d942d644a73bc0ff3d3bbc03ccd3d509102615e59bad5f2a1"
+          ],
+          "steps": {
+            "value": 2296,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 416243926,
+            "input_tokens": 413302740,
+            "output_tokens": 2941186,
+            "covered_tasks": 80,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "wave19": {
+          "tasks": 40,
+          "observed_tasks": 40,
+          "sources_sha256": [
+            "eacc0a8c2947a46d942d644a73bc0ff3d3bbc03ccd3d509102615e59bad5f2a1"
+          ],
+          "steps": {
+            "value": 578,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 18077643,
+            "input_tokens": 17417764,
+            "output_tokens": 659879,
+            "covered_tasks": 40,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        }
+      }
+    },
+    {
+      "id": "haiku-codex-v019",
+      "harness": "Codex CLI 0.160.1",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "reasoning_effort": "default",
+      "source_version": "0.19.1",
+      "display_version": "0.19",
+      "source_passed": 442,
+      "source_sha256": "d022be400fd3462def1777af4a6dbc1ae18f58a833ba72c1cae29d15b55a9f5b",
+      "measurement_date": "2026-10-21",
+      "medium_historical": null,
+      "details_url": "haiku-three-harnesses-v0191.html",
+      "light": {
+        "passed": 387,
+        "total": 391
+      },
+      "medium": {
+        "passed": 55,
+        "total": 80
+      },
+      "wave19": {
+        "passed": 38,
+        "total": 40
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "d022be400fd3462def1777af4a6dbc1ae18f58a833ba72c1cae29d15b55a9f5b"
+          ],
+          "steps": {
+            "value": 1158,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 16194487,
+            "input_tokens": 15765515,
+            "output_tokens": 428972,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "d022be400fd3462def1777af4a6dbc1ae18f58a833ba72c1cae29d15b55a9f5b"
+          ],
+          "steps": {
+            "value": 2707,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 249971566,
+            "input_tokens": 241979781,
+            "output_tokens": 7991785,
+            "covered_tasks": 80,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "wave19": {
+          "tasks": 40,
+          "observed_tasks": 40,
+          "sources_sha256": [
+            "d022be400fd3462def1777af4a6dbc1ae18f58a833ba72c1cae29d15b55a9f5b"
+          ],
+          "steps": {
+            "value": 519,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 14107372,
+            "input_tokens": 13514044,
+            "output_tokens": 593328,
+            "covered_tasks": 40,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        }
+      }
+    },
+    {
+      "id": "haiku-claude-v019",
+      "harness": "Claude Code 2.1.300",
+      "model": "Claude Haiku 5.5 (OpenRouter) (default)",
+      "runs": 1,
+      "measurement_type": "full_run",
+      "measurement_valid": true,
+      "reasoning_effort": "default",
+      "source_version": "0.19.1",
+      "display_version": "0.19",
+      "source_passed": 437,
+      "source_sha256": "fb21d4a0d90970ba18534348270bbada5f7628fa1ada5a95750756ca4c29b599",
+      "measurement_date": "2026-10-21",
+      "medium_historical": null,
+      "details_url": "haiku-three-harnesses-v0191.html",
+      "light": {
+        "passed": 377,
+        "total": 391
+      },
+      "medium": {
+        "passed": 60,
+        "total": 80
+      },
+      "wave19": {
+        "passed": 38,
+        "total": 40
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "fb21d4a0d90970ba18534348270bbada5f7628fa1ada5a95750756ca4c29b599"
+          ],
+          "steps": {
+            "value": 1301,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 29044277,
+            "input_tokens": 28552977,
+            "output_tokens": 491300,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "fb21d4a0d90970ba18534348270bbada5f7628fa1ada5a95750756ca4c29b599"
+          ],
+          "steps": {
+            "value": 4362,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 192935286,
+            "input_tokens": 180906889,
+            "output_tokens": 12028397,
+            "covered_tasks": 80,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        },
+        "wave19": {
+          "tasks": 40,
+          "observed_tasks": 40,
+          "sources_sha256": [
+            "fb21d4a0d90970ba18534348270bbada5f7628fa1ada5a95750756ca4c29b599"
+          ],
+          "steps": {
+            "value": 520,
+            "covered_tasks": 40,
+            "status": "complete",
+            "unit": "tool_calls"
+          },
+          "tokens": {
+            "value": 18807813,
+            "input_tokens": 18101081,
+            "output_tokens": 706732,
+            "covered_tasks": 40,
+            "status": "complete"
+          },
+          "notes": [
+            "final retained attempt per task, passed or failed; superseded transport attempts excluded",
+            "Upstream response usage verified per task; steps count tool calls."
+          ]
+        }
+      }
+    },
+    {
+      "id": "gigaagentic-v3-codex-light",
+      "model": "GigaAgentic v3",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-03",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "0dc63f996357df51d63ad531b771f3bb66c5866eba340de79f317705c691384d",
+      "details_url": "gigaagentic-v3-codex-light.json",
+      "light": {
+        "passed": 341,
+        "total": 391,
+        "wilson95": [
+          0.8353640822910333,
+          0.9016405900884934
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "0dc63f996357df51d63ad531b771f3bb66c5866eba340de79f317705c691384d"
+          ],
+          "notes": [
+            "First completed Codex turn with a verifier outcome for each task, including failures. Gateway access and bad-request errors were retried. Usage covers the retained attempts."
+          ],
+          "steps": {
+            "value": 2283,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 174279883,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "qwen3.6-35b-a3b-codex-light",
+      "model": "Qwen 3.6 35B-A3B",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-04",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "699b0234c2b17958e42d565b823152c57f9c29c9f9b7bb77269fdb93ce3ed655",
+      "details_url": "qwen3.6-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 375,
+        "total": 391,
+        "wilson95": [
+          0.9345683961725177,
+          0.9746572993060048
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "699b0234c2b17958e42d565b823152c57f9c29c9f9b7bb77269fdb93ce3ed655"
+          ],
+          "notes": [
+            "Codex CLI 0.173.0 via TagMe Responses, 16 concurrent tasks. Web search and multi-agent mode disabled. Each task has one completed turn and verifier outcome. Steps and tokens cover all 391 retained attempts."
+          ],
+          "steps": {
+            "value": 4049,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 15514357,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "qwen4-35b-a3b-codex-light",
+      "model": "Qwen4-35B-A3B",
+      "harness": "Codex CLI",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-04",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "c26d9e97d309805634203d0e172fbde995f80ceee79d509102f5b7b581a9a307",
+      "details_url": "qwen4-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 386,
+        "total": 391,
+        "wilson95": [
+          0.970418447697022,
+          0.9945258140782346
+        ],
+        "note": "host execution (isolation: none)"
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "c26d9e97d309805634203d0e172fbde995f80ceee79d509102f5b7b581a9a307"
+          ],
+          "notes": [
+            "Codex CLI 0.173.0 via the Responses API, with 32 concurrent tasks and default reasoning effort. Web search and multi-agent mode disabled. Usage covers the retained, verified attempt for each task. The runner executed Light tasks on the host with isolation set to none."
+          ],
+          "steps": {
+            "value": 2631,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 10668862,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "qwen3.5-35b-a3b-codex-light",
+      "model": "Qwen3.5-35B-A3B",
+      "harness": "Codex CLI 0.173.0",
+      "runs": 1,
+      "reasoning_effort": "default",
+      "source_version": "0.21.3",
+      "measurement_date": "2026-12-05",
+      "measurement_type": "fresh_light",
+      "measurement_valid": true,
+      "source_sha256": "c1c8a04ecf06c72d8e2312dfcef39080ef1c49fce3898fcb933bb24d4039c84d",
+      "details_url": "qwen3.5-35b-a3b-codex-light.json",
+      "light": {
+        "passed": 365,
+        "total": 391,
+        "wilson95": [
+          0.9043519616177298,
+          0.9542204917728527
+        ]
+      },
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "c1c8a04ecf06c72d8e2312dfcef39080ef1c49fce3898fcb933bb24d4039c84d"
+          ],
+          "notes": [
+            "Native Codex usage from retained attempts. The model used the Responses API with default reasoning effort. Web search and multi-agent mode were disabled. Verifier outcomes, task timeouts and output-budget exhaustion were retained."
+          ],
+          "steps": {
+            "value": 4074,
+            "covered_tasks": 391,
+            "status": "complete"
+          },
+          "tokens": {
+            "value": 16080943,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        }
+      }
+    },
+    {
+      "id": "wave21-sonnet55_80",
+      "model": "Sonnet 5.5 (high)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-21",
+      "reasoning_effort": "high",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 5,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 262,
+            "covered_tasks": 8,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 3507874,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#sonnet55_80"
+    },
+    {
+      "id": "wave21-deepseek41_flash_80",
+      "model": "DeepSeek V4.1 Flash 1017 (high)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": null,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 4096759,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#deepseek41_flash_80"
+    },
+    {
+      "id": "wave21-fable51_medium_80",
+      "model": "Fable 5.1 (medium)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "medium",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 72,
+            "covered_tasks": 8,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 1186934,
+            "covered_tasks": 9,
+            "status": "partial"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#fable51_medium_80"
+    },
+    {
+      "id": "wave21-glm53_high_80",
+      "model": "GLM 5.3 (high)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 19,
+            "covered_tasks": 1,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 3469103,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#glm53_high_80"
+    },
+    {
+      "id": "wave21-mimo26pro_high_80",
+      "model": "MiMo 2.6 Pro (high)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 67,
+            "covered_tasks": 3,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 908521,
+            "covered_tasks": 4,
+            "status": "partial"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#mimo26pro_high_80"
+    },
+    {
+      "id": "wave21-qwen38max_high_80",
+      "model": "Qwen 3.8 Max (high)",
+      "harness": "DeepAgents 0.6.12 · 80 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.0",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "0578e676f8fb351651bea971fadb7b5a770aa8c7793e25a741579de0f05001b0"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": null,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 4712361,
+            "covered_tasks": 9,
+            "status": "partial"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#qwen38max_high_80"
+    },
+    {
+      "id": "wave21-sonnet55_high_160",
+      "model": "Sonnet 5.5 (high)",
+      "harness": "DeepAgents 0.6.12 · 160 graph steps",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.1",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "b8007ec6b0060e889b76aa71d8de6cea8db9403f36c1ea06303b6bd872fd6ac5",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 9,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "b8007ec6b0060e889b76aa71d8de6cea8db9403f36c1ea06303b6bd872fd6ac5"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 484,
+            "covered_tasks": 10,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 4766905,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#sonnet55_high_160"
+    },
+    {
+      "id": "wave21-codex0163_deepseek41_unc_high_160",
+      "model": "DeepSeek V4.1 Flash 1017 UNCENSORED (high)",
+      "harness": "Codex CLI 0.163.0 · 160 model requests",
+      "runs": 1,
+      "measurement_type": "post_selection_rescore",
+      "measurement_valid": true,
+      "source_version": "0.21.1",
+      "display_version": "0.21.2",
+      "measurement_date": "2026-10-22",
+      "reasoning_effort": "high",
+      "source_sha256": "b8007ec6b0060e889b76aa71d8de6cea8db9403f36c1ea06303b6bd872fd6ac5",
+      "light": null,
+      "medium": null,
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 9,
+        "total": 10,
+        "note": "calibration rescore"
+      },
+      "telemetry": {
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "b8007ec6b0060e889b76aa71d8de6cea8db9403f36c1ea06303b6bd872fd6ac5"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial. Output tokens include reasoning when provider reports it; no additional summing of reasoning.",
+            "Graph steps and model API requests are different units. Budget80 and160 remain separate configurations; no best-of mixing."
+          ],
+          "steps": {
+            "value": 679,
+            "covered_tasks": 10,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 19225827,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-measurements.html#codex0163_deepseek41_unc_high_160"
+    },
+    {
+      "id": "run-qwen3.8-27b-20261023",
+      "model": "Qwen 3.8 27B (default)",
+      "harness": "DeepAgents 0.6.12",
+      "runs": 1,
+      "measurement_type": "fresh_run",
+      "measurement_valid": true,
+      "source_version": "0.19.1",
+      "display_version": "0.21.3",
+      "measurement_date": "2026-10-23",
+      "reasoning_effort": "default",
+      "source_sha256": "8be3d7fbae5c6f6fed8c044e4db6bf473b841c17c72c775d2a092c89edbcb2e9",
+      "light": {
+        "passed": 374,
+        "total": 391
+      },
+      "medium": {
+        "passed": 37,
+        "total": 80
+      },
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 1,
+        "total": 10,
+        "note": "fresh run 2026-10-24 · no subagents, 160 steps"
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "8be3d7fbae5c6f6fed8c044e4db6bf473b841c17c72c775d2a092c89edbcb2e9"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 5242,
+            "covered_tasks": 390,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 20087016,
+            "covered_tasks": 390,
+            "status": "partial"
+          }
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "8be3d7fbae5c6f6fed8c044e4db6bf473b841c17c72c775d2a092c89edbcb2e9"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 6032,
+            "covered_tasks": 56,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 218439341,
+            "covered_tasks": 58,
+            "status": "partial"
+          }
+        },
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "334acdc233943ac2a6b2434ff6837db184f3999ec4bb5ca7d3d967b0d6679b0f"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 69,
+            "covered_tasks": 1,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 2347237,
+            "covered_tasks": 2,
+            "status": "partial"
+          }
+        }
+      },
+      "details_url": "wave21-small-models.html#qwen3.8-27b",
+      "wave21_source_version": "0.21.3"
+    },
+    {
+      "id": "run-qwen3.6-35b-a3b-20261023",
+      "model": "Qwen 3.6 35B A3B (default)",
+      "harness": "DeepAgents 0.6.12",
+      "runs": 1,
+      "measurement_type": "fresh_run",
+      "measurement_valid": true,
+      "source_version": "0.19.1",
+      "display_version": "0.21.3",
+      "measurement_date": "2026-10-23",
+      "reasoning_effort": "default",
+      "source_sha256": "561201ce673d3325938a14602dc7f3abd0716461c7379fdc91f3d7a1b846ab6b",
+      "light": {
+        "passed": 344,
+        "total": 391
+      },
+      "medium": {
+        "passed": 29,
+        "total": 80
+      },
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "fresh run 2026-10-24 · no subagents, 160 steps"
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "561201ce673d3325938a14602dc7f3abd0716461c7379fdc91f3d7a1b846ab6b"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 5517,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 21554947,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "561201ce673d3325938a14602dc7f3abd0716461c7379fdc91f3d7a1b846ab6b"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 7513,
+            "covered_tasks": 66,
+            "status": "partial",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 414337452,
+            "covered_tasks": 74,
+            "status": "partial"
+          }
+        },
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "9e9fd97b4eb226ea5e61c709da982b3c8d667fd4e0d1c52aedb33c36b9e178eb"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 0,
+            "covered_tasks": 0,
+            "status": "unavailable",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 10568377,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-small-models.html#qwen3.6-35b-a3b",
+      "wave21_source_version": "0.21.3"
+    },
+    {
+      "id": "run-gpt-oss-20b-20261023",
+      "model": "GPT-OSS 20B (default)",
+      "harness": "DeepAgents 0.6.12",
+      "runs": 1,
+      "measurement_type": "fresh_run",
+      "measurement_valid": true,
+      "source_version": "0.19.1",
+      "display_version": "0.21.3",
+      "measurement_date": "2026-10-23",
+      "reasoning_effort": "default",
+      "source_sha256": "a25530bcf20a9ff7231125c032d7cff978c2c56c193dab2ecc5cbbcbd00e97e5",
+      "light": {
+        "passed": 173,
+        "total": 391
+      },
+      "medium": {
+        "passed": 0,
+        "total": 80
+      },
+      "medium_historical": null,
+      "wave19": null,
+      "wave21": {
+        "passed": 0,
+        "total": 10,
+        "note": "fresh run 2026-10-24 · no subagents, 160 steps"
+      },
+      "telemetry": {
+        "light": {
+          "tasks": 391,
+          "observed_tasks": 391,
+          "sources_sha256": [
+            "a25530bcf20a9ff7231125c032d7cff978c2c56c193dab2ecc5cbbcbd00e97e5"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 2767,
+            "covered_tasks": 391,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 9855599,
+            "covered_tasks": 391,
+            "status": "complete"
+          }
+        },
+        "medium": {
+          "tasks": 80,
+          "observed_tasks": 80,
+          "sources_sha256": [
+            "a25530bcf20a9ff7231125c032d7cff978c2c56c193dab2ecc5cbbcbd00e97e5"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 412,
+            "covered_tasks": 80,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 2396655,
+            "covered_tasks": 80,
+            "status": "complete"
+          }
+        },
+        "wave21": {
+          "tasks": 10,
+          "observed_tasks": 10,
+          "sources_sha256": [
+            "767c8942b607ae75c6ecdf00f7d60038efdb3cdc09321ba6b53bc15a7bc6dd76"
+          ],
+          "notes": [
+            "Selected execution only; missing counters null, observed subtotals explicitly partial."
+          ],
+          "steps": {
+            "value": 130,
+            "covered_tasks": 10,
+            "status": "complete",
+            "unit": "native_steps"
+          },
+          "tokens": {
+            "value": 396881,
+            "covered_tasks": 10,
+            "status": "complete"
+          }
+        }
+      },
+      "details_url": "wave21-small-models.html#gpt-oss-20b",
+      "wave21_source_version": "0.21.3"
     }
   ]
 }
