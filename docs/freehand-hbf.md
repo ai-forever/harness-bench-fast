@@ -19,6 +19,11 @@ to that proxy's per-run API base, `OPENAI_API_KEY` to a temporary proxy token,
 and `HBF_FREEHAND_MODEL` to the privately recorded model ID. FreeHand's
 configured shell environment policy filters the token from model-run commands.
 Do not pass the provider credential into bubblewrap or save it in the checkout.
+The host proxy (`scripts/hbf_freehand_proxy.py`) requires OpenAI Python SDK
+`2.54.0` in its host Python environment; the task sandbox does not need it.
+The proxy allows five in-flight SDK retries for transient errors such as HTTP
+429, preserving earlier successful FreeHand turns when a later request is
+throttled. HBF retries the task only if those request retries are exhausted.
 
 With `HBF_FREEHAND_MANIFEST` pointing to the manifest above, run one attempt
 per task and request pass@1 explicitly:

@@ -15,8 +15,6 @@ import stat
 from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import ProxyHandler, Request, build_opener
 
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
 
@@ -67,23 +65,16 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, TypeError):
             self.reply(400, b'{"error":{"message":"invalid Chat Completions request"}}')
             return
-        request = Request(
-            self.server.upstream + "/chat/completions",
-            data=body,
-            headers={
-                "Authorization": "Bearer " + self.server.upstream_key,
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            method="POST",
-        )
         try:
-            with self.server.opener.open(request, timeout=self.server.upstream_timeout) as response:
-                self.reply(response.status, response.read(), response.headers.get("Content-Type", "application/json"))
-        except HTTPError as exc:
-            with exc:
-                self.reply(exc.code, exc.read(), exc.headers.get("Content-Type", "application/json"))
-        except (URLError, OSError):
+            response = self.server.upstream_client.post(
+                "/chat/completions", cast_to=self.server.response_type, body=payload,
+            )
+            self.reply(response.status_code, response.content,
+                       response.headers.get("Content-Type", "application/json"))
+        except self.server.api_status_error as exc:
+            self.reply(exc.status_code, exc.response.content,
+                       exc.response.headers.get("Content-Type", "application/json"))
+        except self.server.transport_errors:
             self.reply(502, b'{"error":{"message":"upstream connection failed"}}')
 
 
@@ -94,14 +85,22 @@ def make_server(
         raise ValueError("upstream must be an HTTPS /v1 base URL")
     if timeout <= 0:
         raise ValueError("timeout must be positive")
+    import httpx
+    from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
+
     upstream_key = read_secret(key_file)
     proxy_token = read_secret(token_file)
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    server.upstream = upstream
-    server.upstream_key = upstream_key
+    client = OpenAI(api_key=upstream_key, base_url=upstream, timeout=timeout, max_retries=5)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    except Exception:
+        client.close()
+        raise
+    server.upstream_client = client
     server.proxy_token = proxy_token
-    server.upstream_timeout = timeout
-    server.opener = build_opener(ProxyHandler({}))
+    server.response_type = httpx.Response
+    server.api_status_error = APIStatusError
+    server.transport_errors = (APIConnectionError, APITimeoutError)
     return server
 
 
@@ -121,6 +120,7 @@ def main() -> None:
         pass
     finally:
         server.server_close()
+        server.upstream_client.close()
 
 
 if __name__ == "__main__":

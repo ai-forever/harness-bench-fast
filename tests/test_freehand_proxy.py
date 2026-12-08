@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 import threading
+import types
 from contextlib import contextmanager
 from pathlib import Path
 from urllib.error import HTTPError
@@ -21,40 +23,46 @@ def _module():
 
 
 class _Response:
-    status = 200
-    headers = {"Content-Type": "application/json"}
-
-    def __init__(self, body: bytes):
-        self.body = body
-
-    def read(self) -> bytes:
-        return self.body
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_args):
-        return None
+    def __init__(self, body: bytes, status: int = 200, content_type: str = "application/json"):
+        self.content = body
+        self.status_code = status
+        self.headers = {"Content-Type": content_type}
 
 
-class _Opener:
+class _StatusError(Exception):
+    def __init__(self, status: int, body: bytes):
+        self.status_code = status
+        self.response = _Response(body, status)
+
+
+class _ConnectionError(Exception):
+    pass
+
+
+class _Client:
     def __init__(self):
         self.requests = []
+        self.failure = None
 
-    def open(self, request, timeout):
-        self.requests.append((request, timeout))
+    def post(self, path, *, cast_to, body):
+        self.requests.append((path, cast_to, body))
+        if self.failure:
+            raise self.failure
         return _Response(b'{"model":"test-build","choices":[{"message":{"content":"ok"}}]}')
+
+    def close(self):
+        pass
 
 
 @contextmanager
 def _proxy():
     module = _module()
     server = module.ThreadingHTTPServer(("127.0.0.1", 0), module.Handler)
-    server.upstream = "https://example.invalid/v1"
-    server.upstream_key = "upstream-secret"
+    server.upstream_client = _Client()
     server.proxy_token = "temporary-token"
-    server.upstream_timeout = 7
-    server.opener = _Opener()
+    server.response_type = _Response
+    server.api_status_error = _StatusError
+    server.transport_errors = (_ConnectionError,)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -86,12 +94,9 @@ def test_proxy_replaces_only_credential_and_preserves_chat_body():
         status, response = _send(server, "temporary-token", payload)
         assert status == 200
         assert json.loads(response)["model"] == "test-build"
-        assert len(server.opener.requests) == 1
-        upstream, timeout = server.opener.requests[0]
-        assert upstream.full_url == "https://example.invalid/v1/chat/completions"
-        assert upstream.get_header("Authorization") == "Bearer upstream-secret"
-        assert json.loads(upstream.data) == payload
-        assert timeout == 7
+        assert server.upstream_client.requests == [
+            ("/chat/completions", _Response, payload),
+        ]
 
 
 def test_proxy_rejects_bad_token_and_stream_without_upstream_call():
@@ -99,4 +104,52 @@ def test_proxy_rejects_bad_token_and_stream_without_upstream_call():
     with _proxy() as server:
         assert _send(server, "bad", payload)[0] == 401
         assert _send(server, "temporary-token", {**payload, "stream": True})[0] == 400
-        assert server.opener.requests == []
+        assert server.upstream_client.requests == []
+
+
+def test_proxy_preserves_upstream_error_status_and_body():
+    payload = {"model": "model", "messages": [], "stream": False}
+    with _proxy() as server:
+        server.upstream_client.failure = _StatusError(429, b'{"error":"overloaded"}')
+        assert _send(server, "temporary-token", payload) == (429, b'{"error":"overloaded"}')
+        server.upstream_client.failure = _ConnectionError()
+        status, body = _send(server, "temporary-token", payload)
+        assert status == 502
+        assert b"upstream connection failed" in body
+        assert b"temporary-token" not in body
+
+
+def test_make_server_uses_sdk_with_inflight_retries(tmp_path: Path, monkeypatch):
+    module = _module()
+    created = []
+    sdk = types.ModuleType("openai")
+
+    def make_client(**kwargs):
+        created.append(kwargs)
+        return _Client()
+
+    sdk.OpenAI = make_client
+    sdk.APIStatusError = _StatusError
+    sdk.APIConnectionError = _ConnectionError
+    sdk.APITimeoutError = _ConnectionError
+    httpx = types.ModuleType("httpx")
+    httpx.Response = _Response
+    monkeypatch.setitem(sys.modules, "openai", sdk)
+    monkeypatch.setitem(sys.modules, "httpx", httpx)
+    key_file, token_file = tmp_path / "key", tmp_path / "token"
+    key_file.write_text("provider-secret")
+    token_file.write_text("temporary-token")
+    key_file.chmod(0o600)
+    token_file.chmod(0o600)
+    server = module.make_server("https://example.invalid/v1", key_file=key_file,
+                                token_file=token_file, port=0, timeout=7)
+    try:
+        assert created == [{
+            "api_key": "provider-secret", "base_url": "https://example.invalid/v1",
+            "timeout": 7, "max_retries": 5,
+        }]
+        assert server.response_type is _Response
+        assert server.proxy_token == "temporary-token"
+    finally:
+        server.upstream_client.close()
+        server.server_close()
