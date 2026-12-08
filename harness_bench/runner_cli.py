@@ -1482,6 +1482,47 @@ def _deepagents_worker_result(stdout: str) -> dict | None:
     return None
 
 
+def _freehand_timeout_stats(home: Path) -> dict[str, int] | None:
+    """Read FreeHand's last atomic native snapshot after the process has stopped.
+
+    The native runtime saves meta.json after completed turns. On a timeout,
+    counters from an in-flight turn may be absent; never infer or count them.
+    This is usage telemetry only and cannot change the scored timeout result.
+    """
+    meta_path = home / ".freehand-hbf" / "freehand-session" / ".state" / "meta.json"
+    try:
+        if (meta_path.is_symlink() or not meta_path.is_file()
+                or not meta_path.resolve().is_relative_to(home.resolve())):
+            return None
+        with meta_path.open("rb") as stream:
+            raw = stream.read(65_537)
+        if len(raw) > 65_536:
+            return None
+        meta = json.loads(raw)
+    except (OSError, ValueError, UnicodeError, RuntimeError):
+        return None
+    if not isinstance(meta, dict):
+        return None
+
+    def native_count(key: str) -> int | None:
+        value = meta.get(key)
+        return value if type(value) is int and 0 <= value <= 10**12 else None
+
+    names = ("model_calls", "tool_calls", "bash_calls", "input_tokens", "output_tokens")
+    counts = {name: native_count(name) for name in names}
+    if any(value is None for value in counts.values()):
+        return None
+    return {
+        "agent_steps": counts["tool_calls"],
+        "agent_tool_calls": counts["tool_calls"],
+        "agent_shell_commands": counts["bash_calls"],
+        "agent_llm_calls": counts["model_calls"],
+        "agent_input_tokens": counts["input_tokens"],
+        "agent_output_tokens": counts["output_tokens"],
+        "agent_total_tokens": counts["input_tokens"] + counts["output_tokens"],
+    }
+
+
 def _freehand_result(stdout: str) -> dict | None:
     """Accept one bounded terminal event from the HBF FreeHand launcher."""
     events = []
@@ -1658,6 +1699,7 @@ def run_task_cli(
         completion_receipt = None
         agent_timed_out = False
         freehand_terminal = None
+        freehand_timeout_snapshot = False
         try:
             task.setup(workspace)
             if getattr(task, "requires_trusted_service", False):
@@ -1766,6 +1808,11 @@ def run_task_cli(
                     elapsed_seconds=time.monotonic()-started, result=result, error=error,
                     workspace=workspace if keep_workspace else None,
                     cli_stats=_strands_print_usage(exc.stdout)[0])
+            if is_freehand and (stats := _freehand_timeout_stats(home)) is not None:
+                run = _task_run_with_cli_stats(task_id=task.id, passed=False, message=error,
+                    elapsed_seconds=time.monotonic()-started, result=result, error=error,
+                    workspace=workspace if keep_workspace else None, cli_stats=stats)
+                freehand_timeout_snapshot = True
             # A host-recorded terminal submission ends a service task. A slow
             # final assistant reply must not discard an already correct result.
             # Generic workspaces have no trusted receipt: never accept a late
@@ -1804,6 +1851,8 @@ def run_task_cli(
                 entry["strands_cli"] = {**_strands_cli_metadata(base_argv),
                                         "usage_scope": "cli_footer",
                                         "footer_usage_complete": _strands_print_usage(result.stdout)[1]}
+            if freehand_timeout_snapshot:
+                entry["freehand_timeout_metrics"] = "native_meta_snapshot_lower_bound"
             if is_freehand and freehand_terminal is not None:
                 entry["freehand"] = {
                     "native_status": freehand_terminal["status"],

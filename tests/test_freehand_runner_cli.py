@@ -64,3 +64,63 @@ def test_freehand_missing_terminal_is_infrastructure_not_model_failure(monkeypat
     assert result.passed is False
     assert result.failure_kind == "infrastructure"
     assert "terminal event" in result.error
+
+
+def test_freehand_timeout_retains_only_persisted_native_metrics(monkeypatch, tmp_path: Path):
+    """A timed-out in-flight tool must not be added to the native snapshot."""
+    from harness_bench.runner import results_to_payload
+
+    def should_not_verify(_workspace):
+        raise AssertionError("timed-out FreeHand execution must remain a fail")
+
+    task = Task("task_fake_freehand_timeout", "FreeHand timeout", "Solve", should_not_verify)
+    monkeypatch.setattr(runner_cli, "_load_env_from_dotenv", lambda: None)
+    monkeypatch.setattr(runner_cli, "_subprocess_env_with_token", lambda: None)
+
+    def fake_sandbox(argv, *, home, **_kwargs):
+        session = home / ".freehand-hbf" / "freehand-session"
+        (session / ".state").mkdir(parents=True)
+        (session / "log").mkdir()
+        (session / ".state" / "meta.json").write_text(json.dumps({
+            "status": "running", "model_calls": 3, "tool_calls": 7,
+            "bash_calls": 5, "input_tokens": 100, "output_tokens": 20,
+        }))
+        # The next tool was dispatched but not included in the last completed
+        # native snapshot. Counting journal dispatches here would overstate steps.
+        (session / "log" / "journal.jsonl").write_text(
+            json.dumps({"kind": "tool_call", "tool": "bash"}) + "\n"
+        )
+        return argv
+
+    def fake_run(argv, *, timeout, **_kwargs):
+        raise subprocess.TimeoutExpired(argv, timeout)
+
+    monkeypatch.setattr(runner_cli, "sandbox_argv", fake_sandbox)
+    monkeypatch.setattr(runner_cli, "_run_cli_subprocess", fake_run)
+    result = runner_cli.run_task_cli(
+        task, cli_command="hb-freehand", isolation="bwrap", artifacts_root=tmp_path,
+    )
+
+    assert result.passed is False
+    assert result.failure_kind == "timeout"
+    assert result.agent_steps == result.agent_tool_calls == 7
+    assert result.agent_shell_commands == 5
+    assert result.agent_llm_calls == 3
+    assert result.agent_input_tokens == 100
+    assert result.agent_output_tokens == 20
+    assert result.agent_total_tokens == 120
+    entry = result.execution_history[-1]
+    assert entry["agent_timed_out"] is True
+    assert entry["freehand_timeout_metrics"] == "native_meta_snapshot_lower_bound"
+    assert "freehand" not in entry
+    assert (
+        Path(entry["execution"])
+        / "private_state/1/.freehand-hbf/freehand-session/.state/meta.json"
+    ).is_file()
+
+    payload = results_to_payload([result])
+    assert payload["measurement_valid"] is True
+    assert payload["passed"] == 0
+    assert payload["steps"] == 7
+    assert payload["tokens"] == 120
+    assert payload["step_metric_coverage"] == payload["token_metric_coverage"] == 1
