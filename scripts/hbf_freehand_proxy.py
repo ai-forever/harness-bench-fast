@@ -12,6 +12,7 @@ import argparse
 import hmac
 import json
 import math
+import socket
 import stat
 import threading
 import time
@@ -81,6 +82,78 @@ def read_secret(path: Path) -> str:
     return value
 
 
+def connect_bound_socket(
+    host: str, port: int, *, interface: bytes, timeout: float | None,
+    local_address: str | None = None, socket_options=None, socket_module=socket,
+):
+    """Apply SO_BINDTODEVICE before connect; HTTPX applies socket_options too late."""
+    addresses = socket_module.getaddrinfo(host, port, type=socket_module.SOCK_STREAM)
+    last_error: OSError | None = None
+    for family, sock_type, protocol, _name, address in addresses:
+        sock = socket_module.socket(family, sock_type, protocol)
+        try:
+            sock.setsockopt(socket_module.SOL_SOCKET, socket_module.SO_BINDTODEVICE, interface)
+            sock.settimeout(timeout)
+            if local_address is not None:
+                source = (local_address, 0, 0, 0) if family == socket_module.AF_INET6 else (local_address, 0)
+                sock.bind(source)
+            for option in socket_options or ():
+                sock.setsockopt(*option)
+            sock.connect(address)
+            sock.setsockopt(socket_module.IPPROTO_TCP, socket_module.TCP_NODELAY, 1)
+            return sock
+        except OSError as exc:
+            sock.close()
+            last_error = exc
+    if last_error is not None:
+        raise last_error
+    raise OSError("no TCP address available")
+
+
+def make_bound_http_client(interface: str, *, timeout: float):
+    """Use a per-client network backend without changing host routes."""
+    import httpcore
+    import httpx
+    from httpcore._backends.sync import SyncStream
+
+    # HTTPX does not expose network_backend. Fail closed if its private pool
+    # layout or the validated HTTPcore stream version changes.
+    if (httpx.__version__, httpcore.__version__) != ("0.28.1", "1.0.9"):
+        raise RuntimeError("outbound interface requires HTTPX 0.28.1 and HTTPcore 1.0.9")
+    if not hasattr(socket, "SO_BINDTODEVICE"):
+        raise RuntimeError("outbound interface binding requires Linux SO_BINDTODEVICE")
+    encoded = interface.encode("utf-8")
+    if not encoded or len(encoded) > 15 or b"\x00" in encoded:
+        raise ValueError("invalid outbound interface name")
+    try:
+        socket.if_nametoindex(interface)
+    except OSError as exc:
+        raise ValueError("outbound interface does not exist") from exc
+
+    class BoundBackend(httpcore.SyncBackend):
+        def connect_tcp(
+            self, host, port, timeout=None, local_address=None, socket_options=None,
+        ):
+            try:
+                sock = connect_bound_socket(
+                    host, port, interface=encoded + b"\x00", timeout=timeout,
+                    local_address=local_address, socket_options=socket_options,
+                )
+            except TimeoutError as exc:
+                raise httpcore.ConnectTimeout(str(exc)) from exc
+            except OSError as exc:
+                raise httpcore.ConnectError(str(exc)) from exc
+            return SyncStream(sock)
+
+    transport = httpx.HTTPTransport(retries=0, trust_env=False)
+    pool = getattr(transport, "_pool", None)
+    if pool is None or not hasattr(pool, "_network_backend"):
+        transport.close()
+        raise RuntimeError("HTTPX transport does not support a custom network backend")
+    pool._network_backend = BoundBackend()
+    return httpx.Client(transport=transport, trust_env=False, timeout=timeout)
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -147,6 +220,7 @@ class Handler(BaseHTTPRequestHandler):
 def make_server(
     upstream: str, *, key_file: Path, token_file: Path, port: int, timeout: float = 600,
     requests_per_minute: int | None = None,
+    outbound_interface: str | None = None,
 ) -> ThreadingHTTPServer:
     if not upstream.startswith("https://") or not upstream.endswith("/v1"):
         raise ValueError("upstream must be an HTTPS /v1 base URL")
@@ -159,8 +233,20 @@ def make_server(
 
     upstream_key = read_secret(key_file)
     proxy_token = read_secret(token_file)
-    client = OpenAI(api_key=upstream_key, base_url=upstream, timeout=timeout,
-                    max_retries=0 if requests_per_minute else 5)
+    client_options = {
+        "api_key": upstream_key, "base_url": upstream, "timeout": timeout,
+        "max_retries": 0 if requests_per_minute else 5,
+    }
+    http_client = None
+    if outbound_interface is not None:
+        http_client = make_bound_http_client(outbound_interface, timeout=timeout)
+        client_options["http_client"] = http_client
+    try:
+        client = OpenAI(**client_options)
+    except Exception:
+        if http_client is not None:
+            http_client.close()
+        raise
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except Exception:
@@ -185,10 +271,13 @@ def main() -> None:
     parser.add_argument("--timeout", type=float, default=600)
     parser.add_argument("--requests-per-minute", type=int,
                         help="Shared upstream rate cap for all worker threads; no burst")
+    parser.add_argument("--outbound-interface",
+                        help="Bind outbound upstream TCP sockets to this Linux interface")
     args = parser.parse_args()
     server = make_server(args.upstream, key_file=args.key_file, token_file=args.token_file,
                          port=args.port, timeout=args.timeout,
-                         requests_per_minute=args.requests_per_minute)
+                         requests_per_minute=args.requests_per_minute,
+                         outbound_interface=args.outbound_interface)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -180,6 +180,78 @@ def test_make_server_uses_sdk_with_inflight_retries(tmp_path: Path, monkeypatch)
         paced.upstream_client.close()
         paced.server_close()
 
+    bound_http_client = _Client()
+    monkeypatch.setattr(module, "make_bound_http_client",
+                        lambda interface, *, timeout: bound_http_client)
+    bound = module.make_server("https://example.invalid/v1", key_file=key_file,
+                               token_file=token_file, port=0, timeout=7,
+                               requests_per_minute=20, outbound_interface="test0")
+    try:
+        assert created[-1]["http_client"] is bound_http_client
+        assert created[-1]["max_retries"] == 0
+    finally:
+        bound.upstream_client.close()
+        bound.server_close()
+
+
+def test_bound_socket_sets_device_before_connect_and_closes_on_error():
+    module = _module()
+    events = []
+
+    class FakeSocket:
+        def setsockopt(self, *args):
+            events.append(("setsockopt", args))
+
+        def settimeout(self, value):
+            events.append(("timeout", value))
+
+        def connect(self, address):
+            events.append(("connect", address))
+
+        def close(self):
+            events.append(("close",))
+
+    class FakeSocketModule:
+        SOCK_STREAM = 1
+        AF_INET6 = 10
+        SOL_SOCKET = 1
+        SO_BINDTODEVICE = 25
+        IPPROTO_TCP = 6
+        TCP_NODELAY = 1
+
+        @staticmethod
+        def getaddrinfo(host, port, *, type):
+            assert (host, port, type) == ("example.invalid", 443, 1)
+            return [(2, 1, 6, "", ("192.0.2.1", 443))]
+
+        @staticmethod
+        def socket(*_args):
+            return FakeSocket()
+
+    fake = FakeSocketModule()
+    sock = module.connect_bound_socket("example.invalid", 443, interface=b"test0\0",
+                                       timeout=4, socket_module=fake)
+    assert isinstance(sock, FakeSocket)
+    assert events[0] == ("setsockopt", (fake.SOL_SOCKET, fake.SO_BINDTODEVICE, b"test0\0"))
+    assert events.index(("connect", ("192.0.2.1", 443))) > 0
+    assert events[-1] == ("setsockopt", (fake.IPPROTO_TCP, fake.TCP_NODELAY, 1))
+
+    events.clear()
+
+    def failed_connect(self, address):
+        events.append(("connect", address))
+        raise OSError("network down")
+
+    FakeSocket.connect = failed_connect
+    try:
+        module.connect_bound_socket("example.invalid", 443, interface=b"test0\0",
+                                    timeout=4, socket_module=fake)
+    except OSError as exc:
+        assert str(exc) == "network down"
+    else:
+        raise AssertionError("connection failure must surface")
+    assert events[-1] == ("close",)
+
 
 class _FakeClock:
     def __init__(self):

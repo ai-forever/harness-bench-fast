@@ -33,6 +33,12 @@ HTTP 429 up to five times through the same gate, using a bounded `Retry-After`
 when supplied. Sustained throttling still calls for lower task concurrency or
 more service capacity.
 
+On Linux hosts whose upstream route needs a specific network interface, pass
+`--outbound-interface <interface>` to the host proxy. It binds only the
+proxy's outbound TCP sockets before connecting and leaves host routes alone.
+This option requires HTTPX `0.28.1`, HTTPcore `1.0.9`, and permission to bind
+to the interface. Record the selected interface in the private run manifest.
+
 With `HBF_FREEHAND_MANIFEST` pointing to the manifest above, run one attempt
 per task and request pass@1 explicitly:
 
