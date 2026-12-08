@@ -65,7 +65,11 @@ older 80-task Medium scope.
 
 The adapter sends Chat Completions with `max_tokens=2500`, `temperature=0.5`,
 `top_p=0.95`, `presence_penalty=0`, and `provider.sort=price`. Reasoning level
-is `default` because none is set. Its private run artifacts retain the exact
+is `default` because none is set. To select a model reasoning level, set
+`HBF_FREEHAND_REASONING_EFFORT` to `low`, `medium`, or `high` for a separate
+run. The adapter sends that value on every model request and records it in
+the task receipt. Keep different reasoning levels in separate result JSONs.
+Its private run artifacts retain the exact
 requested model and response model versions, native trace, status and usage.
 Transient provider failures require a replacement attempt before reporting a
 suite score. Refusals, context exhaustion and cost stops count as task failures;

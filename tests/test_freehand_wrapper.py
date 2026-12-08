@@ -49,7 +49,8 @@ sys.exit(1 if status == 'error' else 0)
     return pack
 
 
-def _invoke(tmp_path: Path, *, status: str = "done", pack: Path | None = None):
+def _invoke(tmp_path: Path, *, status: str = "done", pack: Path | None = None,
+            reasoning_effort: str | None = None):
     home = tmp_path / "home"
     home.mkdir()
     workspace = tmp_path / "workspace"
@@ -64,6 +65,9 @@ def _invoke(tmp_path: Path, *, status: str = "done", pack: Path | None = None):
         "FAKE_FREEHAND_STATUS": status,
     }
     env.pop("HBF_TASK_STATE_DIR", None)
+    env.pop("HBF_FREEHAND_REASONING_EFFORT", None)
+    if reasoning_effort is not None:
+        env["HBF_FREEHAND_REASONING_EFFORT"] = reasoning_effort
     result = subprocess.run([sys.executable, str(WRAPPER), "write answer.txt"],
                             cwd=workspace, env=env, text=True, capture_output=True, check=False)
     lines = result.stdout.splitlines()
@@ -106,6 +110,22 @@ def test_freehand_wrapper_configures_native_session_and_metrics(tmp_path: Path) 
     assert shell_env == {"PATH": "/usr/bin"}
     assert "temporary-proxy-token" not in (session / "config.json").read_text()
     assert "write answer.txt" in (session / "task.md").read_text()
+
+
+def test_freehand_wrapper_sets_high_effort_on_every_model_request(tmp_path: Path) -> None:
+    result, event, session, _ = _invoke(tmp_path, reasoning_effort="high")
+    assert result.returncode == 0
+    assert event["reasoning_effort"] == "high"
+    config = json.loads((session / "config.json").read_text())
+    assert config["reasoning_effort"] == "high"
+    assert config["request_extra"]["reasoning_effort"] == "high"
+
+
+def test_freehand_wrapper_rejects_unsupported_effort(tmp_path: Path) -> None:
+    result, event, session, _ = _invoke(tmp_path, reasoning_effort="max")
+    assert result.returncode == 1
+    assert event["failure_kind"] == "infrastructure"
+    assert not session.exists()
 
 
 def test_freehand_wrapper_classifies_terminal_rate_limit_for_retry(tmp_path: Path) -> None:
