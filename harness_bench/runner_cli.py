@@ -1647,7 +1647,8 @@ def run_task_cli(
     if isolation not in {"none", "bwrap"}:
         raise ValueError(f"unknown isolation mode: {isolation}")
     is_strands = _is_strands_print_command(base_argv)
-    is_freehand = Path(base_argv[0]).name == "hb-freehand"
+    wrapper_name = Path(base_argv[0]).name
+    is_freehand = wrapper_name == "hb-freehand" or wrapper_name.startswith("hb-freehand-")
     artifacts_root = artifacts_root or Path("jobs/cli_artifacts").resolve()
     identity = {"isolation": isolation, "cli_command_sha256": hashlib.sha256(cli_command.encode()).hexdigest(),
                 "runtime_paths": list(runtime_paths), "timeout": timeout, **runtime_identity}

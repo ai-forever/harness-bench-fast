@@ -66,6 +66,34 @@ def test_freehand_missing_terminal_is_infrastructure_not_model_failure(monkeypat
     assert "terminal event" in result.error
 
 
+def test_freehand_high_wrapper_retains_retryable_provider_failure(monkeypatch, tmp_path: Path):
+    from harness_bench.runner import results_to_payload
+
+    def should_not_verify(_ws):
+        raise AssertionError("provider failure must not reach verifier")
+
+    task = Task("task_fake_freehand_high", "FreeHand high", "Solve", should_not_verify)
+    monkeypatch.setattr(runner_cli, "_load_env_from_dotenv", lambda: None)
+    monkeypatch.setattr(runner_cli, "_subprocess_env_with_token", lambda: None)
+    terminal = _event(
+        status="error", native_exit_code=1, stats={"agent_llm_calls": 0},
+        response_models=[], failure_kind="infrastructure", retryable=True,
+        message="Provider HTTP 502", reasoning_effort="high",
+    )
+    monkeypatch.setattr(runner_cli, "_run_cli_subprocess", lambda *_a, **_kw:
+                        subprocess.CompletedProcess(["hb-freehand-high"], 1, terminal, ""))
+
+    result = runner_cli.run_task_cli(
+        task, cli_command="hb-freehand-high", transient_retries=0, artifacts_root=tmp_path,
+    )
+
+    assert result.passed is False
+    assert result.failure_kind == "infrastructure"
+    assert result.error == "Provider HTTP 502"
+    assert result.execution_history[-1]["freehand"]["reasoning_level"] == "high"
+    assert results_to_payload([result])["measurement_valid"] is False
+
+
 def test_freehand_timeout_retains_only_persisted_native_metrics(monkeypatch, tmp_path: Path):
     """A timed-out in-flight tool must not be added to the native snapshot."""
     from harness_bench.runner import results_to_payload
