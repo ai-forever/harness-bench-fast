@@ -11,12 +11,64 @@ from __future__ import annotations
 import argparse
 import hmac
 import json
+import math
 import stat
+import threading
+import time
 from contextlib import suppress
+from datetime import UTC
+from email.utils import parsedate_to_datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
+MAX_PACED_RETRIES = 5
+MAX_RETRY_AFTER_SECONDS = 60
+
+
+class RequestGate:
+    """Reserve upstream request starts across every handler thread without bursts."""
+
+    def __init__(self, requests_per_minute: int, *, clock=time.monotonic, sleeper=time.sleep):
+        if type(requests_per_minute) is not int or requests_per_minute <= 0:
+            raise ValueError("requests_per_minute must be a positive integer")
+        self.interval = 60.0 / requests_per_minute
+        self.clock = clock
+        self.sleeper = sleeper
+        self.lock = threading.Lock()
+        self.next_start = float("-inf")
+
+    def wait(self) -> float:
+        while True:
+            with self.lock:
+                now = self.clock()
+                if now >= self.next_start:
+                    self.next_start = now + self.interval
+                    return now
+                delay = self.next_start - now
+            self.sleeper(delay)
+
+
+def retry_after_seconds(headers, *, now=time.time) -> float | None:
+    """Return a bounded wait, infinity for an excessive wait, or None if absent."""
+    value = headers.get("Retry-After")
+    if not value:
+        return None
+    try:
+        delay = float(value)
+    except (TypeError, ValueError):
+        try:
+            date = parsedate_to_datetime(value)
+        except (TypeError, ValueError, IndexError):
+            return None
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=UTC)
+        delay = date.timestamp() - now()
+    if not math.isfinite(delay):
+        return None
+    if delay > MAX_RETRY_AFTER_SECONDS:
+        return math.inf
+    return max(0.0, delay)
 
 
 def read_secret(path: Path) -> str:
@@ -65,32 +117,50 @@ class Handler(BaseHTTPRequestHandler):
         except (ValueError, TypeError):
             self.reply(400, b'{"error":{"message":"invalid Chat Completions request"}}')
             return
-        try:
-            response = self.server.upstream_client.post(
-                "/chat/completions", cast_to=self.server.response_type, body=payload,
-            )
+        for retry in range(MAX_PACED_RETRIES + 1 if self.server.request_gate else 1):
+            if self.server.request_gate:
+                self.server.request_gate.wait()
+            try:
+                response = self.server.upstream_client.post(
+                    "/chat/completions", cast_to=self.server.response_type, body=payload,
+                )
+            except self.server.api_status_error as exc:
+                headers = exc.response.headers
+                if (self.server.request_gate and exc.status_code == 429
+                        and retry < MAX_PACED_RETRIES
+                        and headers.get("x-should-retry") != "false"):
+                    delay = retry_after_seconds(headers)
+                    if delay != math.inf:
+                        self.server.retry_sleeper(delay if delay is not None else min(3 * 2**retry, 30))
+                        continue
+                self.reply(exc.status_code, exc.response.content,
+                           headers.get("Content-Type", "application/json"))
+                return
+            except self.server.transport_errors:
+                self.reply(502, b'{"error":{"message":"upstream connection failed"}}')
+                return
             self.reply(response.status_code, response.content,
                        response.headers.get("Content-Type", "application/json"))
-        except self.server.api_status_error as exc:
-            self.reply(exc.status_code, exc.response.content,
-                       exc.response.headers.get("Content-Type", "application/json"))
-        except self.server.transport_errors:
-            self.reply(502, b'{"error":{"message":"upstream connection failed"}}')
+            return
 
 
 def make_server(
     upstream: str, *, key_file: Path, token_file: Path, port: int, timeout: float = 600,
+    requests_per_minute: int | None = None,
 ) -> ThreadingHTTPServer:
     if not upstream.startswith("https://") or not upstream.endswith("/v1"):
         raise ValueError("upstream must be an HTTPS /v1 base URL")
     if timeout <= 0:
         raise ValueError("timeout must be positive")
+    if requests_per_minute is not None and (type(requests_per_minute) is not int or requests_per_minute <= 0):
+        raise ValueError("requests_per_minute must be a positive integer")
     import httpx
     from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
     upstream_key = read_secret(key_file)
     proxy_token = read_secret(token_file)
-    client = OpenAI(api_key=upstream_key, base_url=upstream, timeout=timeout, max_retries=5)
+    client = OpenAI(api_key=upstream_key, base_url=upstream, timeout=timeout,
+                    max_retries=0 if requests_per_minute else 5)
     try:
         server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     except Exception:
@@ -101,6 +171,8 @@ def make_server(
     server.response_type = httpx.Response
     server.api_status_error = APIStatusError
     server.transport_errors = (APIConnectionError, APITimeoutError)
+    server.request_gate = RequestGate(requests_per_minute) if requests_per_minute else None
+    server.retry_sleeper = time.sleep
     return server
 
 
@@ -111,9 +183,12 @@ def main() -> None:
     parser.add_argument("--token-file", type=Path, required=True)
     parser.add_argument("--port", type=int, required=True)
     parser.add_argument("--timeout", type=float, default=600)
+    parser.add_argument("--requests-per-minute", type=int,
+                        help="Shared upstream rate cap for all worker threads; no burst")
     args = parser.parse_args()
     server = make_server(args.upstream, key_file=args.key_file, token_file=args.token_file,
-                         port=args.port, timeout=args.timeout)
+                         port=args.port, timeout=args.timeout,
+                         requests_per_minute=args.requests_per_minute)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

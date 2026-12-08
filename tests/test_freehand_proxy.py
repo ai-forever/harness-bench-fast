@@ -7,7 +7,10 @@ import json
 import sys
 import threading
 import types
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
+from email.utils import format_datetime
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -30,9 +33,10 @@ class _Response:
 
 
 class _StatusError(Exception):
-    def __init__(self, status: int, body: bytes):
+    def __init__(self, status: int, body: bytes, headers: dict | None = None):
         self.status_code = status
         self.response = _Response(body, status)
+        self.response.headers.update(headers or {})
 
 
 class _ConnectionError(Exception):
@@ -43,9 +47,19 @@ class _Client:
     def __init__(self):
         self.requests = []
         self.failure = None
+        self.outcomes = []
+        self.clock = None
+        self.starts = []
 
     def post(self, path, *, cast_to, body):
         self.requests.append((path, cast_to, body))
+        if self.clock:
+            self.starts.append(self.clock())
+        if self.outcomes:
+            outcome = self.outcomes.pop(0)
+            if isinstance(outcome, Exception):
+                raise outcome
+            return outcome
         if self.failure:
             raise self.failure
         return _Response(b'{"model":"test-build","choices":[{"message":{"content":"ok"}}]}')
@@ -63,6 +77,8 @@ def _proxy():
     server.response_type = _Response
     server.api_status_error = _StatusError
     server.transport_errors = (_ConnectionError,)
+    server.request_gate = None
+    server.retry_sleeper = None
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -153,3 +169,78 @@ def test_make_server_uses_sdk_with_inflight_retries(tmp_path: Path, monkeypatch)
     finally:
         server.upstream_client.close()
         server.server_close()
+
+    paced = module.make_server("https://example.invalid/v1", key_file=key_file,
+                               token_file=token_file, port=0, timeout=7,
+                               requests_per_minute=20)
+    try:
+        assert created[-1]["max_retries"] == 0
+        assert paced.request_gate.interval == 3
+    finally:
+        paced.upstream_client.close()
+        paced.server_close()
+
+
+class _FakeClock:
+    def __init__(self):
+        self.value = 0.0
+        self.lock = threading.Lock()
+
+    def now(self) -> float:
+        with self.lock:
+            return self.value
+
+    def sleep(self, seconds: float) -> None:
+        with self.lock:
+            self.value += seconds
+
+
+def test_request_gate_spaces_handler_threads_without_burst():
+    module = _module()
+    clock = _FakeClock()
+    gate = module.RequestGate(20, clock=clock.now, sleeper=clock.sleep)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        starts = list(pool.map(lambda _: gate.wait(), range(8)))
+    assert sorted(starts) == [float(3 * index) for index in range(8)]
+
+
+def test_paced_429_retry_honors_retry_after_and_preserves_final_body():
+    module = _module()
+    clock = _FakeClock()
+    payload = {"model": "model", "messages": [], "stream": False}
+    with _proxy() as server:
+        server.request_gate = module.RequestGate(20, clock=clock.now, sleeper=clock.sleep)
+        server.retry_sleeper = clock.sleep
+        server.upstream_client.clock = clock.now
+        server.upstream_client.outcomes = [
+            _StatusError(429, b'{"error":"limited"}', {"Retry-After": "5"}),
+            _Response(b'{"model":"test-build","choices":[]}'),
+        ]
+        assert _send(server, "temporary-token", payload) == (
+            200, b'{"model":"test-build","choices":[]}',
+        )
+        assert server.upstream_client.starts == [0.0, 5.0]
+
+
+def test_retry_after_date_is_bounded():
+    module = _module()
+    now = datetime(2026, 12, 8, tzinfo=UTC)
+    soon = format_datetime(now + timedelta(seconds=7))
+    late = format_datetime(now + timedelta(seconds=61))
+    assert module.retry_after_seconds({"Retry-After": soon}, now=now.timestamp) == 7
+    assert module.retry_after_seconds({"Retry-After": late}, now=now.timestamp) == float("inf")
+
+
+def test_paced_429_with_excessive_retry_after_preserves_error_without_sleep():
+    module = _module()
+    clock = _FakeClock()
+    payload = {"model": "model", "messages": [], "stream": False}
+    with _proxy() as server:
+        server.request_gate = module.RequestGate(20, clock=clock.now, sleeper=clock.sleep)
+        server.retry_sleeper = clock.sleep
+        server.upstream_client.outcomes = [
+            _StatusError(429, b'{"error":"limited"}', {"Retry-After": "120"}),
+        ]
+        assert _send(server, "temporary-token", payload) == (429, b'{"error":"limited"}')
+        assert len(server.upstream_client.requests) == 1
+        assert clock.now() == 0

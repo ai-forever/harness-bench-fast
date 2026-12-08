@@ -24,6 +24,14 @@ The host proxy (`scripts/hbf_freehand_proxy.py`) requires OpenAI Python SDK
 The proxy allows five in-flight SDK retries for transient errors such as HTTP
 429, preserving earlier successful FreeHand turns when a later request is
 throttled. HBF retries the task only if those request retries are exhausted.
+For AI Studio's [25 requests/minute/user limit](https://t.me/s/gigadev_channel?before=81),
+start the host proxy with
+`--requests-per-minute 20`; the shared gate spaces upstream starts by at least
+three seconds across all task threads. Leave this option unset for the Cloud
+route. In paced mode the SDK's own retries are disabled and the proxy retries
+HTTP 429 up to five times through the same gate, using a bounded `Retry-After`
+when supplied. Sustained throttling still calls for lower task concurrency or
+more service capacity.
 
 With `HBF_FREEHAND_MANIFEST` pointing to the manifest above, run one attempt
 per task and request pass@1 explicitly:
