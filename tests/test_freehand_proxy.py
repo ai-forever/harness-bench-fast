@@ -123,16 +123,23 @@ def test_proxy_rejects_bad_token_and_stream_without_upstream_call():
         assert server.upstream_client.requests == []
 
 
-def test_proxy_preserves_upstream_error_status_and_body():
+def test_proxy_preserves_upstream_error_status_and_body(capsys):
     payload = {"model": "model", "messages": [], "stream": False}
     with _proxy() as server:
         server.upstream_client.failure = _StatusError(429, b'{"error":"overloaded"}')
         assert _send(server, "temporary-token", payload) == (429, b'{"error":"overloaded"}')
-        server.upstream_client.failure = _ConnectionError()
+        cause = OSError(113, "provider-secret")
+        failure = _ConnectionError("temporary-token")
+        failure.__cause__ = cause
+        server.upstream_client.failure = failure
         status, body = _send(server, "temporary-token", payload)
         assert status == 502
         assert b"upstream connection failed" in body
         assert b"temporary-token" not in body
+    diagnostic = capsys.readouterr().err
+    assert "_ConnectionError <- OSError(errno=113)" in diagnostic
+    assert "provider-secret" not in diagnostic
+    assert "temporary-token" not in diagnostic
 
 
 def test_make_server_uses_sdk_with_inflight_retries(tmp_path: Path, monkeypatch):
@@ -181,14 +188,21 @@ def test_make_server_uses_sdk_with_inflight_retries(tmp_path: Path, monkeypatch)
         paced.server_close()
 
     bound_http_client = _Client()
-    monkeypatch.setattr(module, "make_bound_http_client",
-                        lambda interface, *, timeout: bound_http_client)
+    bound_options = []
+
+    def make_bound_client(interface, *, timeout, fallback_interface=None):
+        bound_options.append((interface, fallback_interface, timeout))
+        return bound_http_client
+
+    monkeypatch.setattr(module, "make_bound_http_client", make_bound_client)
     bound = module.make_server("https://example.invalid/v1", key_file=key_file,
                                token_file=token_file, port=0, timeout=7,
-                               requests_per_minute=20, outbound_interface="test0")
+                               requests_per_minute=20, outbound_interface="test0",
+                               fallback_outbound_interface="test1")
     try:
         assert created[-1]["http_client"] is bound_http_client
         assert created[-1]["max_retries"] == 0
+        assert bound_options == [("test0", "test1", 7)]
     finally:
         bound.upstream_client.close()
         bound.server_close()
@@ -251,6 +265,86 @@ def test_bound_socket_sets_device_before_connect_and_closes_on_error():
     else:
         raise AssertionError("connection failure must surface")
     assert events[-1] == ("close",)
+
+
+def test_bound_socket_falls_back_after_timeout_and_caps_each_connect():
+    module = _module()
+    events = []
+
+    class FakeSocket:
+        def __init__(self):
+            self.interface = None
+
+        def setsockopt(self, _level, option, value):
+            if option == 25:
+                self.interface = value
+                events.append(("bind-device", value))
+
+        def settimeout(self, value):
+            events.append(("timeout", self.interface, value))
+
+        def connect(self, _address):
+            events.append(("connect", self.interface))
+            if self.interface == b"primary\0":
+                raise TimeoutError("secret first route failure")
+
+        def close(self):
+            events.append(("close", self.interface))
+
+    class FakeSocketModule:
+        SOCK_STREAM = 1
+        AF_INET6 = 10
+        SOL_SOCKET = 1
+        SO_BINDTODEVICE = 25
+        IPPROTO_TCP = 6
+        TCP_NODELAY = 1
+
+        @staticmethod
+        def getaddrinfo(_host, _port, *, type):
+            assert type == 1
+            return [(2, 1, 6, "", ("192.0.2.1", 443))]
+
+        @staticmethod
+        def socket(*_args):
+            return FakeSocket()
+
+    fake = FakeSocketModule()
+    sock = module.connect_bound_socket(
+        "example.invalid", 443, interface=b"primary\0",
+        fallback_interface=b"backup\0", timeout=600, socket_module=fake,
+    )
+    assert sock.interface == b"backup\0"
+    assert events[:4] == [
+        ("bind-device", b"primary\0"),
+        ("timeout", b"primary\0", 5),
+        ("connect", b"primary\0"),
+        ("close", b"primary\0"),
+    ]
+    assert events[4:7] == [
+        ("bind-device", b"backup\0"),
+        ("timeout", b"backup\0", 5),
+        ("connect", b"backup\0"),
+    ]
+
+    events.clear()
+
+    def both_fail(self, _address):
+        events.append(("connect", self.interface))
+        raise TimeoutError("secret both routes failed")
+
+    FakeSocket.connect = both_fail
+    try:
+        module.connect_bound_socket(
+            "example.invalid", 443, interface=b"primary\0",
+            fallback_interface=b"backup\0", timeout=600, socket_module=fake,
+        )
+    except TimeoutError:
+        pass
+    else:
+        raise AssertionError("both failed routes must surface a transport error")
+    assert [item for item in events if item[0] == "close"] == [
+        ("close", b"primary\0"), ("close", b"backup\0"),
+    ]
 
 
 class _FakeClock:

@@ -38,6 +38,14 @@ On Linux hosts whose upstream route needs a specific network interface, pass
 proxy's outbound TCP sockets before connecting and leaves host routes alone.
 This option requires HTTPX `0.28.1`, HTTPcore `1.0.9`, and permission to bind
 to the interface. Record the selected interface in the private run manifest.
+If the primary route can fail, add
+`--fallback-outbound-interface <second-interface>`. A failed TCP connection
+tries the second interface, with each TCP connect capped at five seconds;
+the response read timeout stays at the configured value. The fallback does
+not replay an HTTP request or handle failures after a connection is established.
+This mode disables upstream keepalive so each new request checks the available
+routes, while the shared request-rate gate remains in effect. Record both
+interfaces in the private run manifest.
 
 With `HBF_FREEHAND_MANIFEST` pointing to the manifest above, run one attempt
 per task and request pass@1 explicitly:

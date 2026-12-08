@@ -14,6 +14,7 @@ import json
 import math
 import socket
 import stat
+import sys
 import threading
 import time
 from contextlib import suppress
@@ -25,6 +26,7 @@ from pathlib import Path
 MAX_REQUEST_BYTES = 16 * 1024 * 1024
 MAX_PACED_RETRIES = 5
 MAX_RETRY_AFTER_SECONDS = 60
+FALLBACK_CONNECT_TIMEOUT_SECONDS = 5
 
 
 class RequestGate:
@@ -82,35 +84,59 @@ def read_secret(path: Path) -> str:
     return value
 
 
+def transport_error_diagnostic(exc: BaseException) -> str:
+    """Log only exception type names and numeric errno from the cause chain."""
+    parts = []
+    seen = set()
+    while exc is not None and id(exc) not in seen and len(parts) < 8:
+        seen.add(id(exc))
+        part = type(exc).__name__
+        errno = getattr(exc, "errno", None)
+        if type(errno) is int:
+            part += f"(errno={errno})"
+        parts.append(part)
+        exc = exc.__cause__
+    return " <- ".join(parts)
+
+
 def connect_bound_socket(
     host: str, port: int, *, interface: bytes, timeout: float | None,
-    local_address: str | None = None, socket_options=None, socket_module=socket,
+    fallback_interface: bytes | None = None, local_address: str | None = None,
+    socket_options=None, socket_module=socket,
 ):
     """Apply SO_BINDTODEVICE before connect; HTTPX applies socket_options too late."""
     addresses = socket_module.getaddrinfo(host, port, type=socket_module.SOCK_STREAM)
     last_error: OSError | None = None
-    for family, sock_type, protocol, _name, address in addresses:
-        sock = socket_module.socket(family, sock_type, protocol)
-        try:
-            sock.setsockopt(socket_module.SOL_SOCKET, socket_module.SO_BINDTODEVICE, interface)
-            sock.settimeout(timeout)
-            if local_address is not None:
-                source = (local_address, 0, 0, 0) if family == socket_module.AF_INET6 else (local_address, 0)
-                sock.bind(source)
-            for option in socket_options or ():
-                sock.setsockopt(*option)
-            sock.connect(address)
-            sock.setsockopt(socket_module.IPPROTO_TCP, socket_module.TCP_NODELAY, 1)
-            return sock
-        except OSError as exc:
-            sock.close()
-            last_error = exc
+    connect_timeout = timeout
+    if fallback_interface is not None:
+        connect_timeout = min(timeout, FALLBACK_CONNECT_TIMEOUT_SECONDS) if timeout is not None else FALLBACK_CONNECT_TIMEOUT_SECONDS
+    interfaces = (interface,) if fallback_interface is None else (interface, fallback_interface)
+    for selected_interface in interfaces:
+        for family, sock_type, protocol, _name, address in addresses:
+            sock = socket_module.socket(family, sock_type, protocol)
+            try:
+                sock.setsockopt(socket_module.SOL_SOCKET, socket_module.SO_BINDTODEVICE,
+                                selected_interface)
+                sock.settimeout(connect_timeout)
+                if local_address is not None:
+                    source = (local_address, 0, 0, 0) if family == socket_module.AF_INET6 else (local_address, 0)
+                    sock.bind(source)
+                for option in socket_options or ():
+                    sock.setsockopt(*option)
+                sock.connect(address)
+                sock.setsockopt(socket_module.IPPROTO_TCP, socket_module.TCP_NODELAY, 1)
+                return sock
+            except OSError as exc:
+                sock.close()
+                last_error = exc
     if last_error is not None:
         raise last_error
     raise OSError("no TCP address available")
 
 
-def make_bound_http_client(interface: str, *, timeout: float):
+def make_bound_http_client(
+    interface: str, *, timeout: float, fallback_interface: str | None = None,
+):
     """Use a per-client network backend without changing host routes."""
     import httpcore
     import httpx
@@ -122,13 +148,20 @@ def make_bound_http_client(interface: str, *, timeout: float):
         raise RuntimeError("outbound interface requires HTTPX 0.28.1 and HTTPcore 1.0.9")
     if not hasattr(socket, "SO_BINDTODEVICE"):
         raise RuntimeError("outbound interface binding requires Linux SO_BINDTODEVICE")
-    encoded = interface.encode("utf-8")
-    if not encoded or len(encoded) > 15 or b"\x00" in encoded:
-        raise ValueError("invalid outbound interface name")
-    try:
-        socket.if_nametoindex(interface)
-    except OSError as exc:
-        raise ValueError("outbound interface does not exist") from exc
+    def checked_interface(name: str) -> bytes:
+        encoded = name.encode("utf-8")
+        if not encoded or len(encoded) > 15 or b"\x00" in encoded:
+            raise ValueError("invalid outbound interface name")
+        try:
+            socket.if_nametoindex(name)
+        except OSError as exc:
+            raise ValueError("outbound interface does not exist") from exc
+        return encoded + b"\x00"
+
+    encoded = checked_interface(interface)
+    fallback_encoded = checked_interface(fallback_interface) if fallback_interface is not None else None
+    if fallback_encoded == encoded:
+        raise ValueError("fallback outbound interface must differ from primary")
 
     class BoundBackend(httpcore.SyncBackend):
         def connect_tcp(
@@ -136,8 +169,8 @@ def make_bound_http_client(interface: str, *, timeout: float):
         ):
             try:
                 sock = connect_bound_socket(
-                    host, port, interface=encoded + b"\x00", timeout=timeout,
-                    local_address=local_address, socket_options=socket_options,
+                    host, port, interface=encoded, fallback_interface=fallback_encoded,
+                    timeout=timeout, local_address=local_address, socket_options=socket_options,
                 )
             except TimeoutError as exc:
                 raise httpcore.ConnectTimeout(str(exc)) from exc
@@ -145,7 +178,11 @@ def make_bound_http_client(interface: str, *, timeout: float):
                 raise httpcore.ConnectError(str(exc)) from exc
             return SyncStream(sock)
 
-    transport = httpx.HTTPTransport(retries=0, trust_env=False)
+    transport_options = {"retries": 0, "trust_env": False}
+    if fallback_encoded is not None:
+        # A reused connection might outlive the route that established it.
+        transport_options["limits"] = httpx.Limits(max_keepalive_connections=0)
+    transport = httpx.HTTPTransport(**transport_options)
     pool = getattr(transport, "_pool", None)
     if pool is None or not hasattr(pool, "_network_backend"):
         transport.close()
@@ -209,7 +246,9 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(exc.status_code, exc.response.content,
                            headers.get("Content-Type", "application/json"))
                 return
-            except self.server.transport_errors:
+            except self.server.transport_errors as exc:
+                print("proxy upstream transport:", transport_error_diagnostic(exc),
+                      file=sys.stderr, flush=True)
                 self.reply(502, b'{"error":{"message":"upstream connection failed"}}')
                 return
             self.reply(response.status_code, response.content,
@@ -221,6 +260,7 @@ def make_server(
     upstream: str, *, key_file: Path, token_file: Path, port: int, timeout: float = 600,
     requests_per_minute: int | None = None,
     outbound_interface: str | None = None,
+    fallback_outbound_interface: str | None = None,
 ) -> ThreadingHTTPServer:
     if not upstream.startswith("https://") or not upstream.endswith("/v1"):
         raise ValueError("upstream must be an HTTPS /v1 base URL")
@@ -228,6 +268,8 @@ def make_server(
         raise ValueError("timeout must be positive")
     if requests_per_minute is not None and (type(requests_per_minute) is not int or requests_per_minute <= 0):
         raise ValueError("requests_per_minute must be a positive integer")
+    if fallback_outbound_interface is not None and outbound_interface is None:
+        raise ValueError("fallback outbound interface requires a primary outbound interface")
     import httpx
     from openai import APIConnectionError, APIStatusError, APITimeoutError, OpenAI
 
@@ -239,7 +281,10 @@ def make_server(
     }
     http_client = None
     if outbound_interface is not None:
-        http_client = make_bound_http_client(outbound_interface, timeout=timeout)
+        http_client = make_bound_http_client(
+            outbound_interface, timeout=timeout,
+            fallback_interface=fallback_outbound_interface,
+        )
         client_options["http_client"] = http_client
     try:
         client = OpenAI(**client_options)
@@ -273,11 +318,14 @@ def main() -> None:
                         help="Shared upstream rate cap for all worker threads; no burst")
     parser.add_argument("--outbound-interface",
                         help="Bind outbound upstream TCP sockets to this Linux interface")
+    parser.add_argument("--fallback-outbound-interface",
+                        help="Try this interface after a primary TCP connection failure")
     args = parser.parse_args()
     server = make_server(args.upstream, key_file=args.key_file, token_file=args.token_file,
                          port=args.port, timeout=args.timeout,
                          requests_per_minute=args.requests_per_minute,
-                         outbound_interface=args.outbound_interface)
+                         outbound_interface=args.outbound_interface,
+                         fallback_outbound_interface=args.fallback_outbound_interface)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
