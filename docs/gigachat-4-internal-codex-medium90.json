@@ -1,0 +1,555 @@
+{
+  "model": "GigaChat-4 (internal version)",
+  "harness": "Codex CLI 0.173.0",
+  "checkpoint_reference": "Same BF16 checkpoint as the mini-SWE-agent 2.4.6 Medium90 measurement dated 2026-11-27.",
+  "context_window": 524288,
+  "max_output_tokens": 32768,
+  "measurement_date": "2026-12-09",
+  "task_set_version": "0.21.3",
+  "reasoning_effort": "default (thinking enabled)",
+  "isolation": "bwrap",
+  "max_concurrency": 32,
+  "accounting": "Reasoning enabled with full reasoning history. Codex used a Responses to Chat Completions adapter. Null usage fields indicate missing telemetry on the retained attempt. Infrastructure retries are excluded. The BF16 checkpoint, context limit and adapter remained the same when serving moved from disaggregated prefill/decode to a combined tensor-parallel server. Transport idle timeouts were extended for recovery attempts. All task time limits followed the benchmark protocol.",
+  "tasks": [
+    {
+      "number": 392,
+      "passed": false,
+      "steps": 76,
+      "tokens": 6798190
+    },
+    {
+      "number": 393,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 394,
+      "passed": false,
+      "steps": 185,
+      "tokens": 20233437
+    },
+    {
+      "number": 395,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 396,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 397,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 398,
+      "passed": false,
+      "steps": 169,
+      "tokens": 20707135
+    },
+    {
+      "number": 399,
+      "passed": false,
+      "steps": 150,
+      "tokens": 19598627
+    },
+    {
+      "number": 400,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 401,
+      "passed": false,
+      "steps": 197,
+      "tokens": 29765172
+    },
+    {
+      "number": 402,
+      "passed": false,
+      "steps": 199,
+      "tokens": 23198070
+    },
+    {
+      "number": 403,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 404,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 405,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 406,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 407,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 408,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 409,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 410,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 411,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 412,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 413,
+      "passed": false,
+      "steps": 39,
+      "tokens": 2365319
+    },
+    {
+      "number": 414,
+      "passed": true,
+      "steps": 25,
+      "tokens": 417386
+    },
+    {
+      "number": 415,
+      "passed": true,
+      "steps": 44,
+      "tokens": 2193174
+    },
+    {
+      "number": 416,
+      "passed": true,
+      "steps": 28,
+      "tokens": 749099
+    },
+    {
+      "number": 417,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 418,
+      "passed": true,
+      "steps": 60,
+      "tokens": 2568634
+    },
+    {
+      "number": 419,
+      "passed": true,
+      "steps": 47,
+      "tokens": 1010903
+    },
+    {
+      "number": 420,
+      "passed": false,
+      "steps": 84,
+      "tokens": 8766745
+    },
+    {
+      "number": 421,
+      "passed": true,
+      "steps": 48,
+      "tokens": 1095444
+    },
+    {
+      "number": 422,
+      "passed": true,
+      "steps": 28,
+      "tokens": 425417
+    },
+    {
+      "number": 423,
+      "passed": false,
+      "steps": 11,
+      "tokens": 118610
+    },
+    {
+      "number": 424,
+      "passed": true,
+      "steps": 62,
+      "tokens": 535261
+    },
+    {
+      "number": 425,
+      "passed": true,
+      "steps": 19,
+      "tokens": 353568
+    },
+    {
+      "number": 426,
+      "passed": false,
+      "steps": 22,
+      "tokens": 552857
+    },
+    {
+      "number": 427,
+      "passed": false,
+      "steps": 11,
+      "tokens": 138460
+    },
+    {
+      "number": 428,
+      "passed": false,
+      "steps": 29,
+      "tokens": 1178069
+    },
+    {
+      "number": 429,
+      "passed": false,
+      "steps": 18,
+      "tokens": 299799
+    },
+    {
+      "number": 430,
+      "passed": false,
+      "steps": 1,
+      "tokens": 5946
+    },
+    {
+      "number": 431,
+      "passed": false,
+      "steps": 16,
+      "tokens": 282846
+    },
+    {
+      "number": 432,
+      "passed": false,
+      "steps": 56,
+      "tokens": 2948404
+    },
+    {
+      "number": 433,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 434,
+      "passed": false,
+      "steps": 31,
+      "tokens": 951023
+    },
+    {
+      "number": 435,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 436,
+      "passed": true,
+      "steps": 27,
+      "tokens": 923632
+    },
+    {
+      "number": 437,
+      "passed": true,
+      "steps": 16,
+      "tokens": 305779
+    },
+    {
+      "number": 438,
+      "passed": true,
+      "steps": 35,
+      "tokens": 1928520
+    },
+    {
+      "number": 439,
+      "passed": true,
+      "steps": 32,
+      "tokens": 917361
+    },
+    {
+      "number": 440,
+      "passed": false,
+      "steps": 44,
+      "tokens": 2326495
+    },
+    {
+      "number": 441,
+      "passed": true,
+      "steps": 30,
+      "tokens": 782031
+    },
+    {
+      "number": 442,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 443,
+      "passed": false,
+      "steps": 27,
+      "tokens": 734912
+    },
+    {
+      "number": 444,
+      "passed": true,
+      "steps": 28,
+      "tokens": 1069485
+    },
+    {
+      "number": 445,
+      "passed": false,
+      "steps": 24,
+      "tokens": 644368
+    },
+    {
+      "number": 446,
+      "passed": true,
+      "steps": 28,
+      "tokens": 986099
+    },
+    {
+      "number": 447,
+      "passed": false,
+      "steps": 40,
+      "tokens": 1583571
+    },
+    {
+      "number": 448,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 449,
+      "passed": true,
+      "steps": 27,
+      "tokens": 559614
+    },
+    {
+      "number": 450,
+      "passed": false,
+      "steps": 43,
+      "tokens": 1540290
+    },
+    {
+      "number": 451,
+      "passed": false,
+      "steps": 18,
+      "tokens": 353570
+    },
+    {
+      "number": 452,
+      "passed": true,
+      "steps": 23,
+      "tokens": 462242
+    },
+    {
+      "number": 453,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 454,
+      "passed": false,
+      "steps": 23,
+      "tokens": 460775
+    },
+    {
+      "number": 455,
+      "passed": true,
+      "steps": 26,
+      "tokens": 729705
+    },
+    {
+      "number": 456,
+      "passed": false,
+      "steps": 45,
+      "tokens": 2384128
+    },
+    {
+      "number": 457,
+      "passed": false,
+      "steps": 30,
+      "tokens": 1333156
+    },
+    {
+      "number": 458,
+      "passed": false,
+      "steps": 73,
+      "tokens": 3949804
+    },
+    {
+      "number": 459,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 460,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 461,
+      "passed": false,
+      "steps": 37,
+      "tokens": 1025652
+    },
+    {
+      "number": 462,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 463,
+      "passed": false,
+      "steps": 39,
+      "tokens": 1680251
+    },
+    {
+      "number": 464,
+      "passed": false,
+      "steps": 38,
+      "tokens": 1379446
+    },
+    {
+      "number": 465,
+      "passed": true,
+      "steps": 35,
+      "tokens": 1419418
+    },
+    {
+      "number": 466,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 467,
+      "passed": true,
+      "steps": 43,
+      "tokens": 1174141
+    },
+    {
+      "number": 468,
+      "passed": true,
+      "steps": 25,
+      "tokens": 653229
+    },
+    {
+      "number": 469,
+      "passed": true,
+      "steps": 28,
+      "tokens": 786659
+    },
+    {
+      "number": 470,
+      "passed": false,
+      "steps": 19,
+      "tokens": 431157
+    },
+    {
+      "number": 471,
+      "passed": false,
+      "steps": 29,
+      "tokens": 692369
+    },
+    {
+      "number": 512,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 518,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 520,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 522,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 523,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 524,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 525,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 526,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 527,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    },
+    {
+      "number": 530,
+      "passed": false,
+      "steps": null,
+      "tokens": null
+    }
+  ]
+}

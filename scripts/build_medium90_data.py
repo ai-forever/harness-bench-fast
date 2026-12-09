@@ -372,7 +372,8 @@ def build(root=ROOT):
     qwen4_path = root / "docs/qwen4-35b-a3b-codex-medium90.json"
     qwen35_path = root / "docs/qwen3.5-35b-a3b-codex-medium90.json"
     gigaagentic_path = root / "docs/gigaagentic-v3-codex-medium90.json"
-    for report_path in (qwen4_path, qwen35_path, gigaagentic_path):
+    gigachat_codex_path = root / "docs/gigachat-4-internal-codex-medium90.json"
+    for report_path in (qwen4_path, qwen35_path, gigaagentic_path, gigachat_codex_path):
         report = json.loads(report_path.read_text(encoding="utf-8"))
         assert [task["number"] for task in report["tasks"]] == NUMBERS
         identity = {"id": report_path.stem, "profile_id": report_path.stem, "model": report["model"],
@@ -394,7 +395,7 @@ def build(root=ROOT):
                        "incompatible_pairs": "Historical DeepAgents GLM/DeepSeek enabled native subagents; new wave21 disabled them. Keep separate profiles. 80/160 graph steps and model API request caps are distinct.",
                        "controls": "Forty wave20 controls and ten unselected calibration tasks excluded from Medium90.",
                        "new_model_calls": 0},
-            "provenance": {"gigaagentic_codex_sha256": fingerprint(gigaagentic_path), "qwen4_codex_sha256": fingerprint(qwen4_path), "qwen35_codex_sha256": fingerprint(qwen35_path), "gigachat_4_cloudru_pi_sha256": fingerprint(cloudru_pi_path), "gigachat_4_37b_miniswe_sha256": fingerprint(giga_path), "legacy_results_sha256": fingerprint(legacy_path), "wave21_results_sha256": fingerprint(wave_path), "haiku_medium90_sha256": fingerprint(fresh_path), "codex_medium90_sha256": fingerprint(codex90_path), "miniswe_medium90_sha256": fingerprint(miniswe90_path), "claudecode_sonnet_medium90_sha256": fingerprint(claudecode_sonnet90_path), "pi_deepseek0731_medium90_sha256": fingerprint(pi0731_path), "claudecode_haiku_openrouter_sha256": fingerprint(openrouter_path)},
+            "provenance": {"gigachat_4_internal_codex_sha256": fingerprint(gigachat_codex_path), "gigaagentic_codex_sha256": fingerprint(gigaagentic_path), "qwen4_codex_sha256": fingerprint(qwen4_path), "qwen35_codex_sha256": fingerprint(qwen35_path), "gigachat_4_cloudru_pi_sha256": fingerprint(cloudru_pi_path), "gigachat_4_37b_miniswe_sha256": fingerprint(giga_path), "legacy_results_sha256": fingerprint(legacy_path), "wave21_results_sha256": fingerprint(wave_path), "haiku_medium90_sha256": fingerprint(fresh_path), "codex_medium90_sha256": fingerprint(codex90_path), "miniswe_medium90_sha256": fingerprint(miniswe90_path), "claudecode_sonnet_medium90_sha256": fingerprint(claudecode_sonnet90_path), "pi_deepseek0731_medium90_sha256": fingerprint(pi0731_path), "claudecode_haiku_openrouter_sha256": fingerprint(openrouter_path)},
             "summary": {"rows": len(rows), "ranked_rows": len(complete),
                         "coverage": {str(n): sum(r["measured_tasks"] == n for r in rows) for n in sorted({r["measured_tasks"] for r in rows})}},
             "rows": rows}
