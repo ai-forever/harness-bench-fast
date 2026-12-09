@@ -215,6 +215,9 @@ class _Handler(socketserver.StreamRequestHandler):
 
 
 class HostSession:
+    # A remote runner can supply a bounded reader for this session's workspace.
+    workspace_io = WorkspaceIO
+
     def __init__(self, workspace: Path, service: Service, task_id: str, fingerprint: str):
         if not trusted_service_available():
             raise RuntimeError(
@@ -298,7 +301,7 @@ class HostSession:
                 return self.protocol_error(
                     "transport resource budget exceeded", count_request=False
                 )
-            io = WorkspaceIO(self.workspace, MAX_TOTAL_FILE_BYTES - self.file_bytes)
+            io = self.workspace_io(self.workspace, MAX_TOTAL_FILE_BYTES - self.file_bytes)
             try:
                 response, code = self.namespace["_dispatch"](self.state, argv, io)
             except Exception:  # noqa: BLE001 - never leak host internals to the client
