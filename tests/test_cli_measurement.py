@@ -1,6 +1,7 @@
 """Regression checks for measurement validity; no model/API calls."""
 
 import json
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -9,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 from harness_bench import runner_cli
-from harness_bench.__main__ import _exit_code
+from harness_bench.__main__ import _exit_code, main
 from harness_bench.cli_isolation import load_manifest, sandbox_argv
 from harness_bench.runner import (
     TaskRun,
@@ -394,3 +395,70 @@ def test_each_physical_execution_has_its_own_wire_session(monkeypatch, tmp_path)
         expected = f"http://127.0.0.1:12345/round01/mini/{entry['wire_session']}/v1"
         assert env['HBF_API_BASE'] == env['OPENROUTER_BASE_URL'] == expected
         assert entry['wire_session'] == Path(entry['execution']).name
+
+
+@pytest.mark.parametrize("concurrency", [1, 2])
+@pytest.mark.parametrize("stdin", [False, True])
+def test_run_cli_delivers_the_exact_prompt_and_disables_transient_retries(
+    monkeypatch, tmp_path, concurrency, stdin
+):
+    fake = task()
+    fake.prompt = "line one\nкавычки ' и пробелы"
+    monkeypatch.setattr(runner_cli, "get_task", lambda task_id: fake)
+    monkeypatch.setattr(runner_cli, "_sleep_interruptibly", lambda _: pytest.fail("unexpected retry"))
+    script = tmp_path / "show-prompt.py"
+    script.write_text(
+        "import json, sys\n"
+        "print(json.dumps([sys.argv[1:], sys.stdin.read()]))\n"
+        "sys.exit('HTTP status 503')\n"
+    )
+    output = tmp_path / "results.json"
+    argv = [
+        "run-cli", "--task", fake.id, "--cli-command", shlex.join([sys.executable, str(script)]),
+        "--isolation", "none", "--transient-retries", "0", "--concurrency", str(concurrency),
+        "--attempts", "2", "--json-output", str(output),
+    ]
+    if stdin:
+        argv.append("--cli-prompt-stdin")
+    assert main(argv) == 1
+    results = json.loads(output.read_text())["tasks"]
+    assert len(results) == 2
+    for run in results:
+        assert run["failure_kind"] == "infrastructure"
+        (execution,) = run["execution_history"]
+        assert execution["cli_prompt_stdin"] is stdin
+        stdout = Path(execution["execution"], "stdout.log").read_text()
+        assert json.loads(stdout) == ([[], fake.prompt] if stdin else [[fake.prompt], ""])
+
+
+@pytest.mark.parametrize("isolation", ["bwrap", "none"])
+@pytest.mark.parametrize("saved_mode", [None, True])
+def test_resume_checks_prompt_delivery_and_defaults_legacy_runs_to_argv(
+    monkeypatch, tmp_path, isolation, saved_mode
+):
+    fake = task(True)
+    monkeypatch.setattr(runner_cli, "get_task", lambda task_id: fake)
+    monkeypatch.setattr(runner_cli, "sandbox_argv", lambda argv, **kwargs: argv)
+    monkeypatch.setattr(runner_cli, "_run_cli_subprocess",
+                        lambda argv, **kwargs: subprocess.CompletedProcess(argv, 0, "", ""))
+    results_file = tmp_path / "results.json"
+    opts = dict(isolation=isolation, json_output=results_file, cli_command="fixture")
+    results = runner_cli.run_all_cli([fake.id], cli_prompt_stdin=bool(saved_mode), **opts)
+    if saved_mode is None:
+        del results[0].execution_history[0]["cli_prompt_stdin"]
+        write_results_json(results, results_file)
+    monkeypatch.setattr(runner_cli, "run_task_cli", lambda *a, **kw: pytest.fail("unexpected execution"))
+    assert runner_cli.run_all_cli([fake.id], cli_prompt_stdin=bool(saved_mode), **opts)[0].passed
+    with pytest.raises(ValueError, match="different CLI prompt delivery"):
+        runner_cli.run_all_cli([fake.id], cli_prompt_stdin=not saved_mode, **opts)
+
+
+def test_negative_transient_retries_are_rejected_before_execution(capsys):
+    with pytest.raises(SystemExit) as error:
+        main(["run-cli", "--transient-retries", "-1"])
+    assert error.value.code == 2
+    assert "--transient-retries" in capsys.readouterr().err
+    with pytest.raises(ValueError, match="transient_retries"):
+        runner_cli.run_all_cli(transient_retries=-1)
+    with pytest.raises(ValueError, match="transient_retries"):
+        runner_cli.run_task_cli(task(), transient_retries=-1)

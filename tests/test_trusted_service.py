@@ -15,6 +15,7 @@ import socket
 import time
 import zlib
 from contextlib import suppress
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -339,6 +340,34 @@ def test_missing_host_session_cannot_be_replaced_with_workspace_files(tmp_path):
     (tmp_path / JOURNAL_FILE).write_text("[]\n")
     (tmp_path / STATE_FILE).write_text(base64.b85encode(zlib.compress(b"{}")).decode())
     assert not task.verify(tmp_path).passed
+
+
+def test_session_reader_records_remote_submission_for_offline_verification(tmp_path: Path) -> None:
+    task = task_number(432)
+    local, host = tmp_path / "local", tmp_path / "host"
+    task.setup(local)
+    task.setup(host)
+    session = get_session(host)
+
+    def read_local_workspace(workspace: Path, remaining_bytes: int) -> trusted.WorkspaceIO:
+        assert workspace == host
+        return trusted.WorkspaceIO(local, remaining_bytes)
+
+    session.workspace_io = read_local_workspace
+    task.apply_gold(local)
+    assert task.verify(local).passed
+
+    answer = local / "answer.json"
+    snapshot = answer.read_text(encoding="utf-8")
+    assert not (host / "answer.json").exists()
+    assert rpc(host, ["submit", "--file", "answer.json"])["code"] == 0
+    answer.unlink()
+    evidence = tmp_path / "host-evidence.json"
+    session.export(evidence)
+    close_session(host)
+    assert json.loads(evidence.read_text())["records"][0]["files"] == {"answer.json": snapshot}
+    with evidence_context(host, evidence):
+        assert task.verify(host).passed
 
 
 def test_offline_replay_requires_matching_host_supplied_evidence(tmp_path):
