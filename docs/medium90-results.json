@@ -105,6 +105,7 @@
     "new_model_calls": 0
   },
   "provenance": {
+    "gigaagentic_codex_sha256": "6c4b95030c7a5ed6c949cb523cdf26eb3cecac8bc0828ecc26189cd1f9884faa",
     "qwen4_codex_sha256": "bceaebf64df88827b49908c43c430217fa453097b0bc474477af4af13193fd65",
     "qwen35_codex_sha256": "8aabcad5a8d1870642bb7bc3fc9d8e9c73cda156a4a2710951a9867491a3e619",
     "gigachat_4_cloudru_pi_sha256": "5a5c633e670f7d45b58f146e87856034dade48ad320eb7ec409340d99640a488",
@@ -119,15 +120,15 @@
     "claudecode_haiku_openrouter_sha256": "d84e281976e2cf2536c062088d602214a852510dfad0f5b68f46a16e129a62fc"
   },
   "summary": {
-    "rows": 127,
-    "ranked_rows": 13,
+    "rows": 128,
+    "ranked_rows": 14,
     "coverage": {
       "1": 1,
       "10": 8,
       "40": 88,
       "80": 16,
       "84": 1,
-      "90": 13
+      "90": 14
     }
   },
   "rows": [
@@ -17438,7 +17439,7 @@
       "observed_passed": 0,
       "overall_passed": 0,
       "score": 0.0,
-      "rank": 13,
+      "rank": 14,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -18779,7 +18780,7 @@
       "observed_passed": 16,
       "overall_passed": 16,
       "score": 0.17777777777777778,
-      "rank": 11,
+      "rank": 12,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -19435,7 +19436,7 @@
       "observed_passed": 16,
       "overall_passed": 16,
       "score": 0.17777777777777778,
-      "rank": 11,
+      "rank": 12,
       "status": "complete",
       "usage": {
         "tasks": 90,
@@ -19454,6 +19455,165 @@
         "tokens": {
           "value": 375812019,
           "covered_tasks": 79,
+          "status": "partial",
+          "lower_bound": true
+        }
+      }
+    },
+    {
+      "id": "gigaagentic-v3-codex-medium90",
+      "profile_id": "gigaagentic-v3-codex-medium90",
+      "model": "GigaAgentic v3",
+      "harness": "Codex CLI 0.173.0",
+      "runs": 1,
+      "source_version": "0.21.3",
+      "reasoning_effort": "default",
+      "measurement_type": "fresh_medium90",
+      "measurement_valid": true,
+      "details_url": "gigaagentic-v3-codex-medium90.json",
+      "previous": {
+        "passed": 18,
+        "measured": 80,
+        "total": 80,
+        "scope_note": "Retained valid verdicts after infrastructure retries"
+      },
+      "wave21": {
+        "passed": 0,
+        "measured": 10,
+        "total": 10,
+        "scope_note": "Retained valid verdicts after infrastructure retries"
+      },
+      "components": [
+        {
+          "task_numbers": [
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401,
+            402,
+            403,
+            404,
+            405,
+            406,
+            407,
+            408,
+            409,
+            410,
+            411,
+            412,
+            413,
+            414,
+            415,
+            416,
+            417,
+            418,
+            419,
+            420,
+            421,
+            422,
+            423,
+            424,
+            425,
+            426,
+            427,
+            428,
+            429,
+            430,
+            431,
+            432,
+            433,
+            434,
+            435,
+            436,
+            437,
+            438,
+            439,
+            440,
+            441,
+            442,
+            443,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471
+          ],
+          "passed": 18,
+          "source_version": "0.21.3",
+          "note": "Retained valid verdicts after infrastructure retries"
+        },
+        {
+          "task_numbers": [
+            512,
+            518,
+            520,
+            522,
+            523,
+            524,
+            525,
+            526,
+            527,
+            530
+          ],
+          "passed": 0,
+          "source_version": "0.21.3",
+          "note": "Retained valid verdicts after infrastructure retries"
+        }
+      ],
+      "measured_tasks": 90,
+      "target_tasks": 90,
+      "missing_task_numbers": [],
+      "observed_passed": 18,
+      "overall_passed": 18,
+      "score": 0.2,
+      "rank": 11,
+      "status": "complete",
+      "usage": {
+        "tasks": 90,
+        "observed_tasks": 90,
+        "notes": [
+          "Retained public measurement counters only. Missing tasks are unmeasured, not failures.",
+          "Task counts show counter availability, not full request-level accounting."
+        ],
+        "sources_sha256": [],
+        "steps": {
+          "value": 845,
+          "covered_tasks": 35,
+          "status": "partial",
+          "lower_bound": true
+        },
+        "tokens": {
+          "value": 31802300,
+          "covered_tasks": 35,
           "status": "partial",
           "lower_bound": true
         }
