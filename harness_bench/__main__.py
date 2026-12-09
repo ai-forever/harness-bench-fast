@@ -25,7 +25,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from harness_bench.core import VerifyResult, effective_task_timeout
+from harness_bench.core import VerifyResult
 from harness_bench.harbor_export import export_harbor_dataset
 from harness_bench.metrics import default_metric_ks
 from harness_bench.runner import (
@@ -40,7 +40,6 @@ from harness_bench.runner import (
 from harness_bench.runner_cli import (
     DEFAULT_CLI_COMMAND,
     DEFAULT_TIMEOUT_SECONDS,
-    DEFAULT_TRANSIENT_RETRIES,
     _task_runtime_identity,
     run_all_cli,
 )
@@ -122,25 +121,6 @@ def _validate_task_range(parser: argparse.ArgumentParser, args: argparse.Namespa
 
 def _cmd_list(args: argparse.Namespace) -> int:
     tasks = _selected_tasks(args)
-    if args.json:
-        errors = validate_task_set_metadata(ALL_TASKS)
-        if errors:
-            raise ValueError("Invalid task metadata:\n" + "\n".join(errors))
-        index = [
-            {
-                "id": task.id,
-                "prompt": task.prompt,
-                "requires_trusted_service": task.requires_trusted_service,
-                "min_timeout_seconds": task.min_timeout_seconds,
-                "max_timeout_seconds": task.max_timeout_seconds,
-                "timeout_sec": effective_task_timeout(
-                    DEFAULT_TIMEOUT_SECONDS, task.min_timeout_seconds, task.max_timeout_seconds
-                ),
-            }
-            for task in tasks
-        ]
-        print(json.dumps(index, ensure_ascii=False, allow_nan=False))
-        return 0
     for task in tasks:
         tags = f"  [{', '.join(task.tags)}]" if task.tags else ""
         print(f"  {task.id} — {task.name}{tags}")
@@ -300,7 +280,6 @@ def _cmd_run_cli(args: argparse.Namespace) -> int:
     results = run_all_cli(
         task_ids=_task_ids(args),
         cli_command=args.cli_command,
-        cli_prompt_stdin=args.cli_prompt_stdin,
         timeout=args.timeout,
         keep_workspace=args.keep,
         concurrency=args.concurrency,
@@ -310,7 +289,6 @@ def _cmd_run_cli(args: argparse.Namespace) -> int:
         isolation=args.isolation,
         runtime_paths=load_manifest(args.sandbox_manifest),
         artifacts_root=args.artifacts_dir,
-        transient_retries=args.transient_retries,
     )
     _summarize_run(results, metric_ks)
     _maybe_report_json(args, results)
@@ -494,13 +472,6 @@ def _positive_int(value: str) -> int:
     return parsed
 
 
-def _nonnegative_int(value: str) -> int:
-    parsed = int(value)
-    if parsed < 0:
-        raise argparse.ArgumentTypeError(f"expected a non-negative integer, got {value!r}")
-    return parsed
-
-
 def _add_metric_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "-k",
@@ -574,7 +545,6 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_list = sub.add_parser("list", help="List all benchmark tasks")
-    p_list.add_argument("--json", action="store_true", help="Emit the selected task index as JSON")
     p_list.set_defaults(func=_cmd_list)
 
     p_version = sub.add_parser("version", help="Show benchmark task-set version metadata")
@@ -859,14 +829,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_CLI_COMMAND,
         help=(
             "Shell command-line prefix invoked per task. The task prompt is "
-            "appended as the final argument unless --cli-prompt-stdin is set. Default: "
+            "appended as the final argument. Default: "
             f"'{DEFAULT_CLI_COMMAND}'."
         ),
-    )
-    p_cli.add_argument(
-        "--cli-prompt-stdin",
-        action="store_true",
-        help="Send the task prompt on stdin instead of appending an argument.",
     )
     p_cli.add_argument(
         "--timeout",
@@ -881,12 +846,6 @@ def build_parser() -> argparse.ArgumentParser:
         help="Run up to N tasks in parallel (default: 1).",
     )
     _add_metric_args(p_cli)
-    p_cli.add_argument(
-        "--transient-retries",
-        type=_nonnegative_int,
-        default=DEFAULT_TRANSIENT_RETRIES,
-        help="Extra whole-task attempts after transient CLI failures (0 disables retries).",
-    )
     _add_json_output(p_cli)
     p_cli.add_argument(
         "--allow-task-failures",

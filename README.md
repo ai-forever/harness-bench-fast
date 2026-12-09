@@ -748,12 +748,8 @@ uv venv && uv pip install -e ".[gigachat,openrouter]"
 # to the public profile.
 uv pip install -e ".[gigachat-profile]"
 
-# List all 531 registered tasks
+# List all 471 tasks
 uv run python -m harness_bench list
-
-# Export the 90 canonical Medium tasks, including prompts, host-service requirements
-# and execution time limits, as a machine-readable index.
-uv run python -m harness_bench list --suite medium --json > task-index.json
 
 # Any contiguous block of task numbers (inclusive; list, run*, verify-gold,
 # export-harbor), e.g. everything except the long-context wave:
@@ -822,9 +818,6 @@ CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 \
 uv run python -m harness_bench run-cli \
     --cli-command 'free-code -p --model haiku --dangerously-skip-permissions' \
     --concurrency 5
-
-# For an agent CLI that reads its prompt from stdin, add --cli-prompt-stdin.
-# Set --transient-retries 0 when an external runner handles whole-task retries.
 
 # Runner JSON writes best-effort per-task effort metrics:
 # agent_steps / agent_tool_calls / agent_shell_commands / agent_events,
