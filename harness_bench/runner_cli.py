@@ -1150,7 +1150,6 @@ def _run_cli_subprocess(
     cwd: Path,
     timeout: int,
     env: dict[str, str] | None,
-    stdin_text: str | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Run the CLI command with a hard per-task process-tree timeout."""
     creationflags = 0
@@ -1166,7 +1165,7 @@ def _run_cli_subprocess(
             cwd=cwd,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            stdin=subprocess.PIPE if stdin_text is not None else subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL,
             text=True,
             encoding="utf-8",
             errors="replace",
@@ -1177,7 +1176,7 @@ def _run_cli_subprocess(
         )
     _register_active_process(proc)
     try:
-        stdout, stderr = proc.communicate(input=stdin_text, timeout=timeout)
+        stdout, stderr = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired as exc:
         _terminate_process_tree(proc)
         try:
@@ -1444,7 +1443,6 @@ def run_task_cli(
     task: Task,
     *,
     cli_command: str = DEFAULT_CLI_COMMAND,
-    cli_prompt_stdin: bool = False,
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
     keep_workspace: bool = False,
     transient_retries: int = DEFAULT_TRANSIENT_RETRIES,
@@ -1458,8 +1456,6 @@ def run_task_cli(
     ``none`` is available to Python callers for compatibility and diagnostics;
     the public CLI defaults to the isolated Linux runner.
     """
-    if transient_retries < 0:
-        raise ValueError("transient_retries must be non-negative")
     if getattr(task, "requires_trusted_service", False) and isolation != "bwrap":
         raise ValueError(f"{task.id} requires --isolation bwrap to protect its trusted service")
     runtime_identity = _task_runtime_identity(task)
@@ -1475,8 +1471,7 @@ def run_task_cli(
         raise ValueError(f"unknown isolation mode: {isolation}")
     artifacts_root = artifacts_root or Path("jobs/cli_artifacts").resolve()
     identity = {"isolation": isolation, "cli_command_sha256": hashlib.sha256(cli_command.encode()).hexdigest(),
-                "runtime_paths": list(runtime_paths), "timeout": timeout,
-                "cli_prompt_stdin": cli_prompt_stdin, **runtime_identity}
+                "runtime_paths": list(runtime_paths), "timeout": timeout, **runtime_identity}
     history = []
     started = time.monotonic()
     inject_agents_md = any("free-code" in arg or arg.endswith("/claude") or arg == "claude" for arg in base_argv[:2])
@@ -1536,8 +1531,7 @@ def run_task_cli(
             agents_md = workspace / "AGENTS.md"
             if inject_agents_md and agents_md.exists():
                 argv += ["--append-system-prompt", agents_md.read_text(encoding="utf-8")]
-            if not cli_prompt_stdin:
-                argv += [task.prompt]
+            argv += [task.prompt]
             env = {**(os.environ if extra_env and "HBF_WORKER_API_KEY" in extra_env else (_subprocess_env_with_token() or os.environ)), **(extra_env or {}),
                    "HBF_TASK_MIN_RECURSION_LIMIT": str(getattr(task, "min_recursion_limit", None) or 0),
                    "HBF_TASK_TIMEOUT_SECONDS": str(timeout)}
@@ -1561,10 +1555,7 @@ def run_task_cli(
             started = time.monotonic()
             if trusted_session is not None:
                 trusted_session.start_attempt(timeout, started_at=started)
-            result = _run_cli_subprocess(
-                argv, cwd=workspace, timeout=timeout, env=env,
-                stdin_text=task.prompt if cli_prompt_stdin else None,
-            )
+            result = _run_cli_subprocess(argv, cwd=workspace, timeout=timeout, env=env)
             agent_elapsed = time.monotonic() - started
             if trusted_session is not None:
                 trusted_session.freeze()
@@ -1628,8 +1619,11 @@ def run_task_cli(
         finally:
             entry = {"execution": str(execution), "retry": retry, "failure_kind": kind,
                      "phase": phase, "returncode": result.returncode, "error": error,
-                     "passed": bool(run and run.passed), "wire_session": wire_session,
-                     "agent_timed_out": agent_timed_out, **identity}
+                     "passed": bool(run and run.passed), "isolation": isolation,
+                     "cli_command_sha256": hashlib.sha256(cli_command.encode()).hexdigest(),
+                     "timeout": timeout, "runtime_paths": list(runtime_paths), "wire_session": wire_session,
+                     "agent_timed_out": agent_timed_out,
+                     **runtime_identity}
             history.append(entry)
             if trusted_session is not None:
                 try:
@@ -1687,7 +1681,6 @@ def run_all_cli(
     task_ids: list[str] | None = None,
     *,
     cli_command: str = DEFAULT_CLI_COMMAND,
-    cli_prompt_stdin: bool = False,
     timeout: int = DEFAULT_TIMEOUT_SECONDS,
     keep_workspace: bool = False,
     concurrency: int = 1,
@@ -1707,24 +1700,18 @@ def run_all_cli(
     json_output = normalize_json_output_path(json_output)
     if attempts < 1:
         raise ValueError("attempts must be positive")
-    if transient_retries < 0:
-        raise ValueError("transient_retries must be non-negative")
 
     if artifacts_root is None:
         artifacts_root = Path(str(json_output) + ".artifacts").resolve() if json_output else Path("jobs/cli_artifacts").resolve()
     previous = {(r.task_id, r.attempt): r for r in load_results_json(json_output, require_current_version=True)} if json_output and json_output.exists() else {}
-    expected_command = hashlib.sha256(cli_command.encode()).hexdigest()
-    for prior in previous.values():
-        execution = next((item for item in reversed(prior.execution_history or [])
-                          if item.get("cli_command_sha256")), {})
-        if execution.get("cli_prompt_stdin", False) != cli_prompt_stdin:
-            raise ValueError("Cannot resume with different CLI prompt delivery; use a new --json-output file")
-        if isolation == "bwrap" and (
-            execution.get("isolation") != isolation
-            or execution.get("cli_command_sha256") != expected_command
-            or execution.get("runtime_paths") != list(runtime_paths)
-        ):
-            raise ValueError("Cannot mix legacy/different CLI settings with isolated results; use a new --json-output file")
+    if isolation == "bwrap":
+        expected_command = hashlib.sha256(cli_command.encode()).hexdigest()
+        for prior in previous.values():
+            actual = [item for item in (prior.execution_history or []) if item.get("cli_command_sha256")]
+            if (not actual or actual[-1].get("isolation") != isolation
+                    or actual[-1].get("cli_command_sha256") != expected_command
+                    or actual[-1].get("runtime_paths") != list(runtime_paths)):
+                raise ValueError("Cannot mix legacy/different CLI settings with isolated results; use a new --json-output file")
 
     targets = [get_task(tid) for tid in task_ids] if task_ids else list(ALL_TASKS)
     if any(getattr(task, "requires_trusted_service", False) for task in targets) and isolation != "bwrap":
@@ -1778,7 +1765,6 @@ def run_all_cli(
                 run = run_task_cli(
                     task,
                     cli_command=cli_command,
-                    cli_prompt_stdin=cli_prompt_stdin,
                     timeout=timeout,
                     keep_workspace=keep_workspace,
                     isolation=isolation, runtime_paths=runtime_paths, artifacts_root=artifacts_root,
@@ -1815,7 +1801,6 @@ def run_all_cli(
                 run_task_cli,
                 task,
                 cli_command=cli_command,
-                cli_prompt_stdin=cli_prompt_stdin,
                 timeout=timeout,
                 keep_workspace=keep_workspace,
                 isolation=isolation, runtime_paths=runtime_paths, artifacts_root=artifacts_root,

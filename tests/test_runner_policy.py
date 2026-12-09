@@ -186,7 +186,7 @@ def test_cli_timeout_kills_windows_process_tree(monkeypatch, tmp_path: Path) -> 
         pid = 4242
         returncode = None
 
-        def communicate(self, input: str | None = None, timeout: int | None = None) -> tuple[str, str]:
+        def communicate(self, timeout: int | None = None) -> tuple[str, str]:
             if timeout == 600:
                 raise subprocess.TimeoutExpired(cmd=["cmd", "/c", "gigacode"], timeout=timeout)
             return "", ""
@@ -227,7 +227,7 @@ def test_cli_keyboard_interrupt_terminates_process(monkeypatch, tmp_path: Path) 
         pid = 4242
         returncode = None
 
-        def communicate(self, input: str | None = None, timeout: int | None = None) -> tuple[str, str]:
+        def communicate(self, timeout: int | None = None) -> tuple[str, str]:
             raise KeyboardInterrupt
 
     monkeypatch.setattr(
@@ -261,7 +261,7 @@ def test_cli_subprocess_reader_replaces_invalid_utf8(monkeypatch, tmp_path: Path
         pid = 4242
         returncode = 0
 
-        def communicate(self, input: str | None = None, timeout: int | None = None) -> tuple[str, str]:
+        def communicate(self, timeout: int | None = None) -> tuple[str, str]:
             return "ok", ""
 
     def _fake_popen(*_args: object, **kwargs: object) -> _CompletedProcess:

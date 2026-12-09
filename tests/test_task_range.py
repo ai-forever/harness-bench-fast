@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-import json
-
 import pytest
 
 from harness_bench.__main__ import _task_ids, build_parser, main
-from harness_bench.tasks import ALL_TASKS, MEDIUM_TASKS
+from harness_bench.tasks import ALL_TASKS
 from harness_bench.versioning import task_number
 
 
@@ -92,21 +90,3 @@ def test_medium90_keeps_historical80_and_selected_ten_only() -> None:
     assert _ids("run", "--suite", "medium-historical80") == historical
     assert _ids("run", "--suite", "medium", "--from-task", "472") == selected
     assert _ids("run", "--suite", "light") == [t.id for t in ALL_TASKS[:391]]
-
-
-def test_json_index_matches_canonical_medium(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["list", "--suite", "medium", "--json"]) == 0
-    rows = json.loads(capsys.readouterr().out)
-    assert [row["id"] for row in rows] == [task.id for task in MEDIUM_TASKS]
-    assert len(rows) == 90
-    assert sum(row["requires_trusted_service"] for row in rows) == 50
-    assert rows[0] == {
-        "id": MEDIUM_TASKS[0].id,
-        "prompt": MEDIUM_TASKS[0].prompt,
-        "requires_trusted_service": False,
-        "min_timeout_seconds": 7200,
-        "max_timeout_seconds": None,
-        "timeout_sec": 7200,
-    }
-    assert main(["list", "--suite", "medium", "--from-task", "432", "--to-task", "432", "--json"]) == 0
-    assert json.loads(capsys.readouterr().out) == [row for row in rows if task_number(row["id"]) == 432]
