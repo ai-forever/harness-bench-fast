@@ -1,5 +1,5 @@
 {
-  "model": "GigaChat-4 (internal version)",
+  "model": "GigaChat‑4 37B",
   "harness": "Codex CLI 0.173.0",
   "checkpoint_reference": "Same BF16 checkpoint as the mini-SWE-agent 2.4.6 Medium90 measurement dated 2026-11-27.",
   "context_window": 524288,

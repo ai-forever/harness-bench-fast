@@ -105,7 +105,7 @@
     "new_model_calls": 0
   },
   "provenance": {
-    "gigachat_4_internal_codex_sha256": "e38a96c23799d3d5b8f238e084b62649f3829a93ae87308f5d15f8e5a4b1f3a8",
+    "gigachat_4_internal_codex_sha256": "f1e9c4a702791f94fe6e7fffea9a46b9142d252b4158cdd6378cacc7615d7c36",
     "gigaagentic_codex_sha256": "6c4b95030c7a5ed6c949cb523cdf26eb3cecac8bc0828ecc26189cd1f9884faa",
     "qwen4_codex_sha256": "bceaebf64df88827b49908c43c430217fa453097b0bc474477af4af13193fd65",
     "qwen35_codex_sha256": "8aabcad5a8d1870642bb7bc3fc9d8e9c73cda156a4a2710951a9867491a3e619",
@@ -19623,7 +19623,7 @@
     {
       "id": "gigachat-4-internal-codex-medium90",
       "profile_id": "gigachat-4-internal-codex-medium90",
-      "model": "GigaChat-4 (internal version)",
+      "model": "GigaChat‑4 37B",
       "harness": "Codex CLI 0.173.0",
       "runs": 1,
       "source_version": "0.21.3",
